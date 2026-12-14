@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.14.4">
+<meta name="application-version" content="2026.12.14.5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1110,7 +1110,10 @@ const DECO_OK = ['pavilion','pebbles','shells','windmill','anchor','coral','cano
 const regionData = r => r && r.builtin === 'taichung' ? TAICHUNG : r && r.src === 'claude' && r.sites ? r : null;
 function expeditionSites(R){
   if(!R) return {};
-  return {...R.sites, moonabyss:{name:'沉月深淵',type:'幻想深海',lat:R.home.lat-.14,lon:R.home.lon-.19,danger:.12,sick:.035,fc:.48,dc:.55,coinK:1.8,friends:[['moonlantern',6],['abyssribbon',3],['crystalfin',1]],decos:['moonrelic','abysscrystal','pearlcompass'],desc:'虛構的深海秘境，月光在海底裂谷凝成晶體，沉沒文明的遺物散落其間。',tales:['跟著月燈魚穿過一片幽藍光海。','在沉沒石門旁發現古老符文。','一條銀色長影從晶體峽谷游過。'],death:'在深海裂谷迷失了方向'}};
+  return {...R.sites,
+    sakuravalley:{name:'櫻花溪谷',type:'幻想溪谷',mark:'sakura',lat:R.home.lat+.085,lon:R.home.lon+.105,danger:.03,sick:.03,fc:.5,dc:.3,coinK:1.1,friends:[['sakuratetra',6],['medaka',3],['cherry',2]],decos:['sakurabranch','pebbles'],desc:'虛構的山間溪谷，兩岸山櫻花開得正盛，花瓣落在水面上，像一條粉色的路。',tales:['跟著一群櫻花燈在落櫻裡游來游去。','在溪邊的石頭上曬了好久的太陽。','有隻橘貓在岸邊的長椅上睡覺，完全沒發現牠。'],death:'在櫻花林裡迷了路，沒有游回來'},
+    lavenderchannel:{name:'薰衣草田水道',type:'幻想花田水道',mark:'lavender',lat:R.home.lat-.065,lon:R.home.lon+.13,danger:.025,sick:.04,fc:.5,dc:.3,coinK:1.1,friends:[['lavendertetra',6],['medaka',2],['frog',2]],decos:['bacopa','waterfern'],desc:'虛構的花田水道，薰衣草田邊的灌溉溝渠水流緩慢，紫色花穗的倒影在水裡輕輕搖。',tales:['在薰衣草的倒影裡慢慢游了一圈。','聽到田邊有人在喝茶聊天。','跟一群薰衣草燈在水草上方排成一列。'],death:'在花田的水道裡睡著了，沒有游回來'},
+    moonabyss:{name:'沉月深淵',type:'幻想深海',lat:R.home.lat-.14,lon:R.home.lon-.19,danger:.12,sick:.035,fc:.48,dc:.55,coinK:1.8,friends:[['moonlantern',6],['abyssribbon',3],['crystalfin',1]],decos:['moonrelic','abysscrystal','pearlcompass'],desc:'虛構的深海秘境，月光在海底裂谷凝成晶體，沉沒文明的遺物散落其間。',tales:['跟著月燈魚穿過一片幽藍光海。','在沉沒石門旁發現古老符文。','一條銀色長影從晶體峽谷游過。'],death:'在深海裂谷迷失了方向'}};
 }
 function applyRegion(r){ const R = regionData(r); if (!R) { HOME = null; SITES = {}; GEO = null; return; }
   HOME = {lat:R.home.lat, lon:R.home.lon, name:R.name}; SITES = expeditionSites(R); GEO = R.geo; KX = 111.32 * Math.cos(HOME.lat * Math.PI / 180); }
@@ -8121,6 +8124,16 @@ function drawExpoMap(){
   c.fillStyle = '#ffffff'; c.strokeStyle = '#2a2010'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(m.cx - 10, m.cy - 7); c.lineTo(m.cx + 10, m.cy - 7); c.lineTo(m.cx + 10, m.cy + 7); c.lineTo(m.cx - 10, m.cy + 7); c.closePath(); c.fill(); c.stroke();
   c.fillStyle = '#5ab4c4'; c.fillRect(m.cx - 8.5, m.cy - 2, 17, 7.5); c.fillStyle = '#f08a30'; c.beginPath(); c.ellipse(m.cx, m.cy + 1.5, 3, 1.8, 0, 0, TAU); c.fill(); c.beginPath(); c.moveTo(m.cx - 2.5, m.cy + 1.5); c.lineTo(m.cx - 5.5, m.cy - .5); c.lineTo(m.cx - 5.5, m.cy + 3.5); c.fill();
   c.font = '700 11.5px ' + FONT; c.textAlign = 'center'; c.lineWidth = 3; c.strokeStyle = 'rgba(255,250,235,.9)'; c.strokeText('你的魚缸', m.cx, m.cy + 21); c.fillStyle = '#2a2010'; c.fillText('你的魚缸', m.cx, m.cy + 21);
+  /* Fantasy site scenery: sakura grove / lavender rows around their pins. */
+  for (const k of Object.keys(SITES)) { const S = SITES[k]; if (!S.mark) continue; const q = P([S.lat, S.lon]);
+    if (S.mark === 'sakura') { c.strokeStyle = '#5ab4c4'; c.lineWidth = 2.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(q[0] - 26, q[1] + 14); c.quadraticCurveTo(q[0] - 6, q[1] + 4, q[0] + 8, q[1] + 10); c.quadraticCurveTo(q[0] + 18, q[1] + 14, q[0] + 28, q[1] + 8); c.stroke();
+      for (const [dx, dy, r] of [[-18, -8, 9], [-4, -15, 11], [12, -9, 9], [20, 1, 7], [-24, 2, 7]]) { c.strokeStyle = '#6a4a34'; c.lineWidth = 2; c.beginPath(); c.moveTo(q[0] + dx, q[1] + dy + r); c.lineTo(q[0] + dx, q[1] + dy + r * .3); c.stroke();
+        c.fillStyle = 'rgba(248,183,205,.92)'; dot(c, q[0] + dx, q[1] + dy, r); c.fillStyle = 'rgba(255,214,228,.95)'; dot(c, q[0] + dx - r * .35, q[1] + dy - r * .3, r * .55); }
+      c.fillStyle = 'rgba(240,140,175,.9)'; for (let i = 0; i < 8; i++) dot(c, q[0] - 24 + (i * 37) % 52, q[1] + 6 + (i * 13) % 12, 1.6); }
+    else if (S.mark === 'lavender') { c.strokeStyle = '#5ab4c4'; c.lineWidth = 2.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(q[0] - 28, q[1] + 12); c.quadraticCurveTo(q[0], q[1] + 4, q[0] + 28, q[1] + 12); c.stroke();
+      for (let row = 0; row < 3; row++) for (let i = 0; i < 7; i++) { const x = q[0] - 24 + i * 8 + row * 3, y = q[1] - 4 - row * 7;
+        c.strokeStyle = '#5a7a4a'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, y + 6); c.lineTo(x, y); c.stroke();
+        c.fillStyle = row % 2 ? '#9a86d8' : '#7a64c0'; c.beginPath(); c.ellipse(x, y - 2.5, 2.2, 4, 0, 0, TAU); c.fill(); } } }
   const boxes = [[m.cx - 30, m.cy - 12, m.cx + 30, m.cy + 26]], pins = [];
   const keys = Object.keys(SITES).sort((a, b) => (a === expoSel) - (b === expoSel));
   for (const k of keys) { const S = SITES[k], q = P([S.lat, S.lon]), sel = k === expoSel; pins.push({k, x:q[0], y:q[1]});
@@ -9658,7 +9671,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.14.4', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.14.5', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
