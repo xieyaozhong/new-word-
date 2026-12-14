@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.14.3">
+<meta name="application-version" content="2026.12.14.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2762,14 +2762,64 @@ function drawJelly(c, P, L, ph){
   c.fillStyle = P.gonad; for (const a of [-.5, 0, .5]) { c.beginPath(); c.ellipse(a * w * .7, -h * .55, w * .14, h * .2, a, 0, TAU); c.fill(); }
 }
 function drawCrab(c, P, L, ph){
-  c.strokeStyle = P.leg; c.lineWidth = Math.max(.6, L * .045); c.lineCap = 'round'; c.lineJoin = 'round';
-  for (const s2 of [-1, 1]) for (let i = 0; i < 4; i++) { const k = Math.sin(ph * 3 + i + (s2 > 0 ? 0 : 1.5)) * .15;
-    c.beginPath(); c.moveTo(s2 * L * .12, -L * .05 + i * L * .02); c.lineTo(s2 * L * (.32 + i * .02), -L * (.18 - i * .02) + k * L * .2); c.lineTo(s2 * L * (.42 + i * .03), L * .08); c.stroke(); }
-  c.fillStyle = P.b1; for (const s2 of [-1, 1]) { if (P.fiddler && s2 > 0) { c.save(); c.translate(L * .2, -L * .2); c.rotate(-.5 + Math.sin(ph * 1.2) * .35); c.fillStyle = P.claw; c.beginPath(); c.ellipse(L * .1, -L * .02, L * .16, L * .08, 0, 0, TAU); c.fill(); c.fillStyle = 'rgba(0,0,0,.14)'; c.beginPath(); c.moveTo(L * .22, -L * .02); c.lineTo(L * .26, L * .03); c.lineTo(L * .08, L * .03); c.closePath(); c.fill(); c.restore(); c.fillStyle = P.b1; continue; } c.beginPath(); c.ellipse(s2 * L * .2, -L * .2, L * .07, L * .05, s2 * .4, 0, TAU); c.fill(); }
-  c.fillStyle = lg(c, 0, -L * .2, 0, 0, [[0,P.b2],[1,P.b1]]); c.beginPath(); c.ellipse(0, -L * .1, L * .17, L * .12, 0, 0, TAU); c.fill();
-  if (P.eye) { c.fillStyle = P.eye; dot(c, -L * .05, -L * .2, L * .04); dot(c, L * .05, -L * .2, L * .04); }
-  if (P.mitten) { c.fillStyle = P.mitten; for (const s2 of [-1, 1]) { c.beginPath(); c.ellipse(s2 * L * .21, -L * .17, L * .055, L * .04, s2 * .4, 0, TAU); c.fill(); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; dot(c, s2 * L * .21 + Math.cos(a) * L * .05, -L * .17 + Math.sin(a) * L * .036, L * .014); } } }
-  c.fillStyle = '#111'; dot(c, -L * .05, -L * .2, L * .025); dot(c, L * .05, -L * .2, L * .025);
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  // walking legs: three segmented pairs fanning out, feet on the sand
+  for (const s2 of [-1, 1]) for (let i = 0; i < 3; i++) {
+    const k = Math.sin(ph * 3 + i * 1.4 + (s2 > 0 ? 0 : 1.5)) * .04;
+    const hx = s2 * L * .16, hy = -L * .06 + i * L * .035;
+    const kx = s2 * L * (.34 + i * .045), ky = -L * (.17 - i * .045) + k * L;
+    const fx = s2 * L * (.46 + i * .05), fy = L * .09;
+    c.strokeStyle = P.leg; c.lineWidth = Math.max(.7, L * .042);
+    c.beginPath(); c.moveTo(hx, hy); c.lineTo(kx, ky); c.stroke();
+    c.lineWidth = Math.max(.5, L * .03);
+    c.beginPath(); c.moveTo(kx, ky); c.lineTo(fx, fy); c.stroke();
+    c.fillStyle = P.leg; dot(c, kx, ky, L * .026);
+  }
+  // claw arms + pincers (fiddler: one huge waving claw; mitten: furry pom-poms)
+  const claw = (s2, big) => {
+    const wave = big ? Math.sin(ph * 1.2) * .3 : Math.sin(ph * 1.6 + s2) * .08;
+    c.strokeStyle = P.leg; c.lineWidth = Math.max(.7, L * .045);
+    c.beginPath(); c.moveTo(s2 * L * .15, -L * .12);
+    c.quadraticCurveTo(s2 * L * .28, -L * .24, s2 * L * .3, -L * .3); c.stroke();
+    c.save(); c.translate(s2 * L * .32, -L * .32); c.rotate(s2 * (-.35 + wave));
+    const R = big ? L * .17 : L * .085;
+    c.fillStyle = big && P.claw ? P.claw : P.b2;
+    c.beginPath(); c.ellipse(0, 0, R, R * .68, s2 * .5, 0, TAU); c.fill();
+    c.beginPath(); c.ellipse(s2 * R * .55, -R * .62, R * .72, R * .3, s2 * -.55, 0, TAU); c.fill();
+    c.fillStyle = 'rgba(0,0,0,.16)';
+    c.beginPath(); c.ellipse(s2 * R * .3, -R * .28, R * .5, R * .16, s2 * -.4, 0, TAU); c.fill();
+    if (P.mitten) { c.fillStyle = P.mitten;
+      for (let i = 0; i < 14; i++) { const a = i / 14 * TAU;
+        dot(c, Math.cos(a) * R * .95, Math.sin(a) * R * .62, R * .3); }
+      c.beginPath(); c.ellipse(0, 0, R * .92, R * .6, s2 * .5, 0, TAU); c.fill(); }
+    c.restore();
+  };
+  claw(-1, false); claw(1, !!P.fiddler);
+  // domed carapace with rim, grooves and highlight
+  c.fillStyle = lg(c, 0, -L * .3, 0, L * .04, [[0,P.b2],[.55,P.b1],[1,P.b1]]);
+  c.beginPath();
+  c.moveTo(-L * .24, -L * .02);
+  c.bezierCurveTo(-L * .26, -L * .2, -L * .14, -L * .3, 0, -L * .3);
+  c.bezierCurveTo(L * .14, -L * .3, L * .26, -L * .2, L * .24, -L * .02);
+  c.quadraticCurveTo(0, L * .05, -L * .24, -L * .02);
+  c.closePath(); c.fill();
+  c.save(); c.clip();
+  c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = Math.max(.5, L * .014);
+  for (const q of [-.13, 0, .13]) { c.beginPath();
+    c.moveTo(q * L, -L * .3); c.quadraticCurveTo(q * L * 1.5, -L * .14, q * L * 1.35, L * .02); c.stroke(); }
+  c.fillStyle = 'rgba(255,255,255,.22)';
+  c.beginPath(); c.ellipse(-L * .07, -L * .24, L * .11, L * .04, -.15, 0, TAU); c.fill();
+  c.restore();
+  c.strokeStyle = 'rgba(0,0,0,.22)'; c.lineWidth = Math.max(.5, L * .016);
+  c.beginPath(); c.moveTo(-L * .24, -L * .02); c.quadraticCurveTo(0, L * .05, L * .24, -L * .02); c.stroke();
+  // eye stalks with proper eyes
+  for (const s2 of [-1, 1]) {
+    c.strokeStyle = P.leg; c.lineWidth = Math.max(.6, L * .026);
+    c.beginPath(); c.moveTo(s2 * L * .06, -L * .27); c.lineTo(s2 * L * .085, -L * .36); c.stroke();
+    c.fillStyle = P.eye || '#1a1a1a'; dot(c, s2 * L * .09, -L * .385, L * .042);
+    if (P.eye) { c.fillStyle = '#1a1a1a'; dot(c, s2 * L * .09, -L * .385, L * .02); }
+    c.fillStyle = 'rgba(255,255,255,.85)'; dot(c, s2 * L * .078, -L * .4, L * .013);
+  }
 }
 function drawSwimmer(c, P, L, ph){ const row = Math.sin(ph * 2.4) * .5 + .5;
   c.lineCap = 'round'; c.strokeStyle = P.leg;
@@ -2817,12 +2867,30 @@ function drawTurtle(c, P, L, ph){
   c.fillStyle = 'rgba(255,255,255,.15)'; c.beginPath(); c.ellipse(-L * .05, -L * .17, L * .12, L * .04, -.1, 0, TAU); c.fill();
 }
 function drawTadpole(c, P, L, ph){
-  c.fillStyle = P.tail; c.beginPath(); c.moveTo(-L * .05, -L * .06);
-  for (let i = 1; i <= 8; i++) { const t = i / 8; c.lineTo(-L * .05 - t * L * .5, Math.sin(ph * 3 - t * 4) * L * .06 * t - L * .06 * (1 - t)); }
-  for (let i = 8; i >= 1; i--) { const t = i / 8; c.lineTo(-L * .05 - t * L * .5, Math.sin(ph * 3 - t * 4) * L * .06 * t + L * .06 * (1 - t)); }
-  c.lineTo(-L * .05, L * .06); c.closePath(); c.fill();
-  c.fillStyle = lg(c, 0, -L * .15, 0, L * .15, [[0,P.b1],[1,P.b2]]); c.beginPath(); c.ellipse(L * .1, 0, L * .2, L * .15, 0, 0, TAU); c.fill();
-  c.fillStyle = '#111'; dot(c, L * .22, -L * .06, L * .025); c.fillStyle = 'rgba(255,255,255,.7)'; dot(c, L * .225, -L * .068, L * .008);
+  // translucent tail fin with a darker muscular core
+  const wave = t => Math.sin(ph * 3 - t * 4) * L * .07 * t;
+  c.fillStyle = P.tail; c.beginPath(); c.moveTo(-L * .08, -L * .075);
+  for (let i = 1; i <= 8; i++) { const t = i / 8; c.lineTo(-L * .08 - t * L * .5, wave(t) - L * .085 * (1 - t * .55)); }
+  for (let i = 8; i >= 1; i--) { const t = i / 8; c.lineTo(-L * .08 - t * L * .5, wave(t) + L * .085 * (1 - t * .55)); }
+  c.lineTo(-L * .08, L * .075); c.closePath(); c.fill();
+  c.strokeStyle = P.b1; c.lineWidth = Math.max(.6, L * .022); c.lineCap = 'round';
+  c.beginPath(); c.moveTo(-L * .06, 0);
+  for (let i = 1; i <= 8; i++) { const t = i / 8; c.lineTo(-L * .06 - t * L * .5, wave(t)); } c.stroke();
+  // round head-body, pale belly, gill slit, big cute eye
+  c.fillStyle = lg(c, 0, -L * .17, 0, L * .17, [[0,P.b1],[.6,P.b2],[1,P.b2]]);
+  c.beginPath(); c.ellipse(L * .09, 0, L * .21, L * .165, 0, 0, TAU); c.fill();
+  c.save(); c.beginPath(); c.ellipse(L * .09, 0, L * .21, L * .165, 0, 0, TAU); c.clip();
+  c.fillStyle = 'rgba(255,255,240,.35)';
+  c.beginPath(); c.ellipse(L * .13, L * .1, L * .15, L * .09, 0, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.25)';
+  c.beginPath(); c.ellipse(L * .02, -L * .11, L * .1, L * .04, -.2, 0, TAU); c.fill();
+  c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = Math.max(.5, L * .012);
+  c.beginPath(); c.moveTo(L * .02, -L * .1); c.quadraticCurveTo(-L * .03, 0, L * .02, L * .1); c.stroke();
+  c.restore();
+  c.fillStyle = '#141410'; dot(c, L * .21, -L * .055, L * .038);
+  c.fillStyle = 'rgba(255,255,255,.9)'; dot(c, L * .198, -L * .07, L * .013);
+  c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = Math.max(.5, L * .012);
+  c.beginPath(); c.arc(L * .27, L * .045, L * .028, .3, 2.2); c.stroke();
 }
 function drawSwarm(c, P, L, ph){
   const pts = []; for (let i = 0; i < 14; i++) { const a = i * 2.4 + ph * (.3 + (i % 3) * .15), r = L * (.12 + (i % 4) * .07); pts.push([Math.cos(a) * r, Math.sin(a) * r * .7]); }
@@ -2832,12 +2900,38 @@ function drawSwarm(c, P, L, ph){
 }
 function drawFans(c, P, L, ph){ c.strokeStyle = P.fans; c.lineWidth = Math.max(.5, L * .01);
   for (const a of [-.55, .25]) { c.save(); c.translate(L * .4, -L * .02); c.rotate(a + Math.sin(ph * 2 + a) * .25); c.beginPath(); for (let i = 0; i < 7; i++) { c.moveTo(0, 0); c.lineTo(L * .2, (i - 3) * L * .025); } c.stroke(); c.restore(); } }
-function drawClam(c, P, L, ph){ const open = Math.max(0, Math.sin(ph * .25)) * .32;
-  c.fillStyle = P.inner; c.beginPath(); c.ellipse(0, -L * .06, L * .38, L * .09, 0, 0, TAU); c.fill();
-  c.fillStyle = lg(c, 0, -L * .2, 0, 0, [[0,P.sh2],[1,P.sh1]]); c.beginPath(); c.ellipse(0, -L * .02, L * .45, L * .13, 0, 0, Math.PI); c.fill();
-  c.save(); c.translate(-L * .42, -L * .05); c.rotate(-open); c.translate(L * .42, 0);
-  c.fillStyle = lg(c, 0, -L * .28, 0, 0, [[0,P.sh2],[1,P.sh1]]); c.beginPath(); c.ellipse(0, 0, L * .45, L * .2, 0, Math.PI, TAU); c.closePath(); c.fill();
-  c.strokeStyle = P.ring; c.lineWidth = Math.max(.6, L * .012); for (let i = 1; i < 4; i++) { c.beginPath(); c.ellipse(-L * .1, 0, L * (.1 * i + .06), L * (.045 * i + .02), 0, Math.PI, TAU); c.stroke(); }
+function drawClam(c, P, L, ph){ const open = Math.max(0, Math.sin(ph * .25)) * .3;
+  // lower shell half-buried, thick rim
+  c.fillStyle = lg(c, 0, -L * .08, 0, L * .16, [[0,P.sh1],[1,P.sh2]]);
+  c.beginPath(); c.ellipse(0, -L * .02, L * .46, L * .17, 0, 0, Math.PI); c.closePath(); c.fill();
+  c.strokeStyle = P.ring; c.lineWidth = Math.max(.6, L * .014);
+  for (let i = 1; i < 3; i++) { c.beginPath(); c.ellipse(0, -L * .02, L * (.46 - i * .1), L * (.17 - i * .04), 0, .15, Math.PI - .15); c.stroke(); }
+  // soft mantle + pearl peeking out as it opens
+  if (open > .04) {
+    c.fillStyle = P.inner; c.beginPath(); c.ellipse(0, -L * .05, L * .4, L * .1, 0, 0, TAU); c.fill();
+    c.fillStyle = 'rgba(0,0,0,.14)'; c.beginPath(); c.ellipse(0, -L * .045, L * .3, L * .055, 0, 0, TAU); c.fill();
+    const pr = L * .055 * Math.min(1, open / .18);
+    if (pr > L * .015) { c.fillStyle = '#fdf6ec'; dot(c, L * .12, -L * .075, pr);
+      c.fillStyle = 'rgba(255,210,225,.8)'; dot(c, L * .12 - pr * .35, -L * .075 - pr * .4, pr * .38); }
+  }
+  // upper shell hinged at the back, growth rings radiating from the hinge
+  c.save(); c.translate(-L * .44, -L * .04); c.rotate(-open); c.translate(L * .44, 0);
+  c.fillStyle = lg(c, 0, -L * .34, 0, 0, [[0,P.sh2],[1,P.sh1]]);
+  c.beginPath();
+  c.moveTo(-L * .46, 0);
+  c.bezierCurveTo(-L * .44, -L * .24, -L * .16, -L * .34, L * .1, -L * .3);
+  c.bezierCurveTo(L * .36, -L * .26, L * .47, -L * .12, L * .46, 0);
+  c.quadraticCurveTo(0, L * .045, -L * .46, 0);
+  c.closePath(); c.fill();
+  c.save(); c.clip();
+  c.strokeStyle = P.ring; c.lineWidth = Math.max(.6, L * .015);
+  for (let i = 1; i < 5; i++) { c.beginPath();
+    c.ellipse(-L * .34, L * .02, L * (.16 + i * .16), L * (.07 + i * .062), 0, Math.PI, TAU); c.stroke(); }
+  c.fillStyle = 'rgba(255,255,255,.2)';
+  c.beginPath(); c.ellipse(-L * .08, -L * .24, L * .2, L * .05, -.12, 0, TAU); c.fill();
+  c.restore();
+  c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = Math.max(.5, L * .016);
+  c.beginPath(); c.moveTo(-L * .46, 0); c.quadraticCurveTo(0, L * .045, L * .46, 0); c.stroke();
   c.restore(); }
 function drawNymph(c, P, L, ph){
   c.strokeStyle = P.leg; c.lineWidth = Math.max(.6, L * .025); c.lineCap = 'round';
@@ -9564,7 +9658,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.14.3', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.14.4', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
