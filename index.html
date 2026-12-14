@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.14.1">
+<meta name="application-version" content="2026.12.14.2">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2256,7 +2256,7 @@ const NPC_AFTER = {lin:['pararasbora','labkit'], lan:['sakura','waterwheel'], hu
   gula:['treasurefish','ufo'], ohm:['robofish','circuit'], stray:['catsub','catgift'], chef:['scaler','yanagi','unagi','ice','shears','crab8','shucker','mail','rubber','fugu','fugulic','hazmat']};
 Object.assign(NPC_AFTER, {xiaocheng:['forktail','peacockgoby','brine20'], heteacher:['vampirefan','pompomcrab','fert'], amu:['kubotai','espei','vitamin']});
 const npcAfter = npc => NPC_AFTER[npc] || [];
-function npcQuestDone(npc){ if (NPCS[npc].cat) return !!state.catPet; const q = storyOfNpc(npc); return !!(q && storyState(q).done); }
+function npcQuestDone(npc){ if (NPCS[npc].cat) return !!state.catPet; const q = primaryStoryOfNpc(npc); return !!(q && storyState(q).done); }
 const anyName = k => (ITEMS[k] || DECOS[k] || SPECIES[k] || {}).name || k;
 const npcLimit = item => item === 'feeder10' ? 5 : ITEMS[item] ? (ITEMS[item].limit || 1) : DECOS[item] ? 1 : (SPECIES[item].npcLimit || 2);
 function npcBought(item){ const v = currentVisitor(); return v && state.npcBuy.key === v.key ? (state.npcBuy.n[item] || 0) : 0; }
@@ -6671,6 +6671,13 @@ STORY.chef = {npc:'chef', title:'總舖師的傳人', doneText:'已解鎖阿忠�
   {name:'海味', say:'「辦桌怎麼能少了海味？我需要一隻活跳跳的蝦或螃蟹，要夠大隻才上得了桌。」', goal:'交給阿忠師 1 隻長大八成以上的蝦或螃蟹（泰國蝦、藍螯蝦、毛蟹、澤蟹）', type:'give', n:1, pred:d => !!FOOD[d.sp] && ['shrimp', 'crab'].includes(FOOD[d.sp].c) && growRatio(d) >= .8, rw:{coins:400}, after:'「這隻夠肥！」阿忠師捏了捏殼，滿意地放進冰桶。'},
   {name:'拜師', say:'「你對食材這麼用心，要不要跟我學兩手？照規矩，拜師要包個紅包，意思意思就好。」', goal:'包 1,200 金幣的紅包拜師', type:'pay', cost:1200, btn:'包紅包（1,200 金幣）', rw:{tools:['spike', 'deba']}, after:'阿忠師從刀箱裡拿出一支活締針和一把出刃刀交給你：「刀是廚師的命，要好好照顧。」得到活締針和出刃刀！'},
   {name:'出師', say:'「工具給你了，現在讓我看看你的刀工。自己處理一尾魚，至少要活締放血再清肚，處理好放進冰箱。」', goal:'在「我的魚兒 → 廚房」親手處理一份食材（至少完成 2 個步驟）並放進冰箱', type:'check', base:() => ({n:state.stats.cooked2 | 0}), prog:b => [(state.stats.cooked2 | 0) - (b.n | 0), 1], rw:{coins:800}, after:'阿忠師拿起你處理的魚翻來翻去看了很久，終於點點頭：「可以出師了。以後我刀箱裡的寶貝，你想要什麼就跟我說。不過河豚跟電鰻，沒準備好千萬別亂碰。」'}]};
+STORY.an2 = {npc:'an', fac:'', after:'an', title:'橘子的午睡角落', doneText:'小安的魚缸旁邊多了一張小椅子', ch:[
+  {name:'缸邊的橘色影子', say:'「我放學來的時候，橘子又趴在魚缸旁邊睡覺了。牠好像把這裡當成自己的午睡角落。我們也幫魚缸做一個安安靜靜休息的地方，好不好？」', goal:'魚缸舒適度達到 30（擺造景可以提高舒適度，貓咪庭院也很適合）', type:'check', prog:() => [comfort(), 30], rw:{coins:150}, after:'小安把臉貼近玻璃，小小聲地說：「魚游過去的時候都變慢了，好像也想睡午覺。」'},
+  {name:'一張午睡的畫', say:'「老師說，觀察動物要安靜地看，不可以敲玻璃。我想把橘子睡覺的樣子畫下來，你可以先拍一張魚缸的照片給我當範本嗎？」', goal:'從這一章開始，再拍 1 張魚缸照片', type:'check', base:() => ({n:state.stats.photos | 0}), prog:b => [(state.stats.photos | 0) - (b.n | 0), 1], rw:{coins:180}, after:'照片裡，橘子的影子落在玻璃上，魚群剛好從影子下面游過去。小安說這張要貼在他的魚缸旁邊。'},
+  {name:'角落的主人', say:'「阿公說，好的魚缸要讓每隻魚都有自己的位置。那這個安安靜靜的角落，你覺得要留給誰呢？」', goal:'做出選擇', type:'choice', choices:[
+    {label:'留給魚兒休息', cost:0, after:'魚兒一隻一隻游進造景後面，只露出慢慢擺動的尾巴。小安點點頭：「這裡是魚的房間，我們在外面看就好。」'},
+    {label:'留給橘子午睡', cost:0, after:'橘子在魚缸邊蜷成一團，尾巴偶爾垂下來晃一晃，魚在玻璃裡面慢慢地游。誰也沒有打擾誰。'}],
+   rw:{coins:300}, endText:'後來小安在自己的小魚缸旁邊也放了一張小椅子，說那是給來看魚的人坐的，坐下來，就不會敲玻璃了。'}]};
 const storyLocked = k => !!STORY[k].fac && repOf(STORY[k].fac) <= -30;
 function storyRewardBlock(k, outgoing){ const Q = STORY[k], s = storyState(k); if (s.done || !Q.unlock || s.ch !== Q.ch.length - 1) return '';
   const [sp, n] = Q.unlock, S = SPECIES[sp], sameKind = outgoing && SPECIES[outgoing.sp].kind === S.kind ? 1 : 0;
@@ -6684,7 +6691,8 @@ function chapterReady(k){ const Q = STORY[k], s = storyState(k); if (s.done || s
   if (C.type === 'give') return state.fish.some(C.pred);
   if (C.type === 'pay') return state.coins >= C.cost && (!C.req || C.req());
   return state.coins >= Math.min(...C.choices.map(o => o.cost)); }
-const storyOfNpc = npc => Object.keys(STORY).find(k => STORY[k].npc === npc);
+const storyOfNpc = npc => { const ks = Object.keys(STORY).filter(k => STORY[k].npc === npc); return ks.find(k => !storyState(k).done) || ks[0]; };
+const primaryStoryOfNpc = npc => Object.keys(STORY).find(k => STORY[k].npc === npc && !STORY[k].after);
 const storyNow = () => { const v = currentVisitor(), k = v && storyOfNpc(v.npc); return k && chapterReady(k) ? k : ''; };
 const reStory = () => { if (sheetKind === 'shop') renderShop(); else if (sheetKind === 'list') renderList(); };
 const storyHere = k => { const v = currentVisitor(); return !!v && v.npc === STORY[k].npc; };
@@ -6706,7 +6714,7 @@ function finishChapter(k, after, rp){ const Q = STORY[k], s = storyState(k), C =
   const rs = addRep(rp); state.stats.chapters = (state.stats.chapters | 0) + 1;
   logEv('〈' + Q.title + '〉' + C.name + '完成' + (rs ? '（' + rs + '）' : ''));
   s.ch++; s.n = 0; s.b = {}; const leave = rotateVisitor(Q.npc);
-  if (s.ch >= Q.ch.length) { s.done = 1; if(k==='moreau'){logEv('張醫師永久死亡；林博士永久轉化為殭屍');state.firstVisit=null;state.npcConflict=null;} state.stats.stories = (state.stats.stories | 0) + 1; if (!Q.unlock) { logEv('完成劇情〈' + Q.title + '〉'); celebrate({kind:'tool', k:'yanagi', tier:3, head:'劇情完結', title:'〈' + Q.title + '〉完結', text:after + (rw.coins ? ' 獲得 ' + rw.coins + ' 金幣。' : '') + ' 以後' + NPCS[Q.npc].name + '來店裡時，會賣只有你買得到的私藏：' + npcAfter(Q.npc).map(anyName).join('、') + '。' + leave}); } else { const [sp, n] = Q.unlock, got = [];
+  if (s.ch >= Q.ch.length) { s.done = 1; if(k==='moreau'){logEv('張醫師永久死亡；林博士永久轉化為殭屍');state.firstVisit=null;state.npcConflict=null;} state.stats.stories = (state.stats.stories | 0) + 1; if (!Q.unlock) { logEv('完成劇情〈' + Q.title + '〉'); celebrate({kind:'tool', k:'yanagi', tier:3, head:'劇情完結', title:'〈' + Q.title + '〉完結', text:after + (C.endText ? ' ' + C.endText : '') + (rw.coins ? ' 獲得 ' + rw.coins + ' 金幣。' : '') + (Q.after ? '' : ' 以後' + NPCS[Q.npc].name + '來店裡時，會賣只有你買得到的私藏：' + npcAfter(Q.npc).map(anyName).join('、') + '。') + leave}); } else { const [sp, n] = Q.unlock, got = [];
     for (let i = 0; i < n; i++) { const d = newCreature(sp, {grow:18, sex:n > 1 ? (i ? 'f' : 'm') : undefined}); addCreature(d); got.push(d); }
     logEv('完成劇情〈' + Q.title + '〉，得到' + SPECIES[sp].name + '：' + got.map(d => d.name).join('、'));
     celebrate({kind:'fish', d:got[0], sp, tier:3, head:'劇情限定', title:'〈' + Q.title + '〉完結', text:after + (C.endText ? ' ' + C.endText : '') + ' 得到' + SPECIES[sp].name + (n > 1 ? '一對' : '') + '：' + got.map(d => '「' + d.name + '」').join('、') + '。' + (rs ? '（' + rs + '）' : '') + ' 以後' + NPCS[Q.npc].name + '來店裡時，會賣只有你買得到的私藏。' + leave}); } }
@@ -6719,7 +6727,7 @@ function renderStory(){
     const bar = mk('div', 'fbar'), fill = mk('i'); fill.style.left = (v < 0 ? 50 + v / 2 : 50) + '%'; fill.style.width = Math.abs(v) / 2 + '%'; fill.style.background = v < 0 ? '#ff7a6a' : F.col; bar.appendChild(fill);
     row.append(top, bar, mk('small', '', F.desc + '成員：' + F.npcs.map(n => NPCS[n].name).join('、') + '。' + (state.facGift[f] ? '已收到「' + DECOS[FAC_GIFT[f].deco].name + '」。' : '好感 50 會送你「' + DECOS[FAC_GIFT[f].deco].name + '」。') + (v >= 70 ? '跟他們買東西打 8 折。' : v >= 30 ? '跟他們買東西打 9 折。' : v <= -60 ? '他們不肯跟你做生意。' : v <= -30 ? '跟他們買東西要多付 30%，劇情也暫停了。' : ''))); sheetBody.appendChild(row); }
   if(npcDead('chang'))sheetBody.appendChild(mk('p','foot','世界紀錄：張醫師已永久死亡；林博士已永久轉化為殭屍。')); sheetBody.appendChild(mk('h4', 'sec', '劇情'));
-  for (const k of ['xiaocheng','heteacher','amu', ...Object.keys(STORY).filter(k => !['xiaocheng','heteacher','amu'].includes(k))]) renderStoryCard(k); }
+  for (const k of ['xiaocheng','heteacher','amu', ...Object.keys(STORY).filter(k => !['xiaocheng','heteacher','amu'].includes(k))]) { if (STORY[k].after && !storyState(STORY[k].after).done) continue; renderStoryCard(k); } }
 function renderStoryCard(k){ sheetBody.appendChild(storyCard(k, false)); }
 function storyCard(k, act){ const Q = STORY[k], s = storyState(k), N = NPCS[Q.npc], card = mk('div', 'story' + (s.done ? ' done' : '') + (act ? ' here' : '')), av = document.createElement('canvas'); av.width = 112; av.height = 112; av.className = 'sav';
   (N.alien ? drawAlienAvatar : drawAvatar)(av.getContext('2d'), N, 112);
@@ -6735,7 +6743,7 @@ function storyCard(k, act){ const Q = STORY[k], s = storyState(k), N = NPCS[Q.np
     if (here) { const b = mk('button', 'btn', '到水族店找' + N.name); b.addEventListener('click', () => { shopTab = 'visit'; openSheet('shop'); }); card.appendChild(b); }
     return card; }
   if (C.type === 'check' || C.type === 'pay') { const b = mk('button', 'btn', C.type === 'pay' ? (C.req && !C.req() ? C.reqText : C.btn || '付 ' + C.cost.toLocaleString('zh-TW') + ' 金幣') : ready ? '完成這一章' : '還沒達成'); b.disabled = !ready; b.addEventListener('click', () => {if(k==='moreau'&&s.ch===Q.ch.length-1&&!b.dataset.ok){b.dataset.ok='1';b.textContent='再次確認：永久死亡與轉化';return;}advanceStory(k);}); card.appendChild(b); }
-  else if (C.type === 'choice') { C.choices.forEach((o, i) => { const b = mk('button', 'btn' + (i ? ' ghost' : ''), o.label + '（' + o.cost + ' 金幣）'); b.disabled = state.coins < o.cost; b.addEventListener('click', () => { if (b.dataset.ok) advanceStory(k, i); else { b.dataset.ok = '1'; b.textContent = '確定「' + o.label + '」？再按一次'; } }); card.appendChild(b); }); card.appendChild(mk('p', 'sub', '兩個選擇都會完結這段劇情，但不同派系的反應會完全不同。')); }
+  else if (C.type === 'choice') { C.choices.forEach((o, i) => { const b = mk('button', 'btn' + (i ? ' ghost' : ''), o.label + '（' + o.cost + ' 金幣）'); b.disabled = state.coins < o.cost; b.addEventListener('click', () => { if (b.dataset.ok) advanceStory(k, i); else { b.dataset.ok = '1'; b.textContent = '確定「' + o.label + '」？再按一次'; } }); card.appendChild(b); }); card.appendChild(mk('p', 'sub', C.choices.some(o => o.rep && Object.keys(o.rep).length) ? '兩個選擇都會完結這段劇情，但不同派系的反應會完全不同。' : '兩個選擇都很好，選你喜歡的那個就好。')); }
   else { const ms = state.fish.filter(C.pred); if (!ms.length) card.appendChild(mk('p', 'sub', '現在缸裡沒有符合的魚。'));
     else { const pk = mk('div', 'opick'); for (const d of ms) { const b = mk('button', 'chipbtn' + (rt.stPick === d.id ? ' on' : ''), rt.stPick === d.id ? '確定交出 ' + d.name + '？' : d.name + '・' + labelOf(d)); b.addEventListener('click', () => { if (rt.stPick === d.id) giveStory(k, d); else { rt.stPick = d.id; reStory(); } }); pk.appendChild(b); } card.appendChild(pk); } }
   return card; }
@@ -9542,7 +9550,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.14.1', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.14.2', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
