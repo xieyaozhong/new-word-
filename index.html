@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.15.1">
+<meta name="application-version" content="2026.12.15.3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1113,6 +1113,9 @@ function expeditionSites(R){
   return {...R.sites,
     sakuravalley:{name:'櫻花溪谷',type:'幻想溪谷',mark:'sakura',lat:R.home.lat+.085,lon:R.home.lon+.105,danger:.03,sick:.03,fc:.5,dc:.3,coinK:1.1,friends:[['sakuratetra',6],['medaka',3],['cherry',2]],decos:['sakurabranch','pebbles'],desc:'虛構的山間溪谷，兩岸山櫻花開得正盛，花瓣落在水面上，像一條粉色的路。',tales:['跟著一群櫻花燈在落櫻裡游來游去。','在溪邊的石頭上曬了好久的太陽。','有隻橘貓在岸邊的長椅上睡覺，完全沒發現牠。'],death:'在櫻花林裡迷了路，沒有游回來'},
     lavenderchannel:{name:'薰衣草田水道',type:'幻想花田水道',mark:'lavender',lat:R.home.lat-.065,lon:R.home.lon+.13,danger:.025,sick:.04,fc:.5,dc:.3,coinK:1.1,friends:[['lavendertetra',6],['medaka',2],['frog',2]],decos:['bacopa','waterfern'],desc:'虛構的花田水道，薰衣草田邊的灌溉溝渠水流緩慢，紫色花穗的倒影在水裡輕輕搖。',tales:['在薰衣草的倒影裡慢慢游了一圈。','聽到田邊有人在喝茶聊天。','跟一群薰衣草燈在水草上方排成一列。'],death:'在花田的水道裡睡著了，沒有游回來'},
+    tamsui:{name:'淡水河・紅樹林',type:'河口紅樹林',mark:'mangrove',lat:R.home.lat+.16,lon:R.home.lon-.10,danger:.06,sick:.05,fc:.5,dc:.3,coinK:1.2,friends:[['fiddler',5],['mudskipper',4],['glasseel',1]],decos:['reedblind','shells'],desc:'台灣北部的淡水河口，河岸有全世界最大面積的水筆仔純林，漲潮時變成水上森林，退潮後泥灘上滿是招潮蟹和彈塗魚。地圖位置為示意，方向朝西北。',tales:['退潮時跟彈塗魚一起在泥灘上跳來跳去。','水筆仔的胎生苗像一支支綠色的筆插在泥裡。','看到成群鷺鳥在黃昏時飛回紅樹林。'],death:'漲潮時在紅樹林裡迷了路，沒有游回來'},
+    zhuoshui:{name:'濁水溪・西螺大橋',type:'大河下游',mark:'zhuoshui',lat:R.home.lat-.13,lon:R.home.lon-.07,danger:.07,sick:.06,fc:.45,dc:.3,coinK:1.3,friends:[['opsari',4],['hemimyzon',2],['mittencrab',2]],decos:['bridge','pebbles'],desc:'全長186公里、台灣最長的河川，發源於合歡山，上游地質脆弱，河水長年夾帶泥沙而混濁，肥沃的黑泥沖積出彰化雲林平原。紅色的西螺大橋橫跨下游。地圖位置為示意，方向朝西南。',tales:['河水灰灰濁濁的，躲在裡面誰都看不見牠。','從紅色的西螺大橋底下游過去，橋好長好長。','在黑泥灘邊遇到一隻毛茸茸螯的毛蟹。'],death:'被濁水溪的急流沖向出海口，沒有游回來'},
+    xiuguluan:{name:'秀姑巒溪・泛舟段',type:'峽谷激流',mark:'xiuguluan',lat:R.home.lat-.06,lon:R.home.lon+.20,danger:.1,sick:.03,fc:.5,dc:.35,coinK:1.4,friends:[['sicyo',4],['shibin',3],['kuhua',2],['sawacrab',1]],decos:['rock','canoe'],desc:'花東縱谷的秀姑巒溪是台灣東部最大的河，瑞穗到長虹橋一段穿過海岸山脈形成峽谷激流，是著名的泛舟河段，也是日本瓢鰭鰕虎等洄游魚蝦溯溪的生命廊道。地圖位置為示意，方向朝東南。',tales:['跟著泛舟的橡皮艇在激流裡衝了一段，好刺激。','看到一群小鰕虎貼著石頭逆流往上爬。','峽谷兩邊的山壁好高，水聲轟隆隆的。'],death:'在峽谷激流裡被漩渦捲走，沒有游回來'},
     moonabyss:{name:'沉月深淵',type:'幻想深海',lat:R.home.lat-.14,lon:R.home.lon-.19,danger:.12,sick:.035,fc:.48,dc:.55,coinK:1.8,friends:[['moonlantern',6],['abyssribbon',3],['crystalfin',1]],decos:['moonrelic','abysscrystal','pearlcompass'],desc:'虛構的深海秘境，月光在海底裂谷凝成晶體，沉沒文明的遺物散落其間。',tales:['跟著月燈魚穿過一片幽藍光海。','在沉沒石門旁發現古老符文。','一條銀色長影從晶體峽谷游過。'],death:'在深海裂谷迷失了方向'}};
 }
 function applyRegion(r){ const R = regionData(r); if (!R) { HOME = null; SITES = {}; GEO = null; return; }
@@ -8155,7 +8158,24 @@ function drawExpoMap(){
     else if (S.mark === 'lavender') { c.strokeStyle = '#5ab4c4'; c.lineWidth = 2.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(q[0] - 28, q[1] + 12); c.quadraticCurveTo(q[0], q[1] + 4, q[0] + 28, q[1] + 12); c.stroke();
       for (let row = 0; row < 3; row++) for (let i = 0; i < 7; i++) { const x = q[0] - 24 + i * 8 + row * 3, y = q[1] - 4 - row * 7;
         c.strokeStyle = '#5a7a4a'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, y + 6); c.lineTo(x, y); c.stroke();
-        c.fillStyle = row % 2 ? '#9a86d8' : '#7a64c0'; c.beginPath(); c.ellipse(x, y - 2.5, 2.2, 4, 0, 0, TAU); c.fill(); } } }
+        c.fillStyle = row % 2 ? '#9a86d8' : '#7a64c0'; c.beginPath(); c.ellipse(x, y - 2.5, 2.2, 4, 0, 0, TAU); c.fill(); } }
+    else if (S.mark === 'mangrove') { c.fillStyle = 'rgba(122,96,66,.55)'; c.beginPath(); c.ellipse(q[0], q[1] + 13, 30, 7, 0, 0, TAU); c.fill();
+      c.strokeStyle = '#5ab4c4'; c.lineWidth = 2.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(q[0] - 30, q[1] + 16); c.quadraticCurveTo(q[0], q[1] + 9, q[0] + 30, q[1] + 16); c.stroke();
+      for (const [dx, r] of [[-19, 10], [-2, 13], [16, 10]]) { c.strokeStyle = '#5a4632'; c.lineWidth = 1.6; c.beginPath();
+        for (const a of [-.7, -.25, .25, .7]) { c.moveTo(q[0] + dx, q[1] + 4); c.lineTo(q[0] + dx + Math.sin(a) * 9, q[1] + 13); } c.stroke();
+        c.fillStyle = 'rgba(74,140,84,.94)'; dot(c, q[0] + dx, q[1] - 6, r); c.fillStyle = 'rgba(110,176,110,.95)'; dot(c, q[0] + dx - r * .35, q[1] - 6 - r * .3, r * .55); }
+      c.fillStyle = '#e06840'; dot(c, q[0] - 12, q[1] + 14, 2.4); dot(c, q[0] + 10, q[1] + 15, 2.4); }
+    else if (S.mark === 'zhuoshui') { c.strokeStyle = 'rgba(110,96,80,.9)'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(q[0] - 30, q[1] + 12); c.quadraticCurveTo(q[0], q[1] + 4, q[0] + 30, q[1] + 12); c.stroke();
+      c.strokeStyle = 'rgba(150,134,112,.8)'; c.lineWidth = 3; c.beginPath(); c.moveTo(q[0] - 28, q[1] + 10); c.quadraticCurveTo(q[0], q[1] + 3, q[0] + 28, q[1] + 10); c.stroke();
+      c.strokeStyle = '#c23b2e'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(q[0] - 28, q[1] - 2); c.lineTo(q[0] + 28, q[1] - 2); c.stroke();
+      c.lineWidth = 1.8; c.beginPath(); c.moveTo(q[0] - 28, q[1] - 2); c.quadraticCurveTo(q[0], q[1] - 20, q[0] + 28, q[1] - 2); c.stroke();
+      c.lineWidth = 1.3; c.beginPath(); for (let i = 0; i <= 6; i++) { const x = q[0] - 28 + i * 56 / 6, y = q[1] - 2 - Math.sin(i / 6 * Math.PI) * 9; c.moveTo(x, q[1] - 2); c.lineTo(x, y); } c.stroke(); }
+    else if (S.mark === 'xiuguluan') { c.fillStyle = 'rgba(96,110,92,.9)';
+      c.beginPath(); c.moveTo(q[0] - 32, q[1] + 14); c.lineTo(q[0] - 30, q[1] - 16); c.lineTo(q[0] - 14, q[1] - 8); c.lineTo(q[0] - 10, q[1] + 14); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(q[0] + 32, q[1] + 14); c.lineTo(q[0] + 30, q[1] - 18); c.lineTo(q[0] + 15, q[1] - 9); c.lineTo(q[0] + 11, q[1] + 14); c.closePath(); c.fill();
+      c.strokeStyle = '#5ab4c4'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(q[0] - 4, q[1] - 14); c.quadraticCurveTo(q[0] + 6, q[1] - 2, q[0] - 3, q[1] + 8); c.quadraticCurveTo(q[0] - 8, q[1] + 13, q[0] - 2, q[1] + 16); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 1.6; c.beginPath(); for (const [dx, dy] of [[-2, -8], [3, 0], [-4, 9]]) { c.moveTo(q[0] + dx - 4, q[1] + dy); c.quadraticCurveTo(q[0] + dx, q[1] + dy - 3, q[0] + dx + 4, q[1] + dy); } c.stroke();
+      c.fillStyle = '#e8862e'; c.beginPath(); c.ellipse(q[0] + 1, q[1] + 3, 6, 2.6, -.3, 0, TAU); c.fill(); } }
   const boxes = [[m.cx - 30, m.cy - 12, m.cx + 30, m.cy + 26]], pins = [];
   const keys = Object.keys(SITES).sort((a, b) => (a === expoSel) - (b === expoSel));
   for (const k of keys) { const S = SITES[k], q = P([S.lat, S.lon]), sel = k === expoSel; pins.push({k, x:q[0], y:q[1]});
@@ -9693,7 +9713,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.15.1', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.15.3', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
