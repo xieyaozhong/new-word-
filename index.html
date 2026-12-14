@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.14.5">
+<meta name="application-version" content="2026.12.15.2">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1113,6 +1113,9 @@ function expeditionSites(R){
   return {...R.sites,
     sakuravalley:{name:'櫻花溪谷',type:'幻想溪谷',mark:'sakura',lat:R.home.lat+.085,lon:R.home.lon+.105,danger:.03,sick:.03,fc:.5,dc:.3,coinK:1.1,friends:[['sakuratetra',6],['medaka',3],['cherry',2]],decos:['sakurabranch','pebbles'],desc:'虛構的山間溪谷，兩岸山櫻花開得正盛，花瓣落在水面上，像一條粉色的路。',tales:['跟著一群櫻花燈在落櫻裡游來游去。','在溪邊的石頭上曬了好久的太陽。','有隻橘貓在岸邊的長椅上睡覺，完全沒發現牠。'],death:'在櫻花林裡迷了路，沒有游回來'},
     lavenderchannel:{name:'薰衣草田水道',type:'幻想花田水道',mark:'lavender',lat:R.home.lat-.065,lon:R.home.lon+.13,danger:.025,sick:.04,fc:.5,dc:.3,coinK:1.1,friends:[['lavendertetra',6],['medaka',2],['frog',2]],decos:['bacopa','waterfern'],desc:'虛構的花田水道，薰衣草田邊的灌溉溝渠水流緩慢，紫色花穗的倒影在水裡輕輕搖。',tales:['在薰衣草的倒影裡慢慢游了一圈。','聽到田邊有人在喝茶聊天。','跟一群薰衣草燈在水草上方排成一列。'],death:'在花田的水道裡睡著了，沒有游回來'},
+    tamsui:{name:'淡水河・紅樹林',type:'河口紅樹林',mark:'mangrove',lat:R.home.lat+.16,lon:R.home.lon-.10,danger:.06,sick:.05,fc:.5,dc:.3,coinK:1.2,friends:[['fiddler',5],['mudskipper',4],['glasseel',1]],decos:['reedblind','shells'],desc:'台灣北部的淡水河口，河岸有全世界最大面積的水筆仔純林，漲潮時變成水上森林，退潮後泥灘上滿是招潮蟹和彈塗魚。地圖位置為示意，方向朝西北。',tales:['退潮時跟彈塗魚一起在泥灘上跳來跳去。','水筆仔的胎生苗像一支支綠色的筆插在泥裡。','看到成群鷺鳥在黃昏時飛回紅樹林。'],death:'漲潮時在紅樹林裡迷了路，沒有游回來'},
+    zhuoshui:{name:'濁水溪・西螺大橋',type:'大河下游',mark:'zhuoshui',lat:R.home.lat-.13,lon:R.home.lon-.07,danger:.07,sick:.06,fc:.45,dc:.3,coinK:1.3,friends:[['opsari',4],['hemimyzon',2],['mittencrab',2]],decos:['bridge','pebbles'],desc:'全長186公里、台灣最長的河川，發源於合歡山，上游地質脆弱，河水長年夾帶泥沙而混濁，肥沃的黑泥沖積出彰化雲林平原。紅色的西螺大橋橫跨下游。地圖位置為示意，方向朝西南。',tales:['河水灰灰濁濁的，躲在裡面誰都看不見牠。','從紅色的西螺大橋底下游過去，橋好長好長。','在黑泥灘邊遇到一隻毛茸茸螯的毛蟹。'],death:'被濁水溪的急流沖向出海口，沒有游回來'},
+    xiuguluan:{name:'秀姑巒溪・泛舟段',type:'峽谷激流',mark:'xiuguluan',lat:R.home.lat-.06,lon:R.home.lon+.20,danger:.1,sick:.03,fc:.5,dc:.35,coinK:1.4,friends:[['sicyo',4],['shibin',3],['kuhua',2],['sawacrab',1]],decos:['rock','canoe'],desc:'花東縱谷的秀姑巒溪是台灣東部最大的河，瑞穗到長虹橋一段穿過海岸山脈形成峽谷激流，是著名的泛舟河段，也是日本瓢鰭鰕虎等洄游魚蝦溯溪的生命廊道。地圖位置為示意，方向朝東南。',tales:['跟著泛舟的橡皮艇在激流裡衝了一段，好刺激。','看到一群小鰕虎貼著石頭逆流往上爬。','峽谷兩邊的山壁好高，水聲轟隆隆的。'],death:'在峽谷激流裡被漩渦捲走，沒有游回來'},
     moonabyss:{name:'沉月深淵',type:'幻想深海',lat:R.home.lat-.14,lon:R.home.lon-.19,danger:.12,sick:.035,fc:.48,dc:.55,coinK:1.8,friends:[['moonlantern',6],['abyssribbon',3],['crystalfin',1]],decos:['moonrelic','abysscrystal','pearlcompass'],desc:'虛構的深海秘境，月光在海底裂谷凝成晶體，沉沒文明的遺物散落其間。',tales:['跟著月燈魚穿過一片幽藍光海。','在沉沒石門旁發現古老符文。','一條銀色長影從晶體峽谷游過。'],death:'在深海裂谷迷失了方向'}};
 }
 function applyRegion(r){ const R = regionData(r); if (!R) { HOME = null; SITES = {}; GEO = null; return; }
@@ -1344,7 +1347,7 @@ const DECOS = {
   tidehourglass:{name:'潮汐沙漏',price:1250,comfort:20,w:88,h:136,desc:'深色木架托著透亮沙漏，金砂沿著細流緩緩落下，像把一輪潮汐收進玻璃裡。'},
   shellgramophone:{name:'水底唱機',price:2180,comfort:25,w:124,h:126,desc:'舊木唱機接上海螺喇叭，唱針停在緩緩旋轉的圓盤上，銅綠與珍珠光一起留住往日旋律。'},
   bamboura:{name:'竹筏',price:460,comfort:12,w:136,h:72,desc:'幾根竹子用麻繩綁成的小筏，斜桅上掛著一片舊帆，安靜停在缸底。'},
-  catcourtyard:{name:'貓咪庭院',price:880,comfort:18,w:152,h:98,desc:'小長椅上睡著一隻橘貓，旁邊放著一杯還冒著熱氣的茶。魚兒偶爾會好奇地游近，看看貓醒了沒。'},
+  catcourtyard:{name:'貓咪庭院',price:880,comfort:18,w:152,h:98,desc:'小長椅上睡著一隻橘貓，旁邊放著一杯還冒著熱氣的茶。魚兒偶爾會好奇地游近，看看貓醒了沒；牠睡一睡還會伸個懶腰、打個哈欠，再縮回去繼續睡。'},
   marimo: {name:'毬藻',   price:30,  comfort:6,  w:32,  h:30,  desc:'毛茸茸的綠色小球。'},
   rock:   {name:'青龍石', price:60,  comfort:6,  w:84,  h:52,  desc:'水草造景常用的灰色紋路石。'},
   vallis: {name:'苦草',   price:80,  comfort:10, w:76,  h:190, plant:true, desc:'細長的葉子會跟著水流擺動，魚喜歡在附近產卵。'},
@@ -4951,6 +4954,11 @@ function drawDecoShape(c, dc, t){
   switch (dc.k) {
     case 'catcourtyard': {
       const night = rt.lightK < .5, br = 1 + Math.sin(t * 1.15 + (dc.seed % 5)) * .022;
+      // every ~26s the cat stretches: rise, hold with a tiny tremble, settle back
+      const ss = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+      const cyc = (t + (dc.seed % 13)) % 26;
+      const st = cyc < 3.6 ? ss(cyc / 1.1) * (1 - ss((cyc - 2.3) / 1.3)) : 0;
+      const tr = st > .92 ? Math.sin(t * 21) * .35 : 0;
       // ground shadow, grass and paw prints
       c.fillStyle = 'rgba(8,24,20,.2)'; c.beginPath(); c.ellipse(0, -1, 70, 5, 0, 0, TAU); c.fill();
       c.fillStyle = 'rgba(84,140,74,.5)'; c.beginPath(); c.ellipse(-52, -3, 24, 5, 0, 0, TAU); c.fill();
@@ -5002,47 +5010,64 @@ function drawDecoShape(c, dc, t){
       c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1.2; c.setLineDash([4, 3]);
       rr(c, -46, -42, 54, 6, 3); c.stroke(); c.setLineDash([]);
       // sleeping orange cat, curled on the cushion
-      c.save(); c.translate(-19, -44); c.scale(br, 2 - br);
-      const tail = Math.sin(t * .9 + (dc.seed % 4)) * 2.2;
+      c.save(); c.translate(-19, -44); c.scale(br * (1 + .035 * st), (2 - br) * (1 - .02 * st));
+      const tail = Math.sin(t * .9 + (dc.seed % 4)) * 2.2 * (1 - .55 * st);
       c.strokeStyle = '#e8933c'; c.lineWidth = 7; c.beginPath();
-      c.moveTo(18, -6); c.quadraticCurveTo(33, -4, 31, -15 + tail); c.stroke();
+      c.moveTo(18, -6); c.quadraticCurveTo(33 + 2 * st, -4 - 3 * st, 30 + 4 * st, -15 - 8 * st + tail); c.stroke();
       c.strokeStyle = '#c96f22'; c.lineWidth = 2.2; c.beginPath();
-      c.moveTo(26, -6 + tail * .4); c.lineTo(31, -9 + tail * .7);
-      c.moveTo(29, -11 + tail * .7); c.lineTo(32, -14 + tail); c.stroke();
+      c.moveTo(26 + 2 * st, -6 - 3 * st + tail * .4); c.lineTo(31 + 3 * st, -9 - 5 * st + tail * .7);
+      c.moveTo(28 + 3 * st, -11 - 6 * st + tail * .7); c.lineTo(31 + 4 * st, -14 - 8 * st + tail); c.stroke();
       c.fillStyle = lg(c, -26, -22, 26, 0, [[0,'#f6b25e'],[.55,'#f09a3e'],[1,'#d97e28']]);
-      c.beginPath(); c.ellipse(0, -10, 27, 13, 0, 0, TAU); c.fill();
-      c.fillStyle = '#fdeeda'; c.beginPath(); c.ellipse(6, -5, 16, 7, 0, 0, TAU); c.fill();
+      c.beginPath(); c.ellipse(-2.5 * st, -10 + 1.4 * st, 27 + 5 * st, 13 - 1.7 * st, 0, 0, TAU); c.fill();
+      c.fillStyle = '#fdeeda'; c.beginPath(); c.ellipse(6 - 2 * st, -5 + .9 * st, 16 + 3 * st, 7 - .8 * st, 0, 0, TAU); c.fill();
       c.strokeStyle = 'rgba(180,95,25,.75)'; c.lineWidth = 2.4;
-      for (const sx of [-14, -5, 4]) { c.beginPath(); c.moveTo(sx, -21); c.quadraticCurveTo(sx + 2, -15, sx, -10); c.stroke(); }
-      // head resting on paws
-      c.fillStyle = '#f2a44a'; dot(c, -24, -13, 11);
+      for (const sx of [-14, -5, 4]) { const bx = sx - 3 * st; c.beginPath(); c.moveTo(bx, -21 + 2.6 * st); c.quadraticCurveTo(bx + 2, -15 + 1.8 * st, bx, -10 + 1.2 * st); c.stroke(); }
+      // head resting on paws; during the stretch it slides forward and dips
+      const hx = -24 - 5.5 * st + tr * .4, hy = -13 + 2.6 * st;
+      c.fillStyle = '#f2a44a'; dot(c, hx, hy, 11);
       for (const sx of [-1, 1]) {
-        c.beginPath(); c.moveTo(-24 + sx * 9, -19); c.lineTo(-24 + sx * 10, -29); c.lineTo(-24 + sx * 2, -23); c.closePath(); c.fill();
-        c.fillStyle = '#f6b8c8'; c.beginPath(); c.moveTo(-24 + sx * 7.6, -20.5); c.lineTo(-24 + sx * 8.4, -26.4); c.lineTo(-24 + sx * 3.6, -22.6); c.closePath(); c.fill();
+        const flat = 2.6 * st;
+        c.beginPath(); c.moveTo(hx + sx * 9, hy - 6); c.lineTo(hx + sx * (10 + 1.6 * st), hy - 16 + flat); c.lineTo(hx + sx * 2, hy - 10); c.closePath(); c.fill();
+        c.fillStyle = '#f6b8c8'; c.beginPath(); c.moveTo(hx + sx * 7.6, hy - 7.5); c.lineTo(hx + sx * (8.4 + 1.2 * st), hy - 13.4 + flat); c.lineTo(hx + sx * 3.6, hy - 9.6); c.closePath(); c.fill();
         c.fillStyle = '#f2a44a';
       }
       c.strokeStyle = 'rgba(180,95,25,.8)'; c.lineWidth = 1.8;
-      c.beginPath(); c.moveTo(-28, -23); c.lineTo(-27, -19); c.moveTo(-21, -23.5); c.lineTo(-21, -19.5); c.stroke();
+      c.beginPath(); c.moveTo(hx - 4, hy - 10); c.lineTo(hx - 3, hy - 6); c.moveTo(hx + 3, hy - 10.5); c.lineTo(hx + 3, hy - 6.5); c.stroke();
       c.strokeStyle = '#7a4a1e'; c.lineWidth = 1.7;
-      for (const sx of [-1, 1]) { c.beginPath(); c.arc(-24 + sx * 4.6, -14, 2.6, .25, Math.PI - .25); c.stroke(); }
-      c.fillStyle = '#e87a8a'; dot(c, -24, -10.6, 1.5);
-      c.strokeStyle = 'rgba(122,74,30,.8)'; c.lineWidth = 1.1;
-      c.beginPath(); c.arc(-25.4, -9.4, 1.6, .2, Math.PI * .8); c.stroke();
-      c.beginPath(); c.arc(-22.6, -9.4, 1.6, .2, Math.PI * .8); c.stroke();
-      c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = .9;
-      for (const sx of [-1, 1]) for (const wy of [-11.5, -9.5]) {
-        c.beginPath(); c.moveTo(-24 + sx * 6, wy); c.lineTo(-24 + sx * 13, wy - 1); c.stroke();
+      for (const sx of [-1, 1]) { c.beginPath(); c.arc(hx + sx * 4.6, hy - 1, 2.6 - .55 * st, .25, Math.PI - .25); c.stroke(); }
+      c.fillStyle = '#e87a8a'; dot(c, hx, hy + 2.4, 1.5);
+      const yw = ss((st - .45) / .4);
+      if (yw > .02) { // yawn at the peak of the stretch
+        c.fillStyle = '#8a4a3a'; c.beginPath(); c.ellipse(hx, hy + 5.8, 2.6 * yw, 3.4 * yw, 0, 0, TAU); c.fill();
+        c.fillStyle = '#e87a8a'; c.beginPath(); c.ellipse(hx, hy + 5.8 + 1.8 * yw, 1.7 * yw, 1.2 * yw, 0, 0, TAU); c.fill();
+      } else {
+        c.strokeStyle = 'rgba(122,74,30,.8)'; c.lineWidth = 1.1;
+        c.beginPath(); c.arc(hx - 1.4, hy + 3.6, 1.6, .2, Math.PI * .8); c.stroke();
+        c.beginPath(); c.arc(hx + 1.4, hy + 3.6, 1.6, .2, Math.PI * .8); c.stroke();
       }
-      c.fillStyle = '#f6b25e'; c.beginPath(); c.ellipse(-30, -3, 7, 3.6, 0, 0, TAU); c.fill();
-      c.beginPath(); c.ellipse(-16, -2.6, 7, 3.6, 0, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = .9;
+      for (const sx of [-1, 1]) for (const wy of [1.5, 3.5]) {
+        c.beginPath(); c.moveTo(hx + sx * 6, hy + wy); c.lineTo(hx + sx * 13, hy + wy - 1 + 1.6 * st); c.stroke();
+      }
+      // front legs: tucked under the chin asleep, stretched out to the bench edge awake-ish
+      const legs = [[-30 - 1 * st + tr, -3 - 1 * st, 7 + 3 * st, 3.6 - .6 * st], [-16 - 12 * st + tr, -2.6 + 1.6 * st, 7 + 3.5 * st, 3.6 - .4 * st]];
+      c.fillStyle = '#f6b25e';
+      for (const [lx, ly, lrx, lry] of legs) { c.beginPath(); c.ellipse(lx, ly, lrx, lry, 0, 0, TAU); c.fill(); }
       c.strokeStyle = 'rgba(180,95,25,.7)'; c.lineWidth = 1.1;
-      for (const px of [-32, -18]) { c.beginPath(); c.moveTo(px, -5.4); c.lineTo(px, -1.4); c.stroke(); }
+      for (const [lx, ly, lrx] of legs) for (const to of [2.6, 5.2]) {
+        const tx = lx - lrx + to; c.beginPath(); c.moveTo(tx, ly - 2.2); c.lineTo(tx - .8 * st, ly + 2); c.stroke();
+      }
+      if (st > .25) { // toe beans spread at the paw tips
+        c.save(); c.globalAlpha = ss((st - .25) / .5); c.fillStyle = '#f2a0b0';
+        for (const [lx, ly, lrx] of legs) for (const bo of [-1.7, 0, 1.7]) dot(c, lx - lrx + 1.6, ly + bo, 1.05);
+        c.restore();
+      }
       c.restore();
       // floating Zzz
       c.fillStyle = 'rgba(220,235,255,.9)'; c.font = '700 9px sans-serif'; c.textAlign = 'center';
       for (let i = 0; i < 3; i++) {
         const k = (t * .22 + i / 3) % 1;
-        c.save(); c.globalAlpha = Math.sin(k * Math.PI) * .9;
+        c.save(); c.globalAlpha = Math.sin(k * Math.PI) * .9 * (1 - st);
         c.font = '700 ' + (7 + k * 6).toFixed(1) + 'px sans-serif';
         c.fillText('z', -38 - k * 6, -70 - k * 20); c.restore();
       }
@@ -8133,7 +8158,24 @@ function drawExpoMap(){
     else if (S.mark === 'lavender') { c.strokeStyle = '#5ab4c4'; c.lineWidth = 2.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(q[0] - 28, q[1] + 12); c.quadraticCurveTo(q[0], q[1] + 4, q[0] + 28, q[1] + 12); c.stroke();
       for (let row = 0; row < 3; row++) for (let i = 0; i < 7; i++) { const x = q[0] - 24 + i * 8 + row * 3, y = q[1] - 4 - row * 7;
         c.strokeStyle = '#5a7a4a'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, y + 6); c.lineTo(x, y); c.stroke();
-        c.fillStyle = row % 2 ? '#9a86d8' : '#7a64c0'; c.beginPath(); c.ellipse(x, y - 2.5, 2.2, 4, 0, 0, TAU); c.fill(); } } }
+        c.fillStyle = row % 2 ? '#9a86d8' : '#7a64c0'; c.beginPath(); c.ellipse(x, y - 2.5, 2.2, 4, 0, 0, TAU); c.fill(); } }
+    else if (S.mark === 'mangrove') { c.fillStyle = 'rgba(122,96,66,.55)'; c.beginPath(); c.ellipse(q[0], q[1] + 13, 30, 7, 0, 0, TAU); c.fill();
+      c.strokeStyle = '#5ab4c4'; c.lineWidth = 2.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(q[0] - 30, q[1] + 16); c.quadraticCurveTo(q[0], q[1] + 9, q[0] + 30, q[1] + 16); c.stroke();
+      for (const [dx, r] of [[-19, 10], [-2, 13], [16, 10]]) { c.strokeStyle = '#5a4632'; c.lineWidth = 1.6; c.beginPath();
+        for (const a of [-.7, -.25, .25, .7]) { c.moveTo(q[0] + dx, q[1] + 4); c.lineTo(q[0] + dx + Math.sin(a) * 9, q[1] + 13); } c.stroke();
+        c.fillStyle = 'rgba(74,140,84,.94)'; dot(c, q[0] + dx, q[1] - 6, r); c.fillStyle = 'rgba(110,176,110,.95)'; dot(c, q[0] + dx - r * .35, q[1] - 6 - r * .3, r * .55); }
+      c.fillStyle = '#e06840'; dot(c, q[0] - 12, q[1] + 14, 2.4); dot(c, q[0] + 10, q[1] + 15, 2.4); }
+    else if (S.mark === 'zhuoshui') { c.strokeStyle = 'rgba(110,96,80,.9)'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(q[0] - 30, q[1] + 12); c.quadraticCurveTo(q[0], q[1] + 4, q[0] + 30, q[1] + 12); c.stroke();
+      c.strokeStyle = 'rgba(150,134,112,.8)'; c.lineWidth = 3; c.beginPath(); c.moveTo(q[0] - 28, q[1] + 10); c.quadraticCurveTo(q[0], q[1] + 3, q[0] + 28, q[1] + 10); c.stroke();
+      c.strokeStyle = '#c23b2e'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(q[0] - 28, q[1] - 2); c.lineTo(q[0] + 28, q[1] - 2); c.stroke();
+      c.lineWidth = 1.8; c.beginPath(); c.moveTo(q[0] - 28, q[1] - 2); c.quadraticCurveTo(q[0], q[1] - 20, q[0] + 28, q[1] - 2); c.stroke();
+      c.lineWidth = 1.3; c.beginPath(); for (let i = 0; i <= 6; i++) { const x = q[0] - 28 + i * 56 / 6, y = q[1] - 2 - Math.sin(i / 6 * Math.PI) * 9; c.moveTo(x, q[1] - 2); c.lineTo(x, y); } c.stroke(); }
+    else if (S.mark === 'xiuguluan') { c.fillStyle = 'rgba(96,110,92,.9)';
+      c.beginPath(); c.moveTo(q[0] - 32, q[1] + 14); c.lineTo(q[0] - 30, q[1] - 16); c.lineTo(q[0] - 14, q[1] - 8); c.lineTo(q[0] - 10, q[1] + 14); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(q[0] + 32, q[1] + 14); c.lineTo(q[0] + 30, q[1] - 18); c.lineTo(q[0] + 15, q[1] - 9); c.lineTo(q[0] + 11, q[1] + 14); c.closePath(); c.fill();
+      c.strokeStyle = '#5ab4c4'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(q[0] - 4, q[1] - 14); c.quadraticCurveTo(q[0] + 6, q[1] - 2, q[0] - 3, q[1] + 8); c.quadraticCurveTo(q[0] - 8, q[1] + 13, q[0] - 2, q[1] + 16); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 1.6; c.beginPath(); for (const [dx, dy] of [[-2, -8], [3, 0], [-4, 9]]) { c.moveTo(q[0] + dx - 4, q[1] + dy); c.quadraticCurveTo(q[0] + dx, q[1] + dy - 3, q[0] + dx + 4, q[1] + dy); } c.stroke();
+      c.fillStyle = '#e8862e'; c.beginPath(); c.ellipse(q[0] + 1, q[1] + 3, 6, 2.6, -.3, 0, TAU); c.fill(); } }
   const boxes = [[m.cx - 30, m.cy - 12, m.cx + 30, m.cy + 26]], pins = [];
   const keys = Object.keys(SITES).sort((a, b) => (a === expoSel) - (b === expoSel));
   for (const k of keys) { const S = SITES[k], q = P([S.lat, S.lon]), sel = k === expoSel; pins.push({k, x:q[0], y:q[1]});
@@ -9671,7 +9713,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.14.5', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.15.2', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
