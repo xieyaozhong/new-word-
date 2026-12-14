@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.14.2">
+<meta name="application-version" content="2026.12.14.3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -895,6 +895,11 @@ Object.assign(SPECIES,{"blacktipshark":{"name":"黑鰭礁鯊","kind":"fish","exp
 Object.assign(SPECIES,{"hammerhead":{"name":"雙髻鯊（鎚頭鯊）","kind":"fish","expansion":true,"draw":"shark","price":8500,"len":115,"interval":75,"value":38,"zone":"mid","speed":1.05,"tags":["鯊魚","新夥伴","幻想海洋"],"traits":["幻想水族箱物種，不主動捕食其他魚"],"morphs":["原色","銀白","深海"],"desc":"橫向延伸的鎚形頭部，雙眼位於兩端。"},"goblinshark":{"name":"哥布林鯊（歐氏尖吻鮫）","kind":"fish","expansion":true,"draw":"shark","price":12000,"len":110,"interval":75,"value":52,"zone":"mid","speed":0.55,"tags":["鯊魚","新夥伴","幻想海洋"],"traits":["幻想水族箱物種，不主動捕食其他魚"],"morphs":["原色","銀白","深海"],"desc":"深海鯊魚，具有扁長尖吻及可向前伸出的顎部。"}});
 for(const [k,ratio,meal,cd] of [['blacktipshark',.65,22,5],['blueshark',.72,18,4],['tigershark',.90,13,3],['whiteshark',.95,12,3],['hammerhead',.82,16,4],['goblinshark',.75,20,6]]){const S=SPECIES[k];Object.assign(S,{livefood:true,voracious:90,hunt:{ratio,on:'fish'},sharkMeal:meal,sharkCd:cd});S.tags.push('掠食','高食量');S.traits=['只吃活餌，食量極大','活餌不足時會連續追捕並吃掉較小的魚，建議獨立飼養','幻想水族箱物種'];}
 SPECIES.remora={name:'鮣魚（吸盤魚）',kind:'fish',expansion:true,draw:'remora',price:1600,len:48,interval:65,value:9,zone:'mid',speed:.85,tags:['共生','鯊魚','新夥伴'],traits:['不會被鯊魚捕食','會跟隨同缸鯊魚，分享捕食後的食物碎屑'],morphs:['銀灰','深褐','銀白'],desc:'頭頂具有吸盤，常依附鯊魚等大型海洋動物。'};
+/* Muse's daily pick (2026-12-14): sakura & lavender tetras */
+Object.assign(SPECIES, {
+  sakuratetra:{name:'櫻花燈', kind:'fish', expansion:true, draw:'tetra', price:130, len:38, interval:55, value:3, zone:'mid', speed:.95, school:true, glow:true, tags:['群游','櫻花','新夥伴'], traits:['成群游動時像一陣落櫻，六隻以上更開心','關燈後身上的花瓣斑會微微發光，像夜櫻'], morphs:['櫻粉','夜櫻'], desc:'淡粉色的身體上散著櫻花花瓣形狀的斑紋，尾鰭邊緣染著深粉色。游過水草時，像春天提前進了魚缸。'},
+  lavendertetra:{name:'薰衣草燈', kind:'fish', expansion:true, draw:'tetra', price:110, len:36, interval:55, value:2, zone:'mid', speed:.85, school:true, tags:['群游','薰衣草','新夥伴'], traits:['個性溫和，喜歡在水草上方慢慢成群巡游','和櫻花燈一起養，粉紫兩群交錯游動特別好看'], morphs:['薰衣草','薄霧紫'], desc:'薰衣草紫的身體配上一條銀白側線，背鰭尖端有一抹深紫。安安靜靜的，像一小片會游泳的花田。'}
+});
 const EXPANSION_SPECIES = Object.keys(SPECIES).filter(k => SPECIES[k].expansion);
 Object.assign(GENE_TXT, {
   celestialdanio:'galaxy:密星:D:galaxy, red:火鰭:R:red', kubotai:'green:翠綠:R:green, swift:疾游:D:swift', espei:'gold:金鑽:R:xanth, long:長鰭:R:longfin',
@@ -913,6 +918,10 @@ for (const [k, s] of Object.entries({neon:'swift:疾光:D:swift', guppy:'opal:�
   if (SPECIES[k]) GENE_TXT[k] = (GENE_TXT[k] ? GENE_TXT[k] + ', ' : '') + s;
 GENE_TXT.octopus = "albino:白子:R:albino, ink:墨晶:R:melano, gold:黃金:R:xanth, blue:深海藍:R:blue, ruby:赤焰:R:red, violet:紫晶:R:violet, jade:翡翠:R:green, copper:赤銅:D:copper, cyan:冰海:R:cyan, pink:櫻花:R:pink, pearl:珍珠白:R:leuc, silver:銀甲:D:metal, ring:藍環紋:D:eyespot, stripe:斑馬紋:D:stripes, galaxy:星河:D:galaxy, mosaic:馬賽克:D:mosaic, snow:雪點:D:snow, opal:虹彩:D:opal, maze:迷宮紋:D:maze, web:薄紗腕:I:veil, longarm:長腕:D:longfin, giant:巨型:D:giant, dwarf:迷你:R:dwarf, goldEye:金瞳:D:goldEye, blueEye:藍瞳:R:blueEye, swift:疾游:D:swift, rich:聚寶:D:rich, hardy:強健:D:hardy, glow:微光:D:glow, ghost:幽靈:R:ghost";
 for(const k of ['blacktipshark','blueshark','tigershark','whiteshark','hammerhead','goblinshark']) GENE_TXT[k]=[GENE_TXT[k],'giant:巨型:D:giant, strong:強壯:D:strong, hardy:堅韌:D:hardy, swift:疾游:D:swift, dwarf:迷你:R:dwarf, rage:狂暴:D:rage, regen:再生:D:regen, dominate:統御:D:dominate, hunter:掠食:D:hunter, broadjaw:寬顎:I:broadjaw, streamlined:流線體型:I:streamlined, thickskin:厚皮:D:thickskin, stamina:耐力:D:stamina, keen:敏銳感知:D:keen, reflex:快速反應:D:reflex, longbody:修長:I:longbody, compact:短壯:R:compact, resilient:傷口癒合:D:resilient, blueeye:藍眼:R:blueEye'].filter(Boolean).join(', ');
+Object.assign(GENE_TXT, {
+  sakuratetra:'blush:腮紅:D:blush, snow:落櫻:D:snow, long:長鰭:R:longfin, pink:深櫻:R:pink',
+  lavendertetra:'opal:虹彩:D:opal, violet:深紫:R:violet, calm:悠哉:D:calm, long:長鰭:R:longfin'
+});
 const DOM_LABEL = {D:'顯性', R:'隱性', I:'不完全顯性'};
 const GENES = {};
 for (const sp of Object.keys(SPECIES)) { const S0 = SPECIES[sp]; if ((S0.kind !== 'fish' && !GENE_TXT[sp]) || S0.hidden || S0.alien || S0.myth || S0.story || S0.nogene || S0.moon) continue;
@@ -1768,6 +1777,8 @@ PAL.octopus = [{"b1":"#803a42","b2":"#f6a28b","sucker":"#f5d9c4"},{"b1":"#79583d
 Object.assign(PAL,{"blacktipshark":[{"b1":"#455c68","b2":"#a8bbc1","t1":"#455c68","t2":"#a8bbc1","sharkStyle":"blacktip"},{"b1":"#a4aeb4","b2":"#e5e8df","t1":"#a4aeb4","t2":"#e5e8df","sharkStyle":"blacktip"},{"b1":"#26364e","b2":"#718ca0","t1":"#26364e","t2":"#718ca0","sharkStyle":"blacktip"}],"tigershark":[{"b1":"#59646a","b2":"#b6b9ac","t1":"#59646a","t2":"#b6b9ac","sharkStyle":"tiger"},{"b1":"#a4aeb4","b2":"#e5e8df","t1":"#a4aeb4","t2":"#e5e8df","sharkStyle":"tiger"},{"b1":"#26364e","b2":"#718ca0","t1":"#26364e","t2":"#718ca0","sharkStyle":"tiger"}],"blueshark":[{"b1":"#24577d","b2":"#89bbd0","t1":"#24577d","t2":"#89bbd0","sharkStyle":"blue"},{"b1":"#a4aeb4","b2":"#e5e8df","t1":"#a4aeb4","t2":"#e5e8df","sharkStyle":"blue"},{"b1":"#26364e","b2":"#718ca0","t1":"#26364e","t2":"#718ca0","sharkStyle":"blue"}],"whiteshark":[{"b1":"#46515c","b2":"#aebbc1","t1":"#46515c","t2":"#aebbc1","sharkStyle":"white"},{"b1":"#a4aeb4","b2":"#e5e8df","t1":"#a4aeb4","t2":"#e5e8df","sharkStyle":"white"},{"b1":"#26364e","b2":"#718ca0","t1":"#26364e","t2":"#718ca0","sharkStyle":"white"}]});
 Object.assign(PAL,{"hammerhead":[{"b1":"#526b72","b2":"#a9c0bf","t1":"#526b72","t2":"#a9c0bf","sharkStyle":"hammer"},{"b1":"#a4aeb4","b2":"#e5e8df","t1":"#a4aeb4","t2":"#e5e8df","sharkStyle":"hammer"},{"b1":"#26364e","b2":"#718ca0","t1":"#26364e","t2":"#718ca0","sharkStyle":"hammer"}],"goblinshark":[{"b1":"#986b78","b2":"#e6b5b3","t1":"#986b78","t2":"#e6b5b3","sharkStyle":"goblin"},{"b1":"#a4aeb4","b2":"#e5e8df","t1":"#a4aeb4","t2":"#e5e8df","sharkStyle":"goblin"},{"b1":"#26364e","b2":"#718ca0","t1":"#26364e","t2":"#718ca0","sharkStyle":"goblin"}]});
 PAL.remora=[{b1:'#47565c',b2:'#aab9b8',t1:'#52636a',t2:'#9eafaf'},{b1:'#51463d',b2:'#a18d75',t1:'#65574b',t2:'#a18d75'},{b1:'#9caeb4',b2:'#e8ece5',t1:'#a5b5b9',t2:'#e8ece5'}];
+PAL.sakuratetra=[{b1:'#f2a7bb',b2:'#fff0f3',fin:'rgba(255,170,195,.6)',tail:'rgba(240,110,150,.75)',petals:'rgba(232,84,128,.85)',petalCore:'rgba(255,240,200,.95)',lat:'rgba(255,255,255,.55)',H:.32},{b1:'#4a2a4e',b2:'#8a5a8e',fin:'rgba(200,130,200,.55)',tail:'rgba(255,130,180,.8)',petals:'rgba(255,160,200,.95)',petalCore:'rgba(255,246,220,1)',lat:'rgba(255,200,230,.5)',H:.32}];
+PAL.lavendertetra=[{b1:'#9a86d8',b2:'#e6defc',fin:'rgba(190,170,245,.6)',tail:'rgba(150,125,225,.7)',lat:'rgba(245,242,255,.5)',dorsalPatch:'rgba(90,64,160,.85)',glitter:'rgba(240,235,255,.8)',H:.3},{b1:'#b9aede',b2:'#f2eefc',fin:'rgba(205,195,240,.55)',tail:'rgba(175,160,225,.65)',lat:'rgba(255,255,255,.45)',dorsalPatch:'rgba(130,110,190,.7)',H:.3}];
 function palette(sp, seed, m){
   const R = rng(seed), list = PAL[sp];
   let patches = null;
@@ -4550,6 +4561,7 @@ function drawFish(c, sp, P, L, ph, amp, ex){
     if (P.peng) { c.fillStyle = P.peng; c.beginPath(); c.moveTo(0, -H * .1); c.lineTo(b, -H * .08); c.lineTo(b, H * .12); c.lineTo(0, H * .08); c.closePath(); c.fill(); }
     if (P.shoulder) { c.fillStyle = P.shoulder; c.beginPath(); c.ellipse(L * .12, -H * .05, L * .05, H * .28, 0, 0, TAU); c.fill(); }
     if (P.glitter) { c.fillStyle = P.glitter; for (let i = 0; i < 22; i++) dot(c, L * (.3 - ((i * 37) % 60) / 100), H * ((((i * 53) % 70) / 100) - .35), L * .012); }
+    if (P.petals) { for (let i = 0; i < 6; i++) { const px = L * (.22 - i * .1), py = H * (((i * 41) % 64) / 100 - .32), pr = L * (.027 + (i % 3) * .007); c.save(); c.translate(px, py); c.rotate(i * 1.13); c.fillStyle = P.petals; for (let k = 0; k < 5; k++) { c.save(); c.rotate(k * TAU / 5); c.beginPath(); c.ellipse(0, -pr * .62, pr * .42, pr * .68, 0, 0, TAU); c.fill(); c.restore(); } c.fillStyle = P.petalCore || '#fff6dc'; dot(c, 0, 0, pr * .3); c.restore(); } }
     sheen(c, L, H); c.restore();
     if (P.spike) { c.save(); c.translate(b, 0); c.rotate(w * .35); c.strokeStyle = P.lat; c.lineWidth = L * .02; c.beginPath(); c.moveTo(0, 0); c.lineTo(-tl * 1.25 * FK, 0); c.stroke(); c.restore(); }
     eye(c, L * .31, -H * .06, L * .08, P);
@@ -4750,6 +4762,7 @@ const EXT = {guppy:[1.5,.75,.18], neon:[1.12,.45,.05], zebra:[1.25,.55,.08], pla
   bamboo:[1.5,.75,-.2,.13], assassin:[1.1,.9,-.1,.38], clam:[1.1,.6,0,.12], pestsnail:[1.1,.85,-.1,.38], nymph:[1.3,.6,0,.05],
   cavefish:[1.12,.55,.05], bichir:[1.15,.45,.05], archer:[1.12,.8,.05], tigerfish:[1.12,.95,.05], eel:[1.05,.32,0], piranha:[1.12,.8,.05], prawn:[1.8,.75,-.35,.13], feeder:[1.12,.55,.05],
   ghost:[1.5,.75,-.2,.13], cherry:[1.5,.75,-.2,.13], amano:[1.5,.75,-.2,.13], crystal:[1.5,.75,-.2,.13], apple:[1.1,.85,-.1,.38], nerite:[1.1,.8,-.1,.35], horned:[1.1,.9,-.1,.38], moonjelly:[.75,1.15,0,-.22], paradise:[1.2,1.1,.06,-.1], bitterling:[1.12,.85,.05], sawacrab:[1.3,.7,0,.15], loong:[1.22,.5,.05,-.02]};
+Object.assign(EXT, {sakuratetra:EXT.neon, lavendertetra:EXT.neon});
 Object.assign(EXT,{blacktipshark:[1.2,.65,.03,0],tigershark:[1.2,.65,.03,0],blueshark:[1.2,.65,.03,0],whiteshark:[1.2,.68,.03,0],hammerhead:[1.2,.68,.03,0],goblinshark:[1.35,.65,-.03,0],octopus:[1.5,1.25,0,-.1],remora:[1.15,.4,.03,0]});
 Object.assign(EXT, {moonlantern:EXT.neon, abyssribbon:EXT.eel, crystalfin:EXT.diamondtetra});
 
@@ -7697,6 +7710,7 @@ Object.assign(TEMP, {pencil:[24,29], badis:[20,28], kuhli:[24,30], anabas:[22,33
 Object.assign(TEMP, {ayu:[10,26], backswim:[16,33], mittencrab:[8,28], glasseel:[8,28], japeel:[8,30]});
 Object.assign(TEMP, {celestialdanio:[20,26], kubotai:[22,28], espei:[23,28], silvertip:[22,28], blackneon:[22,28], serpae:[22,28], threadfin:[24,29], forktail:[24,29],
   honeygourami:[23,29], pygmycory:[22,27], peacockgoby:[22,28], hillstream:[20,26], vampirefan:[23,29], pompomcrab:[22,28], malaysiansnail:[18,30], spixisnail:[20,28], seedshrimp:[15,28], asellus:[12,25]});
+Object.assign(TEMP, {sakuratetra:[20,27], lavendertetra:[21,28]});
 function tempRange(k){ const S = SPECIES[k]; if (!S || S.alien || S.myth || S.pest || k === 'feeder') return null; if (TEMP[k]) return TEMP[k]; if (S.kind === 'inv') return [15, 30];
   if (S.wild || (S.tags || []).some(t => t.includes('原生'))) return [12, 31]; return [22, 30]; }
 function ambientTemp(now){ const d = new Date(now), lat = HOME ? HOME.lat : 24, al = Math.abs(lat), doy = (d - new Date(d.getFullYear(), 0, 1)) / 864e5;
@@ -9550,7 +9564,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.14.2', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.14.3', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
