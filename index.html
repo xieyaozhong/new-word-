@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.15.3">
+<meta name="application-version" content="2026.12.15.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1559,7 +1559,7 @@ Object.assign(BASE, {
   bichir:{fin:'rgba(110,100,80,.85)', band:'rgba(30,25,18,.55)'},
   archer:{b1:'#9aa48a', b2:'#f4f2e2', fin:'rgba(220,210,150,.6)', spot:'#141414', mouth:'rgba(60,60,50,.7)'},
   tigerfish:{b1:'#d9a63a', b2:'#ffe9a8', band:'#17140f', fin:'rgba(200,160,70,.8)'},
-  eel:{b1:'#4a4036', b2:'#6e6152', fin:'rgba(120,100,80,.75)', belly:'#e2843a'},
+  eel:{b1:'#4a4036', b2:'#6e6152', fin:'rgba(120,100,80,.75)', belly:'#e2843a', eelKind:'electric'},
   piranha:{b1:'#7d8a8c', b2:'#cfd6d4', red:'#d8442a', fin:'rgba(90,100,100,.7)', spark:'rgba(255,255,255,.5)', iris:'#b8201a'},
   prawn:{b1:'rgba(120,130,110,.78)', b2:'rgba(205,210,190,.62)', leg:'rgba(150,160,140,.7)', claws:2, claw:'#2f6fd0', dot:'rgba(60,70,60,.5)'},
   feeder:{b1:'#7f8a84', b2:'#e2e8e5', fin:'rgba(220,228,225,.45)', glowc:'#cdd4d1', dark:'#56615b'},
@@ -1567,7 +1567,7 @@ Object.assign(BASE, {
 
 const PAL = {
   moonlantern:[{b1:'#174d78',b2:'#b9faff',fin:'rgba(100,220,255,.65)',lat:'#aaffff'},{b1:'#583487',b2:'#efd5ff',fin:'rgba(195,125,255,.65)',lat:'#ffceff'}],
-  abyssribbon:[{b1:'#23384d',b2:'#c7e6f3',fin:'rgba(130,190,220,.7)',belly:'#e6faff',mottle:'rgba(30,70,110,.45)'},{b1:'#36244f',b2:'#b7a0e9',fin:'rgba(170,120,230,.7)',belly:'#e9dcff',mottle:'rgba(70,30,100,.4)'}],
+  abyssribbon:[{b1:'#23384d',b2:'#c7e6f3',fin:'rgba(130,190,220,.7)',belly:'#e6faff',mottle:'rgba(30,70,110,.45)',eelKind:'ribbon'},{b1:'#36244f',b2:'#b7a0e9',fin:'rgba(170,120,230,.7)',belly:'#e9dcff',mottle:'rgba(70,30,100,.4)',eelKind:'ribbon'}],
   crystalfin:[{b1:'#346b9e',b2:'#d8f9ff',fin:'rgba(120,230,255,.7)',lat:'#eaffff'},{b1:'#a14d8b',b2:'#ffe1f7',fin:'rgba(255,150,220,.7)',lat:'#fff0fa'}],
   guppy:[{t1:'#ff9b3d',t2:'#ff3f6c'},{t1:'#52c6ff',t2:'#7a5cff'},{t1:'#ffd447',t2:'#ff7a37'},{t1:'#ff63a8',t2:'#39d2c6'},{t1:'#f4f4f4',t2:'#ff4f4f'}],
   neon:[{}], cory:[{}], oto:[{}], rasbora:[{}], rummy:[{}], loach:[{}], gourami:[{}], pleco:[{}], puffer:[{}], ghost:[{}], cherry:[{}], amano:[{}],
@@ -1627,7 +1627,7 @@ Object.assign(PAL, {
   redeye:[{b1:'#a8b0b0',b2:'#f4f6f6',fin:'rgba(220,225,225,.45)',tail:'rgba(25,25,25,.82)',eyeTop:'#e8302a',H:.4}],
   figure8:[{b1:'#3a4a2a',b2:'#f2eecc',spot:'rgba(240,220,120,.9)',ring:'#e8d060',fin:'rgba(200,200,150,.5)'}],
   leaffish:[{b1:'#8a6a3a',b2:'#c8a868',fin:'rgba(170,140,90,.35)',vein:'rgba(70,45,20,.55)',spot:'rgba(70,45,20,.3)',iris:'#5a3a1a'}],
-  weather:[{b1:'#6a5a3a',b2:'#c8b890',fin:'rgba(140,120,80,.7)',belly:'#e0d0a8',mottle:'rgba(50,38,20,.55)'},{b1:'#d8a030',b2:'#ffe09a',fin:'rgba(240,190,90,.7)',belly:'#fff0c8',mottle:'rgba(160,90,20,.35)'}],
+  weather:[{b1:'#6a5a3a',b2:'#c8b890',fin:'rgba(140,120,80,.7)',belly:'#e0d0a8',mottle:'rgba(50,38,20,.55)',eelKind:'loach'},{b1:'#d8a030',b2:'#ffe09a',fin:'rgba(240,190,90,.7)',belly:'#fff0c8',mottle:'rgba(160,90,20,.35)',eelKind:'loach'}],
   mbuna:[{b1:'#f0c020',b2:'#ffe878',fin:'rgba(255,210,60,.85)',edge:'#141414',band:'rgba(0,0,0,0)',cheek:'rgba(0,0,0,0)'},{b1:'#5a7ad8',b2:'#a8c0ff',fin:'rgba(100,130,230,.85)',edge:'#141414',band:'rgba(20,30,80,.5)',cheek:'rgba(0,0,0,0)'}],
   moorii:[{b1:'#3a7ad8',b2:'#a8d0ff',hump:'#3a7ad8',humpK:.75,flower:'rgba(0,0,0,0)',blot:'rgba(20,40,110,.25)',fin:'rgba(70,120,220,.8)'}],
   scat:[{b1:'#7a8a3a',b2:'#d8dc98',line:'rgba(0,0,0,0)',bar:'rgba(0,0,0,0)',fin:'rgba(150,160,90,.7)',dal:'#1e2210'},{b1:'#c8603a',b2:'#f0c090',line:'rgba(0,0,0,0)',bar:'rgba(0,0,0,0)',fin:'rgba(220,130,90,.7)',dal:'#2a1408'}],
@@ -1640,7 +1640,7 @@ Object.assign(PAL, {
 Object.assign(PAL, {
   crystalfish:[{b1:'rgba(120,220,255,.78)',b2:'rgba(215,250,255,.6)',fin:'rgba(150,230,255,.45)',edge:'rgba(255,255,255,.75)',eye:'#e8ffff',aura:'#7fe8ff'},{b1:'rgba(190,130,255,.78)',b2:'rgba(240,210,255,.6)',fin:'rgba(200,150,255,.45)',edge:'rgba(255,255,255,.75)',eye:'#fff0ff',aura:'#c890ff'}],
   voidjelly:[{bell:'rgba(50,16,100,.8)',rim:'rgba(200,140,255,.95)',gonad:'rgba(140,220,255,.75)',tent:'rgba(170,120,255,.6)',aura:'#a070ff',starsIn:1}],
-  devourer:[{b1:'#160822',b2:'#43185e',fin:'rgba(140,60,220,.7)',belly:'#ff3a8a',mottle:'rgba(120,255,240,.85)',multiEye:1,iris:'#ff2a6a',eyeW:'#ffe0f0',aura:'#ff4ab0'}],
+  devourer:[{b1:'#160822',b2:'#43185e',fin:'rgba(140,60,220,.7)',belly:'#ff3a8a',mottle:'rgba(120,255,240,.85)',multiEye:1,iris:'#ff2a6a',eyeW:'#ffe0f0',aura:'#ff4ab0',eelKind:'alien'}],
   spore:[{b1:'#5a2a8a',b2:'#c89aff',fin:'rgba(200,150,255,.7)',spot:'rgba(255,240,120,.8)',aura:'#b070ff',iris:'#2a0a40'},{b1:'#2a7a3a',b2:'#b0ff9a',fin:'rgba(150,255,140,.7)',spot:'rgba(255,120,200,.8)',aura:'#70ff90',iris:'#0a2a10'}],
   prism:[{b1:'rgba(200,240,255,.88)',b2:'rgba(255,200,255,.85)',eye:'#ffffff',aura:'#ffffff'}],
   singularity:[{disk:'rgba(255,150,50,.9)',aura:'#ff9a3a'}],
@@ -1729,7 +1729,7 @@ Object.assign(PAL, {
   ayu:[{b1:'#66765a',b2:'#e8ecdc',fin:'rgba(210,200,140,.55)',shoulder:'rgba(250,206,40,.9)',H:.28},{b1:'#3a3a2c',b2:'#e8c860',fin:'rgba(240,150,60,.78)',tail:'rgba(240,140,50,.72)',shoulder:'rgba(255,196,30,.95)',H:.28}],
   backswim:[{b1:'#3a3628',b2:'#e8e0c0',leg:'rgba(70,62,44,.92)',eye:'#c8302a',air:'rgba(225,242,255,.6)'}],
   mittencrab:[{b1:'#4e5a3a',b2:'#8e9a6a',leg:'rgba(84,96,62,.92)',mitten:'rgba(52,38,22,.9)'}],
-  glasseel:[{b1:'rgba(212,230,238,.4)',b2:'rgba(240,250,255,.26)',fin:'rgba(225,240,250,.2)',belly:'rgba(255,255,255,.38)'}],
+  glasseel:[{b1:'rgba(212,230,238,.4)',b2:'rgba(240,250,255,.26)',fin:'rgba(225,240,250,.2)',belly:'rgba(255,255,255,.38)',eelKind:'glass',iris:'#0a1418',eyeW:'rgba(16,26,32,.92)'}],
   japeel:[{b1:'#252f29',b2:'#cfd2b8',fin:'rgba(70,80,60,.72)',belly:'#efe8cc'}],
 });
 Object.assign(PAL, {
@@ -4621,18 +4621,66 @@ function drawFish(c, sp, P, L, ph, amp, ex){
     c.fillStyle = 'rgba(255,225,170,.95)'; for (let i = 0; i < 7; i++) { const a = ph * 1.5 + i * .9, rr = L * (.3 + (i % 3) * .05); dot(c, Math.cos(a) * rr, Math.sin(a) * rr * .22, L * .012); }
     c.restore();
   } else if (tpl === 'eel') {
-    const N = 16, top = [], bot = [];
-    for (let i = 0; i <= N; i++) { const t = i / N, x = L * .5 - t * L, y = Math.sin(ph * .8 - t * 5) * L * .035 * t * (amp + .4), th = L * .065 * (1 - t * .6) * (t < .08 ? .7 + t * 3.75 : 1);
-      top.push([x, y - th]); bot.push([x, y + th]); }
-    c.fillStyle = P.fin; c.beginPath(); c.moveTo(bot[3][0], bot[3][1]);
-    for (let i = 3; i <= N; i++) c.lineTo(bot[i][0], bot[i][1] + L * (.03 + .015 * Math.sin(ph * 2 - i)));
-    for (let i = N; i >= 3; i--) c.lineTo(bot[i][0], bot[i][1]); c.closePath(); c.fill();
-    c.beginPath(); c.moveTo(top[0][0], top[0][1]); for (const q of top) c.lineTo(q[0], q[1]); for (let i = N; i >= 0; i--) c.lineTo(bot[i][0], bot[i][1]); c.closePath();
-    c.fillStyle = lg(c, 0, -L * .07, 0, L * .07, [[0,P.b1],[1,P.b2]]); c.fill();
-    c.save(); c.clip(); c.fillStyle = alpha(P.belly, .7); c.beginPath(); c.ellipse(L * .38, L * .05, L * .12, L * .03, 0, 0, TAU); c.fill(); if (P.mottle) { c.fillStyle = P.mottle; for (const q of P.flowers) { c.beginPath(); c.ellipse(q[0] * L * 1.1, Math.sin(ph * .8 - (.5 - q[0]) * 5) * L * .02 + q[1] * L * .1, L * .03, L * .016, q[0] * 5, 0, TAU); c.fill(); } } sheen(c, L, L * .14); c.restore();
-    c.save(); c.translate(L * .36, L * .02); c.rotate(.4 + Math.sin(ph * 2) * .3); c.fillStyle = P.fin; c.beginPath(); c.ellipse(-L * .02, 0, L * .035, L * .018, 0, 0, TAU); c.fill(); c.restore();
-    eye(c, L * .44, -L * .02, L * .012, P);
-    if (P.multiEye) { eye(c, L * .41, -L * .038, L * .01, P); eye(c, L * .47, -L * .036, L * .009, P); c.fillStyle = alpha(P.belly, .85); c.beginPath(); c.ellipse(L * .495, L * .012, L * .018, L * .01, 0, 0, TAU); c.fill(); }
+    /* One ribbon body, six silhouettes: true eels (marbled/Japanese) carry a
+       continuous dorsal+anal fin fold to a pointed tail; the electric eel has
+       no dorsal fin and swims on a rippling anal fin; the weather loach gets
+       barbels, a small dorsal fin and a round tail; the glass eel is a thin
+       translucent thread with one big black eye; the abyss ribbon wears tall
+       translucent folds and a crest. */
+    const kind = P.eelKind || 'true', N = 28, top = [], bot = [], mid = [];
+    const thick = L * (kind === 'glass' ? .030 : kind === 'ribbon' ? .040 : kind === 'loach' ? .056 : kind === 'electric' ? .070 : .062);
+    const tailEnd = kind === 'loach' ? .52 : kind === 'electric' ? .16 : .03;
+    const wy = t => Math.sin(ph * .8 - t * 5) * L * .04 * t * (amp + .4);
+    for (let i = 0; i <= N; i++) { const t = i / N, x = L * (.5 - t), y = wy(t);
+      const head = t < .09 ? (kind === 'electric' ? .58 : .30) + (kind === 'electric' ? .42 : .70) * Math.sin(t / .09 * Math.PI / 2) : 1;
+      const tt = clamp((t - .36) / .64, 0, 1), taper = 1 - (1 - tailEnd) * tt * tt * (3 - 2 * tt);
+      const th = thick * head * taper;
+      top.push([x, y - th]); bot.push([x, y + th * (kind === 'electric' ? 1.12 : 1.04)]); mid.push([x, y]); }
+    const fold = (edge, dir, from, hgt, ripple) => { const i0 = Math.round(from * N);
+      c.fillStyle = P.fin; c.beginPath(); c.moveTo(edge[i0][0], edge[i0][1]);
+      for (let i = i0; i <= N; i++) { const t = i / N, env = Math.sin(Math.PI * clamp((t - from) / (1 - from), 0, 1));
+        c.lineTo(edge[i][0], edge[i][1] + dir * (hgt * Math.pow(env, .7) + ripple * Math.sin(ph * 2.4 - i * .95) * env)); }
+      for (let i = N; i >= i0; i--) c.lineTo(edge[i][0], edge[i][1]); c.closePath(); c.fill();
+      c.strokeStyle = alpha(P.b1, .28); c.lineWidth = Math.max(.5, L * .005); c.beginPath();
+      for (let i = i0 + 2; i < N; i += 3) { const t = i / N, env = Math.sin(Math.PI * clamp((t - from) / (1 - from), 0, 1));
+        c.moveTo(edge[i][0], edge[i][1]); c.lineTo(edge[i][0] - L * .012, edge[i][1] + dir * hgt * Math.pow(env, .7) * .92); } c.stroke(); };
+    if (kind === 'loach') { const tx = -L * .5, ty = wy(1);
+      c.fillStyle = alpha(P.b1, .55); c.beginPath(); c.moveTo(tx + L * .01, ty - thick * .3);
+      c.quadraticCurveTo(tx - L * .065, ty - L * .048, tx - L * .075, ty); c.quadraticCurveTo(tx - L * .065, ty + L * .048, tx + L * .01, ty + thick * .3); c.closePath(); c.fill();
+      fin(c, [L * .10, -thick * .92, L * .02, -L * .108, -L * .07, -thick * .8, -L * .03, -thick * .9], alpha(P.b1, .55));
+      fin(c, [L * .02, thick * .95, -L * .03, L * .075, -L * .10, thick * .8, -L * .05, thick * .9], alpha(P.b1, .45));
+    } else if (kind === 'electric') fold(bot, 1, .10, L * .052, L * .013);
+    else { fold(top, -1, .16, L * (kind === 'ribbon' ? .040 : .027), L * .006);
+           fold(bot, 1, .26, L * (kind === 'ribbon' ? .040 : .030), L * .007); }
+    if (kind === 'ribbon') { c.strokeStyle = P.fin; c.lineWidth = Math.max(.8, L * .009); c.beginPath();
+      for (let i = 0; i < 3; i++) { c.moveTo(L * (.44 - i * .03), -thick * .8); c.quadraticCurveTo(L * (.34 - i * .05), -L * (.13 + i * .02), L * (.16 - i * .07), -L * (.10 + i * .025) + Math.sin(ph * 1.6 + i) * L * .012); } c.stroke(); }
+    c.beginPath(); c.moveTo(top[0][0], top[0][1]);
+    for (let i = 1; i <= N; i++) c.lineTo(top[i][0], top[i][1]);
+    for (let i = N; i >= 0; i--) c.lineTo(bot[i][0], bot[i][1]); c.closePath();
+    c.fillStyle = lg(c, 0, -thick, 0, thick, [[0,P.b1],[.66,P.b2],[1,alpha(P.belly, .55)]]); c.fill();
+    c.save(); c.clip();
+    if (P.mottle) { c.fillStyle = P.mottle; for (const q of P.flowers) { const t = clamp(.5 - q[0] * .92, .04, .97);
+      c.beginPath(); c.ellipse(L * (.5 - t), wy(t) + q[1] * thick * 1.15, L * .034, L * .014, Math.cos(ph * .8 - t * 5) * .35, 0, TAU); c.fill(); } }
+    c.strokeStyle = alpha(P.b1, .30); c.lineWidth = Math.max(.5, L * .006); c.setLineDash([L * .02, L * .016]); c.beginPath();
+    for (let i = 3; i <= N - 2; i++) { const q = mid[i]; i === 3 ? c.moveTo(q[0], q[1] - thick * .12) : c.lineTo(q[0], q[1] - thick * .12); } c.stroke(); c.setLineDash([]);
+    sheen(c, L, thick * 2.2); c.restore();
+    const hy = wy(.07);
+    c.strokeStyle = alpha(P.b1, .45); c.lineWidth = Math.max(.6, L * .007); c.beginPath();
+    c.arc(L * .395, hy + L * .004, thick * .78, -1.15, 1.15); c.stroke();
+    if (kind !== 'glass') { c.save(); c.translate(L * .375, hy + thick * .42); c.rotate(.5 + Math.sin(ph * 2) * .32); c.fillStyle = P.fin;
+      c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-L * .055, -L * .030, -L * .085, L * .006); c.quadraticCurveTo(-L * .05, L * .038, 0, L * .016); c.closePath(); c.fill();
+      c.strokeStyle = alpha(P.b1, .3); c.lineWidth = Math.max(.5, L * .005); c.beginPath();
+      for (const a of [-.28, 0, .3]) { c.moveTo(0, L * .006); c.lineTo(-L * .078, L * .006 + Math.sin(a) * L * .03); } c.stroke(); c.restore(); }
+    c.strokeStyle = alpha(P.b1, .55); c.lineWidth = Math.max(.6, L * .0075); c.beginPath();
+    c.moveTo(L * .498, hy + thick * .18); c.quadraticCurveTo(L * .455, hy + thick * .42, L * .408, hy + thick * .34); c.stroke();
+    if (kind === 'loach') { c.strokeStyle = alpha(P.b1, .8); c.lineWidth = Math.max(.6, L * .007); c.beginPath();
+      for (const [dx, dy, len] of [[.012,-.30,.075],[.02,-.05,.09],[.016,.22,.085],[.004,.48,.07]]) {
+        c.moveTo(L * .492, hy + thick * dy); c.quadraticCurveTo(L * (.492 + len * .6), hy + thick * dy + L * .018, L * (.492 + len), hy + thick * dy + L * .042 + Math.sin(ph * 1.8 + dy * 6) * L * .006); } c.stroke(); }
+    c.fillStyle = alpha(P.b1, .6); dot(c, L * .478, hy - thick * .38, Math.max(.6, L * .006));
+    eye(c, L * .438, hy - thick * .30, L * (kind === 'glass' ? .024 : kind === 'electric' ? .015 : kind === 'loach' ? .017 : .021), P);
+    if (P.multiEye) { eye(c, L * .408, hy - thick * .62, L * .016, P); eye(c, L * .468, hy - thick * .58, L * .014, P);
+      c.fillStyle = alpha(P.belly, .9); c.beginPath(); c.ellipse(L * .492, hy + thick * .30, L * .020, L * .011, 0, 0, TAU); c.fill();
+      c.fillStyle = '#fff4fa'; for (let i = 0; i < 4; i++) { const x = L * (.452 + i * .013); c.beginPath(); c.moveTo(x, hy + thick * .30); c.lineTo(x + L * .006, hy + thick * .52); c.lineTo(x + L * .012, hy + thick * .30); c.closePath(); c.fill(); } }
   } else if (tpl === 'piranha') {
     const H = L * .62, b = -L * .3;
     forkTail(c, b, L, w, L * .22, L * .2, P.fin);
@@ -4856,11 +4904,11 @@ const EXT = {guppy:[1.5,.75,.18], neon:[1.12,.45,.05], zebra:[1.25,.55,.08], pla
   bluegourami:[1.2,1.1,.06,-.1], dwarfgourami:[1.2,1.1,.06,-.1], pearlscale:[1.35,1.05,.12], apisto:[1.4,.9,.12,.05], knife:[1.05,.5,0], goldgourami:[1.2,1.1,.06,-.1], flowerhorn:[1.25,1.05,.08],
   ember:[1.12,.5,.05], phantom:[1.12,.75,.05], diamondtetra:[1.3,.95,.08], emperor:[1.3,.6,.12], silverdollar:[1.3,1.1,.1], severum:[1.25,1.0,.08], oscar:[1.25,1.0,.08],
   oranda:[1.5,1.05,.17], bubbleeye:[1.3,1.05,.12], arapaima:[1.2,.6,.04], jelly:[.9,1.5,0,-.3], microcrab:[1.3,.7,0,.15], turtle:[1.3,.8,0,.1], tadpole:[1.4,.6,-.1],
-  tilapia:[1.25,1.0,.08], koi:[1.12,.8,.05,-.1], mosquito:[1.12,.7,.08], opsari:[1.12,.6,.05], kuhua:[1.12,.8,.05,-.1], culter:[1.2,.6,.04], chili:[1.12,.5,.05], snakehead:[1.15,.45,.05], marbled:[1.05,.32,0], mudskipper:[1.2,.75,.06,-.12], fiddler:[1.5,.8,0,.12], slider:[1.3,.8,0,.1],
-  crystalfish:[1.15,.85,.04], voidjelly:[.75,1.15,0,-.22], devourer:[1.05,.32,0], spore:[1.0,1.0,0], prism:[1.1,.8,.04], singularity:[1.0,.5,0], hivemind:[.8,.6,0], nanoshrimp:[1.5,.75,-.2,.13],
-  glowlight:[1.12,.5,.05], kerri:[1.12,.55,.05], redeye:[1.12,.65,.05], figure8:[1.1,.9,.05], leaffish:[1.15,.85,.05], weather:[1.05,.32,0], mbuna:[1.12,.95,.06], moorii:[1.25,1.05,.08], scat:[1.3,1.1,.1],
+  tilapia:[1.25,1.0,.08], koi:[1.12,.8,.05,-.1], mosquito:[1.12,.7,.08], opsari:[1.12,.6,.05], kuhua:[1.12,.8,.05,-.1], culter:[1.2,.6,.04], chili:[1.12,.5,.05], snakehead:[1.15,.45,.05], marbled:[1.12,.38,0], mudskipper:[1.2,.75,.06,-.12], fiddler:[1.5,.8,0,.12], slider:[1.3,.8,0,.1],
+  crystalfish:[1.15,.85,.04], voidjelly:[.75,1.15,0,-.22], devourer:[1.12,.38,0], spore:[1.0,1.0,0], prism:[1.1,.8,.04], singularity:[1.0,.5,0], hivemind:[.8,.6,0], nanoshrimp:[1.5,.75,-.2,.13],
+  glowlight:[1.12,.5,.05], kerri:[1.12,.55,.05], redeye:[1.12,.65,.05], figure8:[1.1,.9,.05], leaffish:[1.15,.85,.05], weather:[1.16,.38,0], mbuna:[1.12,.95,.06], moorii:[1.25,1.05,.08], scat:[1.3,1.1,.1],
   bamboo:[1.5,.75,-.2,.13], assassin:[1.1,.9,-.1,.38], clam:[1.1,.6,0,.12], pestsnail:[1.1,.85,-.1,.38], nymph:[1.3,.6,0,.05],
-  cavefish:[1.12,.55,.05], bichir:[1.15,.45,.05], archer:[1.12,.8,.05], tigerfish:[1.12,.95,.05], eel:[1.05,.32,0], piranha:[1.12,.8,.05], prawn:[1.8,.75,-.35,.13], feeder:[1.12,.55,.05],
+  cavefish:[1.12,.55,.05], bichir:[1.15,.45,.05], archer:[1.12,.8,.05], tigerfish:[1.12,.95,.05], eel:[1.12,.4,0], piranha:[1.12,.8,.05], prawn:[1.8,.75,-.35,.13], feeder:[1.12,.55,.05],
   ghost:[1.5,.75,-.2,.13], cherry:[1.5,.75,-.2,.13], amano:[1.5,.75,-.2,.13], crystal:[1.5,.75,-.2,.13], apple:[1.1,.85,-.1,.38], nerite:[1.1,.8,-.1,.35], horned:[1.1,.9,-.1,.38], moonjelly:[.75,1.15,0,-.22], paradise:[1.2,1.1,.06,-.1], bitterling:[1.12,.85,.05], sawacrab:[1.3,.7,0,.15], loong:[1.22,.5,.05,-.02]};
 Object.assign(EXT, {sakuratetra:EXT.neon, lavendertetra:EXT.neon});
 Object.assign(EXT,{blacktipshark:[1.2,.65,.03,0],tigershark:[1.2,.65,.03,0],blueshark:[1.2,.65,.03,0],whiteshark:[1.2,.68,.03,0],hammerhead:[1.2,.68,.03,0],goblinshark:[1.35,.65,-.03,0],octopus:[1.5,1.25,0,-.1],remora:[1.15,.4,.03,0]});
@@ -9713,7 +9761,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.15.3', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.15.4', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
