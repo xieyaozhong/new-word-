@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.15.7">
+<meta name="application-version" content="2026.12.15.8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1353,6 +1353,7 @@ const DECOS = {
   tidehourglass:{name:'潮汐沙漏',price:1250,comfort:20,w:88,h:136,desc:'深色木架托著透亮沙漏，金砂沿著細流緩緩落下，像把一輪潮汐收進玻璃裡。'},
   shellgramophone:{name:'水底唱機',price:2180,comfort:25,w:124,h:126,desc:'舊木唱機接上海螺喇叭，唱針停在緩緩旋轉的圓盤上，銅綠與珍珠光一起留住往日旋律。'},
   bamboura:{name:'竹筏',price:460,comfort:12,w:136,h:72,desc:'幾根竹子用麻繩綁成的小筏，斜桅上掛著一片舊帆，安靜停在缸底。'},
+  riverpostcards:{name:'河川明信片架',price:640,comfort:16,w:152,h:108,desc:'木架上掛著四張手繪明信片：淡水河的紅樹林夕照、濁水溪的西螺大橋、秀姑巒溪的泛舟急流、高屏溪的斜張橋。魚兒偶爾會游近，一張一張慢慢看，像在挑下一趟旅行。'},
   catcourtyard:{name:'貓咪庭院',price:880,comfort:18,w:152,h:98,desc:'小長椅上睡著一隻橘貓，旁邊放著一杯還冒著熱氣的茶。魚兒偶爾會好奇地游近，看看貓醒了沒；牠睡一睡還會伸個懶腰、打個哈欠，再縮回去繼續睡。'},
   marimo: {name:'毬藻',   price:30,  comfort:6,  w:32,  h:30,  desc:'毛茸茸的綠色小球。'},
   rock:   {name:'青龍石', price:60,  comfort:6,  w:84,  h:52,  desc:'水草造景常用的灰色紋路石。'},
@@ -5190,6 +5191,91 @@ function drawDecoShape(c, dc, t){
       c.fillText('貓咪庭院', 0, 8); c.restore();
       c.restore();
       break; }
+    case 'riverpostcards': {
+      const night = rt.lightK < .5;
+      c.fillStyle = 'rgba(8,24,20,.2)'; c.beginPath(); c.ellipse(0, -1, 72, 5, 0, 0, TAU); c.fill();
+      // two wooden posts with little feet
+      for (const px of [-70, 70]) {
+        c.fillStyle = lg(c, px - 4, 0, px + 4, 0, [[0,'#8a5f38'],[.5,'#b8895a'],[1,'#6f4f30']]);
+        rr(c, px - 3.5, -102, 7, 102, 3); c.fill();
+        c.fillStyle = '#6f4f30'; rr(c, px - 11, -5, 22, 5, 2.5); c.fill();
+        c.fillStyle = '#c8402a'; dot(c, px, -104, 3.4);
+      }
+      // sagging string the cards hang from
+      const stringY = x => -98 + 9 * (1 - (x / 70) ** 2);
+      c.strokeStyle = 'rgba(90,64,40,.85)'; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(-70, -98);
+      for (let x = -70; x <= 70; x += 7) c.lineTo(x, stringY(x));
+      c.stroke();
+      if (night) { c.save(); c.globalCompositeOperation = 'lighter';
+        c.fillStyle = rg(c, 0, -64, 0, 0, -64, 78, [[0,'rgba(255,205,130,.34)'],[1,'rgba(255,205,130,0)']]);
+        c.fillRect(-78, -112, 156, 112); c.restore(); }
+      const cards = [
+        {x:-51, label:'淡水河', sky:['#ffd9a0','#ff9e7a'], draw(){ // mangroves at sunset
+          c.fillStyle = '#fff3c8'; dot(c, 5, -9, 4.2);
+          c.fillStyle = '#3f7d5a'; c.beginPath(); c.ellipse(-6, 1, 8, 4.6, 0, 0, TAU); c.fill();
+          c.beginPath(); c.ellipse(6, 2.5, 7, 4, 0, 0, TAU); c.fill();
+          c.strokeStyle = '#2c5a40'; c.lineWidth = 1.3;
+          for (const rx of [-10,-6,-2,3,7,10]) { c.beginPath(); c.moveTo(rx, 4); c.lineTo(rx - 1.6, 9); c.moveTo(rx, 4); c.lineTo(rx + 1.6, 9); c.stroke(); }
+          c.fillStyle = '#4a90b8'; c.fillRect(-12, 8, 24, 6);
+          c.strokeStyle = 'rgba(255,220,170,.9)'; c.lineWidth = 1.2;
+          c.beginPath(); c.moveTo(-8, 11); c.lineTo(0, 11); c.moveTo(3, 12.6); c.lineTo(9, 12.6); c.stroke(); }},
+        {x:-17, label:'濁水溪', sky:['#bfe3f2','#e8f4f8'], draw(){ // Xiluo Bridge red truss
+          c.fillStyle = '#c8b490'; c.fillRect(-12, 8, 24, 6);
+          c.strokeStyle = 'rgba(120,150,170,.8)'; c.lineWidth = 1.4;
+          c.beginPath(); c.moveTo(-12, 11.5); c.quadraticCurveTo(-2, 9.5, 12, 12); c.stroke();
+          c.strokeStyle = '#c8402a'; c.lineWidth = 1.7;
+          c.beginPath(); c.moveTo(-12, 6); c.lineTo(12, 6); c.moveTo(-12, -6); c.lineTo(12, -6); c.stroke();
+          c.lineWidth = 1.3; c.beginPath();
+          for (let i = 0; i < 4; i++) { const bx = -12 + i * 6;
+            c.moveTo(bx, 6); c.lineTo(bx, -6); c.moveTo(bx, 6); c.lineTo(bx + 6, -6); c.moveTo(bx, -6); c.lineTo(bx + 6, 6); }
+          c.moveTo(12, 6); c.lineTo(12, -6); c.stroke(); }},
+        {x:17, label:'秀姑巒溪', sky:['#cdeeda','#eefaf0'], draw(){ // rafting rapids in the gorge
+          c.fillStyle = '#4a7d54'; c.beginPath(); c.moveTo(-12, -14); c.lineTo(-4, -14); c.lineTo(-8, 14); c.lineTo(-12, 14); c.closePath(); c.fill();
+          c.beginPath(); c.moveTo(12, -14); c.lineTo(5, -14); c.lineTo(9, 14); c.lineTo(12, 14); c.closePath(); c.fill();
+          c.fillStyle = '#2e9db8'; c.beginPath(); c.moveTo(-5, -14); c.lineTo(6, -14); c.lineTo(9, 14); c.lineTo(-8, 14); c.closePath(); c.fill();
+          c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 1.6; c.lineCap = 'round';
+          for (const [fx, fy] of [[-2,-6],[3,-1],[-3,6],[4,10]]) { c.beginPath(); c.moveTo(fx - 2.6, fy); c.quadraticCurveTo(fx, fy - 1.8, fx + 2.6, fy); c.stroke(); }
+          c.fillStyle = '#f2c040'; c.beginPath(); c.ellipse(0, 1.5, 4.6, 2.2, -.18, 0, TAU); c.fill();
+          c.fillStyle = '#c8402a'; dot(c, -1.4, -.6, 1.3); c.fillStyle = '#3f6fd9'; dot(c, 1.6, -.9, 1.3); }},
+        {x:51, label:'高屏溪', sky:['#cfe8f6','#f2f8fc'], draw(){ // cable-stayed bridge over braided gravel
+          c.fillStyle = '#d8c8a8'; c.fillRect(-12, 7, 24, 7);
+          c.strokeStyle = 'rgba(110,160,190,.85)'; c.lineWidth = 1.5;
+          c.beginPath(); c.moveTo(-12, 10); c.quadraticCurveTo(-4, 8, 2, 11); c.quadraticCurveTo(7, 13, 12, 10.5); c.stroke();
+          c.strokeStyle = '#8a97a4'; c.lineWidth = 2; c.beginPath(); c.moveTo(-12, 4); c.lineTo(12, 4); c.stroke();
+          c.strokeStyle = '#e8eef2'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(1, 4); c.lineTo(4.5, -13); c.stroke();
+          c.strokeStyle = '#c8402a'; c.lineWidth = 1.1; c.beginPath();
+          for (const ax of [-11, -7.5, -4, 8.5, 11.5]) { c.moveTo(4.2, -12); c.lineTo(ax, 4); }
+          c.stroke(); }},
+      ];
+      cards.forEach((card, i) => {
+        c.save(); c.translate(card.x, stringY(card.x));
+        c.rotate(Math.sin(t * .7 + i * 1.7 + (dc.seed % 4)) * .035 + (i % 2 ? .02 : -.02));
+        c.fillStyle = 'rgba(8,24,20,.18)'; rr(c, -14, 3, 30, 42, 2); c.fill();
+        c.fillStyle = '#fdfaf2'; rr(c, -15, 0, 30, 42, 2); c.fill();
+        c.strokeStyle = 'rgba(150,125,90,.5)'; c.lineWidth = 1; rr(c, -15, 0, 30, 42, 2); c.stroke();
+        c.save(); c.translate(0, 17); c.beginPath(); c.rect(-12, -14, 24, 28); c.clip();
+        c.fillStyle = lg(c, 0, -14, 0, 14, [[0, card.sky[0]], [1, card.sky[1]]]); c.fillRect(-12, -14, 24, 28);
+        card.draw(); c.restore();
+        c.save(); if (dc.flip) c.scale(-1, 1);
+        c.fillStyle = '#6a5138'; c.font = '700 7.5px serif'; c.textAlign = 'center';
+        c.fillText(card.label, 0, 39.5); c.restore();
+        // clothespin
+        c.fillStyle = '#d8a860'; rr(c, -2.4, -5, 4.8, 9, 1.4); c.fill();
+        c.strokeStyle = 'rgba(120,80,40,.7)'; c.lineWidth = .9;
+        c.beginPath(); c.moveTo(0, -4); c.lineTo(0, 3.4); c.stroke();
+        c.restore();
+      });
+      // pebbles and a tiny lavender pot at the base
+      c.fillStyle = '#9aa4a0';
+      for (const [sx, sr] of [[-58,5],[-46,3.6],[44,4.4],[57,3.2]]) { c.beginPath(); c.ellipse(sx, -2, sr, sr * .55, 0, 0, TAU); c.fill(); }
+      c.fillStyle = '#b87a52'; c.beginPath(); c.moveTo(-9, -12); c.lineTo(9, -12); c.lineTo(6.5, 0); c.lineTo(-6.5, 0); c.closePath(); c.fill();
+      c.fillStyle = '#a06844'; rr(c, -10, -15, 20, 4, 1.6); c.fill();
+      c.strokeStyle = '#5a8a4e'; c.lineWidth = 1.6;
+      for (const lx of [-6, -3, 0, 3, 6]) { const sw = Math.sin(t * .9 + lx) * 1.2;
+        c.beginPath(); c.moveTo(lx * .6, -14); c.quadraticCurveTo(lx, -21, lx + sw, -27); c.stroke();
+        c.fillStyle = '#9a82c4'; c.beginPath(); c.ellipse(lx + sw, -29, 2, 3.4, sw * .06, 0, TAU); c.fill(); }
+      break; }
     case 'starglobe': {
       const brass = lg(c, -32, -85, 35, -10, [[0,'#80522d'],[.35,'#e7be75'],[.6,'#ab773f'],[1,'#694a31']]);
       c.fillStyle = brass;
@@ -6035,6 +6121,7 @@ function pickTarget(r, sleep){
   if (sp.kiss && !sleep && Math.random() < .5) { const o = rt.fish.find(q => q !== r && q.sp.kiss); if (o) { x = clamp(o.x + rand(-20, 20) * U, 24 * U, W - 24 * U); y = o.y; } }
   if (r.d.friend && !sleep && Math.random() < .45) { const o = rt.fish.find(q => q !== r && q.d.id === r.d.friend && !q.d.box); if (o) { x = clamp(o.x + rand(-28, 28) * U, 24 * U, W - 24 * U); if (sp.kind !== 'inv' && sp.zone !== 'bottom') y = clamp((y + o.y) / 2, top, bot - 8 * U); } }
   if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .16) { const cy = state.deco.find(dc => dc.k === 'catcourtyard'); if (cy) { x = clamp(cy.x * W + rand(-46, 46) * U, 24 * U, W - 24 * U); y = clamp(sandY(cy.x * W) - rand(58, 86) * U, top, bot - 8 * U); r.wait = rand(4, 8); } }
+  else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .1) { const pc = state.deco.find(dc => dc.k === 'riverpostcards'); if (pc) { x = clamp(pc.x * W + rand(-52, 52) * U, 24 * U, W - 24 * U); y = clamp(sandY(pc.x * W) - rand(66, 98) * U, top, bot - 8 * U); r.wait = rand(4, 7); } }
   { const lp = plantLure(r); if (lp) { x = lp.x + rand(-8, 8) * U; y = lp.y + rand(-6, 6) * U; r.wait = rand(1.5, 3); } }
   r.tx = x; r.ty = y;
 }
@@ -9823,7 +9910,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.15.7', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.15.8', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
