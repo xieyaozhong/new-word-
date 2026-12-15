@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.15.8">
+<meta name="application-version" content="2026.12.15.9">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1953,7 +1953,7 @@ function migrate(s, skipTanks){
     out:{dead:t.out.dead ? 1 : 0, coins:Math.max(0, t.out.coins | 0), deco:DECOS[t.out.deco] ? t.out.deco : '', friend:SPECIES[t.out.friend] ? t.out.friend : '', sick:t.out.sick ? 1 : 0, tale:Math.max(0, t.out.tale | 0)}}));
   s.expoLog = (Array.isArray(s.expoLog) ? s.expoLog : []).filter(e => e && typeof e.txt === 'string').slice(0, 8).map(e => ({t:+e.t || 0, txt:e.txt.slice(0, 160)}));
   s.expoLast = RS[s.expoLast] ? s.expoLast : '';
-  s.riverSeen = Object.fromEntries(['tamsui','zhuoshui','xiuguluan'].filter(k => s.riverSeen && s.riverSeen[k]).map(k => [k, 1]));
+  s.riverSeen = Object.fromEntries(['tamsui','zhuoshui','xiuguluan','gaoping'].filter(k => s.riverSeen && s.riverSeen[k]).map(k => [k, 1]));
   s.up = Object.fromEntries(Object.keys(UPG).map(k => [k, clamp((s.up && s.up[k]) | 0, 0, upMax(k))])); applyUpgrades(s.up);
   let nf = 0, ni = 0;
   s.fish = s.fish.filter(f => { if (SPECIES[f.sp].kind === 'inv') return ni++ < MAXINV; return nf++ < MAXFISH; });
@@ -7000,6 +7000,13 @@ STORY.amu2 = {npc:'amu', fac:'cons', after:'amu', title:'台灣的河，慢慢�
     {label:'畫進探險日記', cost:0, rep:{cons:10}, after:'阿沐一頁一頁慢慢畫：水筆仔、西螺大橋、峽谷激流。最後一頁他寫：「河不用趕，慢慢走，也會到海。」'},
     {label:'邀小澄來辦河川小展（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小澄帶著相機來，把三條河的紀錄拍成一面小小的展牆。來看的人第一次知道，原來台灣的河這麼不一樣。'}],
    rw:{coins:300}, endText:'後來阿沐的探險日記多了一個新的章節，標題是〈台灣的河〉。他說下次想帶你去看更多條，一條一條，慢慢走。'}]};
+STORY.amu3 = {npc:'amu', fac:'cons', after:'amu2', title:'南邊的河', doneText:'明信片架上四條河都到齊了', ch:[
+  {name:'扇骨橋下', say:'「日記裡的三條河走完了，可是台灣的南邊還有一條最大的——高屏溪。荖濃溪和旗山溪都從玉山來，隔著山平行往南流，在嶺口匯在一起，才叫高屏溪。下游那座斜張橋，一根A字塔、紅色鋼纜像扇骨一樣展開。派夥伴從橋下慢慢游過去，看看辮狀水道分分合合的樣子吧。」', goal:'派魚去「高屏溪・斜張橋」探險並平安回來', type:'check', prog:() => [riverDone('gaoping') ? 1 : 0, 1], rw:{coins:300, rep:{cons:10}}, after:'夥伴回來時，身上沾著礫石灘的細沙。阿沐在日記裡畫了一把紅色的扇子：「這條河的床好寬，水在石頭之間自己找路，每年都不太一樣。」'},
+  {name:'第四張明信片', say:'「你缸裡那個河川明信片架，我上次來就注意到了——淡水河、濁水溪、秀姑巒溪、高屏溪，四張剛好。魚兒會游近一張一張慢慢看，好像在挑下一趟旅行。把架子擺好，讓南邊的河也在缸裡有個位置吧。」', goal:'魚缸裡擺著「河川明信片架」（造景商店有賣）', type:'check', prog:() => [state.deco.some(dc => dc.k === 'riverpostcards') ? 1 : 0, 1], rw:{coins:250, rep:{cons:5}}, after:'阿沐站在缸前看了好久。橘子在旁邊睡著了，魚群從明信片前面慢慢游過去，像在四條河之間散步。'},
+  {name:'河還沒走完', say:'「北邊的河口、中部的黑泥、東邊的峽谷、南邊的扇骨橋——台灣的河，我們走過四條了。剩下的還有很多：大甲溪、蘭陽溪、卑南溪……這一頁，你想怎麼收尾呢？」', goal:'做出選擇', type:'choice', choices:[
+    {label:'在日記留一頁空白', cost:0, rep:{cons:10}, after:'阿沐在〈台灣的河〉最後留了一整頁空白，只在角落寫：「下一條，慢慢來。」空白不是結束，是還沒出發的地方。'},
+    {label:'邀小安來看明信片（120 金幣）', cost:120, rep:{cons:5, trade:5}, after:'小安趴在缸邊，一張一張唸出河的名字，唸到高屏溪時問：「扇子橋下面，真的有毛蟹嗎？」阿沐笑著說：「等你長大，我們去看。」'}],
+   rw:{coins:300}, endText:'後來明信片架的繩子上，又多夾了一張空白的卡片。阿沐說那是留給下一條河的——還沒畫好的，先掛著，提醒自己出發。'}]};
 const storyLocked = k => !!STORY[k].fac && repOf(STORY[k].fac) <= -30;
 function storyRewardBlock(k, outgoing){ const Q = STORY[k], s = storyState(k); if (s.done || !Q.unlock || s.ch !== Q.ch.length - 1) return '';
   const [sp, n] = Q.unlock, S = SPECIES[sp], sameKind = outgoing && SPECIES[outgoing.sp].kind === S.kind ? 1 : 0;
@@ -8278,7 +8285,7 @@ function finishTrip(tr, early){
   if (o.dead) { state.stats.lost++; expoLog(d.name + ' ' + S.death + '。'); markDirty();
     return {kind:'lost', d, sp:d.sp, tier:0, head:S.name, title:d.name + ' 沒有回來', text:d.name + '（' + labelOf(d) + '）' + S.death + '。謝謝牠陪了你 ' + Math.max(1, Math.floor((now - d.born) / 864e5)) + ' 天。'}; }
   state.stats.back++;
-  if (['tamsui','zhuoshui','xiuguluan'].includes(tr.site)) { state.riverSeen = state.riverSeen || {}; state.riverSeen[tr.site] = 1; }
+  if (['tamsui','zhuoshui','xiuguluan','gaoping'].includes(tr.site)) { state.riverSeen = state.riverSeen || {}; state.riverSeen[tr.site] = 1; }
   d.full = Math.max(25, d.full - 35); if (o.sick) d.ich = now;
   restoreFish(d);
   const got = []; let friend = null, F = null, tier = 0;
@@ -9910,7 +9917,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.15.8', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.15.9', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
