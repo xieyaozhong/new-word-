@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.15.4">
+<meta name="application-version" content="2026.12.15.5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1914,7 +1914,7 @@ function newState(){
   const s = { v:2, created:now, t:now, savedAt:0, coins:50, dirt:9,
     fish:[mk('guppy','豆花',8,'f'), mk('guppy','芒果',6,'m'), mk('neon','珍珠',4,'f'), mk('neon','仙草',4,'m'), mk('neon','愛玉',4,'f'), mk('cherry','小卷',4,'f')],
     deco:[dc('vallis',.16,.12), dc('vallis',.86,.05), dc('rock',.68,.45), dc('marimo',.42,.85)],
-    algae:[], sand:[{x:.33,v:2},{x:.52,v:1},{x:.58,v:2}], light:null, eggs:[], seggs:[], colT:now, museum:{}, log:[], boxAuto:1, items:{charm:0, feeder:0, med:0, worm:0, brine:0, wafer:0}, pity:0, dex:{}, autoBreed:true, quest:null, evSeen:'', festGot:'', trips:[], expoLog:[], expoLast:'', region:null, up:{tank:0, filter:0, uv:0, feeder:0, led:0, lid:0}, theme:'clear', themes:[], ach:{}, login:{last:'', streak:0}, scoopDay:'', shopDay:'', npcBuy:{key:'', n:{}}, seenVisit:'', firstVisit:null, metNpc:false,
+    algae:[], sand:[{x:.33,v:2},{x:.52,v:1},{x:.58,v:2}], light:null, eggs:[], seggs:[], colT:now, museum:{}, log:[], boxAuto:1, items:{charm:0, feeder:0, med:0, worm:0, brine:0, wafer:0}, pity:0, dex:{}, autoBreed:true, quest:null, evSeen:'', festGot:'', trips:[], expoLog:[], expoLast:'', riverSeen:{}, region:null, up:{tank:0, filter:0, uv:0, feeder:0, led:0, lid:0}, theme:'clear', themes:[], ach:{}, login:{last:'', streak:0}, scoopDay:'', shopDay:'', npcBuy:{key:'', n:{}}, seenVisit:'', firstVisit:null, metNpc:false,
     stats:{fed:0, coins:0, wiped:0, packs:0, born:0, eaten:0, buys:0, npc:0, stars:0, cured:0, sent:0, back:0, lost:0}, hints:{feed:0, coin:0} };
   for (const f of s.fish) dexAddTo(s, f);
   return s;
@@ -1945,6 +1945,7 @@ function migrate(s, skipTanks){
     out:{dead:t.out.dead ? 1 : 0, coins:Math.max(0, t.out.coins | 0), deco:DECOS[t.out.deco] ? t.out.deco : '', friend:SPECIES[t.out.friend] ? t.out.friend : '', sick:t.out.sick ? 1 : 0, tale:Math.max(0, t.out.tale | 0)}}));
   s.expoLog = (Array.isArray(s.expoLog) ? s.expoLog : []).filter(e => e && typeof e.txt === 'string').slice(0, 8).map(e => ({t:+e.t || 0, txt:e.txt.slice(0, 160)}));
   s.expoLast = RS[s.expoLast] ? s.expoLast : '';
+  s.riverSeen = Object.fromEntries(['tamsui','zhuoshui','xiuguluan'].filter(k => s.riverSeen && s.riverSeen[k]).map(k => [k, 1]));
   s.up = Object.fromEntries(Object.keys(UPG).map(k => [k, clamp((s.up && s.up[k]) | 0, 0, upMax(k))])); applyUpgrades(s.up);
   let nf = 0, ni = 0;
   s.fish = s.fish.filter(f => { if (SPECIES[f.sp].kind === 'inv') return ni++ < MAXINV; return nf++ < MAXFISH; });
@@ -6861,6 +6862,15 @@ STORY.an2 = {npc:'an', fac:'', after:'an', title:'橘子的午睡角落', doneTe
     {label:'留給魚兒休息', cost:0, after:'魚兒一隻一隻游進造景後面，只露出慢慢擺動的尾巴。小安點點頭：「這裡是魚的房間，我們在外面看就好。」'},
     {label:'留給橘子午睡', cost:0, after:'橘子在魚缸邊蜷成一團，尾巴偶爾垂下來晃一晃，魚在玻璃裡面慢慢地游。誰也沒有打擾誰。'}],
    rw:{coins:300}, endText:'後來小安在自己的小魚缸旁邊也放了一張小椅子，說那是給來看魚的人坐的，坐下來，就不會敲玻璃了。'}]};
+const riverDone = k => !!(state.riverSeen && state.riverSeen[k]);
+STORY.amu2 = {npc:'amu', fac:'cons', after:'amu', title:'台灣的河，慢慢走', doneText:'探險日記裡多了三條台灣的河', ch:[
+  {name:'河口的水筆仔', say:'「上次平安回來的紀錄，我都收好了。這次我們走遠一點——先去淡水河口看看。那裡有整片水筆仔紅樹林，退潮時泥灘上全是招潮蟹和彈塗魚。派一隻吃飽、健康的魚去，慢慢看，平安回來就好。」', goal:'派魚去「淡水河・紅樹林」探險並平安回來', type:'check', prog:() => [riverDone('tamsui') ? 1 : 0, 1], rw:{coins:200, rep:{cons:5}}, after:'回來的魚身上還沾著一點河口的泥。阿沐在日記裡畫了一支水筆仔的胎生苗：「像一支綠色的筆，插在泥裡等漲潮。」'},
+  {name:'最長的河', say:'「下一條是濁水溪，台灣最長的河，從合歡山一路流到海邊，水裡夾著黑色的泥沙，所以看起來灰灰的。下游有紅色的西螺大橋，橋好長好長。讓夥伴從橋下慢慢游過去吧。」', goal:'派魚去「濁水溪・西螺大橋」探險並平安回來', type:'check', prog:() => [riverDone('zhuoshui') ? 1 : 0, 1], rw:{coins:250, rep:{cons:5}}, after:'阿沐把一小撮黑泥的顏色調進顏料裡：「這條河養大了整片平原，濁，不是髒，是它帶著山上的土來看海。」'},
+  {name:'峽谷裡的激流', say:'「最後一條在東邊：秀姑巒溪。瑞穗到長虹橋那一段穿過海岸山脈，水很急，是大家泛舟的地方。那裡的小鰕虎會貼著石頭逆流往上爬，一步一步回家。路比較險，出發前更要吃飽。」', goal:'派魚去「秀姑巒溪・泛舟段」探險並平安回來', type:'check', prog:() => [riverDone('xiuguluan') ? 1 : 0, 1], rw:{coins:300, rep:{cons:10}}, after:'夥伴回來時鰭還在抖，阿沐笑著幫牠記下：「跟泛舟的橡皮艇一起衝過激流，還看到了逆流的小鰕虎。」'},
+  {name:'把河寫下來', say:'「三條河都走完了。淡水河的紅樹林、濁水溪的黑泥、秀姑巒溪的峽谷——這些紀錄，你想怎麼留下來呢？」', goal:'做出選擇', type:'choice', choices:[
+    {label:'畫進探險日記', cost:0, rep:{cons:10}, after:'阿沐一頁一頁慢慢畫：水筆仔、西螺大橋、峽谷激流。最後一頁他寫：「河不用趕，慢慢走，也會到海。」'},
+    {label:'邀小澄來辦河川小展（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小澄帶著相機來，把三條河的紀錄拍成一面小小的展牆。來看的人第一次知道，原來台灣的河這麼不一樣。'}],
+   rw:{coins:300}, endText:'後來阿沐的探險日記多了一個新的章節，標題是〈台灣的河〉。他說下次想帶你去看更多條，一條一條，慢慢走。'}]};
 const storyLocked = k => !!STORY[k].fac && repOf(STORY[k].fac) <= -30;
 function storyRewardBlock(k, outgoing){ const Q = STORY[k], s = storyState(k); if (s.done || !Q.unlock || s.ch !== Q.ch.length - 1) return '';
   const [sp, n] = Q.unlock, S = SPECIES[sp], sameKind = outgoing && SPECIES[outgoing.sp].kind === S.kind ? 1 : 0;
@@ -8139,6 +8149,7 @@ function finishTrip(tr, early){
   if (o.dead) { state.stats.lost++; expoLog(d.name + ' ' + S.death + '。'); markDirty();
     return {kind:'lost', d, sp:d.sp, tier:0, head:S.name, title:d.name + ' 沒有回來', text:d.name + '（' + labelOf(d) + '）' + S.death + '。謝謝牠陪了你 ' + Math.max(1, Math.floor((now - d.born) / 864e5)) + ' 天。'}; }
   state.stats.back++;
+  if (['tamsui','zhuoshui','xiuguluan'].includes(tr.site)) { state.riverSeen = state.riverSeen || {}; state.riverSeen[tr.site] = 1; }
   d.full = Math.max(25, d.full - 35); if (o.sick) d.ich = now;
   restoreFish(d);
   const got = []; let friend = null, F = null, tier = 0;
@@ -9761,7 +9772,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.15.4', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.15.5', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
