@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.15.9">
+<meta name="application-version" content="2026.12.16.1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -904,6 +904,10 @@ Object.assign(SPECIES, {
 Object.assign(SPECIES, {
   formosania:{name:'台灣纓口鰍', kind:'fish', expansion:true, draw:'formosania', price:340, len:52, interval:55, value:5, zone:'glass', speed:.45, rests:true, algae:.45, topview:true, cond:['flow'], tags:['台灣原生','貼玻璃','吃藻','溪流','新夥伴'], traits:['嘴邊一圈短鬚像纓穗，俗名石貼仔、鹿仔魚','扁平的頭和寬大的胸鰭能平貼在急流的石頭上','喜歡有氣泡石或過濾設備帶動水流，沿著玻璃刮藻'], morphs:['原生雲斑','鹿仔金'], desc:'住在淡水河到濁水溪之間溪流中上游的台灣原生魚。暗黃褐色的身體上有不規則的深褐雲狀斑，每一隻的花紋都不一樣；嘴在頭的下方，周圍長著約十一根短鬚，像一圈小纓穗。'}
 });
+/* Muse's pick (2026-12-16): Spinibarbus hollandi, Taiwan-endemic river carp of the south */
+Object.assign(SPECIES, {
+  spinibarbus:{name:'何氏棘魞', kind:'fish', expansion:true, draw:'spinibarbus', price:520, len:80, interval:60, value:8, zone:'low', speed:1.05, cond:['flow'], tags:['台灣特有','溪流','善跳','新夥伴'], traits:['俗名捲仔、更仔，背鰭前方平臥著一根向前的小倒刺','大片圓鱗的基部各有一顆黑斑，胸鰭和腹鰭帶橙紅色','性活潑又善跳躍，缸蓋要蓋好；喜歡有水流的礫石河段'], morphs:['原生青灰','捲仔金'], desc:'台灣特有種，原產於南部與東部的大型溪流——曾文溪、高屏溪、秀姑巒溪都有牠。青灰色的背、銀白色的肚子，嘴邊兩對鬚，成魚可以長得很大；喜歡水流稍急、河底是礫石的地方，吃水生昆蟲、小蝦和藻類。'}
+});
 const EXPANSION_SPECIES = Object.keys(SPECIES).filter(k => SPECIES[k].expansion);
 Object.assign(GENE_TXT, {
   celestialdanio:'galaxy:密星:D:galaxy, red:火鰭:R:red', kubotai:'green:翠綠:R:green, swift:疾游:D:swift', espei:'gold:金鑽:R:xanth, long:長鰭:R:longfin',
@@ -925,7 +929,8 @@ for(const k of ['blacktipshark','blueshark','tigershark','whiteshark','hammerhea
 Object.assign(GENE_TXT, {
   sakuratetra:'blush:腮紅:D:blush, snow:落櫻:D:snow, long:長鰭:R:longfin, pink:深櫻:R:pink',
   lavendertetra:'opal:虹彩:D:opal, violet:深紫:R:violet, calm:悠哉:D:calm, long:長鰭:R:longfin',
-  formosania:'cloud:雲斑:D:maze, gold:鹿仔金:R:xanth, hardy:強健:D:hardy'
+  formosania:'cloud:雲斑:D:maze, gold:鹿仔金:R:xanth, hardy:強健:D:hardy',
+  spinibarbus:'swift:疾游:D:swift, gold:捲仔金:R:xanth, strong:強壯:D:strong'
 });
 const DOM_LABEL = {D:'顯性', R:'隱性', I:'不完全顯性'};
 const GENES = {};
@@ -1016,7 +1021,7 @@ Object.assign(NPCS, {
     lines:['最好看的照片，是魚兒自在游泳的樣子。','先把水養清，再等魚群排好隊，快門不用急。','同一個魚缸，白天和夜晚可以拍出完全不同的故事。']},
   heteacher:{name:'何老師', role:'水草生態老師', items:['seedshrimp','asellus','fert'], coat:'#60966c', acc:'glasses', hair:'#62605b', skin:'#ebc09e',
     lines:['小小的蝦蟲，也在幫魚缸做大大的事。','水草、底棲生物和乾淨的水，缺一個都不行。','我們來做一個迷你生態教室，讓孩子看見水底的鄰居。']},
-  amu:{name:'阿沐', role:'溪流領航員', items:['hillstream','formosania','pygmycory','vitamin'], coat:'#b7824d', acc:'hat', hair:'#292725', skin:'#d9a782',
+  amu:{name:'阿沐', role:'溪流領航員', items:['hillstream','formosania','spinibarbus','pygmycory','vitamin'], coat:'#b7824d', acc:'hat', hair:'#292725', skin:'#d9a782',
     lines:['出發前先確認魚吃飽了，旅途才有精神。','每次平安回來，都值得寫進探險日記。','這些魚是人工繁殖的，觀察野外生物就讓牠留在原地。']},
 });
 const NPC_KEYS = Object.keys(NPCS), ALIEN_NPCS = NPC_KEYS.filter(k => NPCS[k].alien);
@@ -1121,7 +1126,7 @@ function expeditionSites(R){
     tamsui:{name:'淡水河・紅樹林',type:'河口紅樹林',mark:'mangrove',lat:R.home.lat+.16,lon:R.home.lon-.10,danger:.06,sick:.05,fc:.5,dc:.3,coinK:1.2,friends:[['fiddler',5],['mudskipper',4],['glasseel',1]],decos:['reedblind','shells'],desc:'台灣北部的淡水河口，河岸有全世界最大面積的水筆仔純林，漲潮時變成水上森林，退潮後泥灘上滿是招潮蟹和彈塗魚。地圖位置為示意，方向朝西北。',tales:['退潮時跟彈塗魚一起在泥灘上跳來跳去。','水筆仔的胎生苗像一支支綠色的筆插在泥裡。','看到成群鷺鳥在黃昏時飛回紅樹林。'],death:'漲潮時在紅樹林裡迷了路，沒有游回來'},
     zhuoshui:{name:'濁水溪・西螺大橋',type:'大河下游',mark:'zhuoshui',lat:R.home.lat-.13,lon:R.home.lon-.07,danger:.07,sick:.06,fc:.45,dc:.3,coinK:1.3,friends:[['opsari',4],['hemimyzon',2],['formosania',2],['mittencrab',2]],decos:['bridge','pebbles'],desc:'全長186公里、台灣最長的河川，發源於合歡山，上游地質脆弱，河水長年夾帶泥沙而混濁，肥沃的黑泥沖積出彰化雲林平原。紅色的西螺大橋橫跨下游。地圖位置為示意，方向朝西南。',tales:['河水灰灰濁濁的，躲在裡面誰都看不見牠。','從紅色的西螺大橋底下游過去，橋好長好長。','在黑泥灘邊遇到一隻毛茸茸螯的毛蟹。','在支流的石頭上看到一隻石貼仔，嘴邊的鬚像一圈小纓穗。'],death:'被濁水溪的急流沖向出海口，沒有游回來'},
     xiuguluan:{name:'秀姑巒溪・泛舟段',type:'峽谷激流',mark:'xiuguluan',lat:R.home.lat-.06,lon:R.home.lon+.20,danger:.1,sick:.03,fc:.5,dc:.35,coinK:1.4,friends:[['sicyo',4],['shibin',3],['kuhua',2],['sawacrab',1]],decos:['rock','canoe'],desc:'花東縱谷的秀姑巒溪是台灣東部最大的河，瑞穗到長虹橋一段穿過海岸山脈形成峽谷激流，是著名的泛舟河段，也是日本瓢鰭鰕虎等洄游魚蝦溯溪的生命廊道。地圖位置為示意，方向朝東南。',tales:['跟著泛舟的橡皮艇在激流裡衝了一段，好刺激。','看到一群小鰕虎貼著石頭逆流往上爬。','峽谷兩邊的山壁好高，水聲轟隆隆的。'],death:'在峽谷激流裡被漩渦捲走，沒有游回來'},
-    gaoping:{name:'高屏溪・斜張橋',type:'大河匯流',mark:'gaoping',lat:R.home.lat-.21,lon:R.home.lon-.04,danger:.08,sick:.06,fc:.5,dc:.3,coinK:1.35,friends:[['opsari',4],['kuhua',3],['mittencrab',2],['goldclam',2]],decos:['bridge','pebbles'],desc:'全長171公里、流域面積全台最大的河。荖濃溪與旗山溪都發源於玉山，隔著山平行南流，在嶺口匯流後才叫高屏溪；寬闊的礫石河床上水道分分合合，下游立著183.5公尺高、A字單塔的高屏溪斜張橋，紅色鋼纜像扇骨一樣展開。地圖位置為示意，方向朝南。',tales:['從斜張橋底下游過去，紅色的鋼纜在頭頂像一把打開的扇子。','河床好寬，水道分成好幾股又合起來，繞了好久才找到路。','在礫石灘邊遇到一隻毛蟹，螯上毛茸茸的。','抬頭看到遠遠的山，聽說這條河是從玉山來的。'],death:'汛期的水勢太猛，被沖向出海口，沒有游回來'},
+    gaoping:{name:'高屏溪・斜張橋',type:'大河匯流',mark:'gaoping',lat:R.home.lat-.21,lon:R.home.lon-.04,danger:.08,sick:.06,fc:.5,dc:.3,coinK:1.35,friends:[['opsari',4],['kuhua',3],['spinibarbus',2],['mittencrab',2],['goldclam',2]],decos:['bridge','pebbles'],desc:'全長171公里、流域面積全台最大的河。荖濃溪與旗山溪都發源於玉山，隔著山平行南流，在嶺口匯流後才叫高屏溪；寬闊的礫石河床上水道分分合合，下游立著183.5公尺高、A字單塔的高屏溪斜張橋，紅色鋼纜像扇骨一樣展開。地圖位置為示意，方向朝南。',tales:['從斜張橋底下游過去，紅色的鋼纜在頭頂像一把打開的扇子。','河床好寬，水道分成好幾股又合起來，繞了好久才找到路。','在礫石灘邊遇到一隻毛蟹，螯上毛茸茸的。','抬頭看到遠遠的山，聽說這條河是從玉山來的。','在礫石灘邊看到一條捲仔躍出水面，橙紅色的胸鰭在太陽下閃了一下。'],death:'汛期的水勢太猛，被沖向出海口，沒有游回來'},
     moonabyss:{name:'沉月深淵',type:'幻想深海',lat:R.home.lat-.14,lon:R.home.lon-.19,danger:.12,sick:.035,fc:.48,dc:.55,coinK:1.8,friends:[['moonlantern',6],['abyssribbon',3],['crystalfin',1]],decos:['moonrelic','abysscrystal','pearlcompass'],desc:'虛構的深海秘境，月光在海底裂谷凝成晶體，沉沒文明的遺物散落其間。',tales:['跟著月燈魚穿過一片幽藍光海。','在沉沒石門旁發現古老符文。','一條銀色長影從晶體峽谷游過。'],death:'在深海裂谷迷失了方向'}};
 }
 function applyRegion(r){ const R = regionData(r); if (!R) { HOME = null; SITES = {}; GEO = null; return; }
@@ -1793,6 +1798,7 @@ PAL.remora=[{b1:'#47565c',b2:'#aab9b8',t1:'#52636a',t2:'#9eafaf'},{b1:'#51463d',
 PAL.sakuratetra=[{b1:'#f2a7bb',b2:'#fff0f3',fin:'rgba(255,170,195,.6)',tail:'rgba(240,110,150,.75)',petals:'rgba(232,84,128,.85)',petalCore:'rgba(255,240,200,.95)',lat:'rgba(255,255,255,.55)',H:.32},{b1:'#4a2a4e',b2:'#8a5a8e',fin:'rgba(200,130,200,.55)',tail:'rgba(255,130,180,.8)',petals:'rgba(255,160,200,.95)',petalCore:'rgba(255,246,220,1)',lat:'rgba(255,200,230,.5)',H:.32}];
 PAL.lavendertetra=[{b1:'#9a86d8',b2:'#e6defc',fin:'rgba(190,170,245,.6)',tail:'rgba(150,125,225,.7)',lat:'rgba(245,242,255,.5)',dorsalPatch:'rgba(90,64,160,.85)',glitter:'rgba(240,235,255,.8)',H:.3},{b1:'#b9aede',b2:'#f2eefc',fin:'rgba(205,195,240,.55)',tail:'rgba(175,160,225,.65)',lat:'rgba(255,255,255,.45)',dorsalPatch:'rgba(130,110,190,.7)',H:.3}];
 PAL.formosania=[{b1:'#6b5636',b2:'#c8ab72',fin:'rgba(176,148,96,.8)',rim:'rgba(246,228,180,.55)',cloud:'rgba(62,46,24,.6)',spot:'rgba(84,62,30,.75)',tassel:'rgba(240,222,182,.9)'},{b1:'#a97e35',b2:'#eccf8e',fin:'rgba(214,178,102,.8)',rim:'rgba(255,244,205,.6)',cloud:'rgba(122,84,30,.5)',spot:'rgba(140,98,40,.7)',tassel:'rgba(255,240,205,.95)'}];
+PAL.spinibarbus=[{b1:'#50604a',b2:'#ccd1b2',fin:'rgba(122,132,108,.8)',tail:'rgba(148,142,104,.85)',pec:'rgba(233,122,58,.9)',scale:'rgba(42,50,38,.26)',spot:'rgba(34,40,28,.6)',barbel:'rgba(96,90,70,.95)',spine:'#39412f',eyeW:'#f6f3e2',iris:'#2a2418'},{b1:'#a8842f',b2:'#f2dd9e',fin:'rgba(196,158,78,.85)',tail:'rgba(206,164,84,.9)',pec:'rgba(238,128,52,.92)',scale:'rgba(120,88,28,.28)',spot:'rgba(105,74,22,.6)',barbel:'rgba(140,108,52,.95)',spine:'#7a5c1e',eyeW:'#fff6da',iris:'#33270e'}];
 function palette(sp, seed, m){
   const R = rng(seed), list = PAL[sp];
   let patches = null;
@@ -3079,6 +3085,46 @@ const NEWTPL = {
       c.quadraticCurveTo(L * (.455 + Math.cos(a) * .015), W2 * Math.sin(a) * .58 + wig, L * (.485 + Math.cos(a) * .02), W2 * Math.sin(a) * .7 + wig * 1.6); c.stroke(); }
     c.fillStyle = '#1a1612'; for (const sg of [-1, 1]) dot(c, L * .27, sg * W2 * .3, L * .026);
     c.fillStyle = 'rgba(255,255,255,.85)'; for (const sg of [-1, 1]) dot(c, L * .28, sg * W2 * .3 - L * .009, L * .009); },
+  spinibarbus(c, P, L, ph, amp){ const w = Math.sin(ph) * amp, w2 = Math.sin(ph - 1.2) * amp, H = L * .34, b = -L * .36;
+    /* forked tail, dark-edged like the real fish */
+    c.save(); c.translate(b, 0); c.rotate(w * .35); c.fillStyle = P.tail;
+    c.beginPath(); c.moveTo(0, -L * .035); c.quadraticCurveTo(-L * .1, -H * .34, -L * .2, -H * .62);
+    c.quadraticCurveTo(-L * .1, 0, -L * .21, H * .64); c.quadraticCurveTo(-L * .1, H * .34, 0, L * .035); c.closePath(); c.fill();
+    c.strokeStyle = P.spot; c.lineWidth = Math.max(.6, L * .012); c.stroke(); c.restore();
+    /* dorsal + anal fins, dark margins */
+    fin(c, [L * .04, -H * .44, -L * .06, -H * 1.02 + w2 * L * .02, -L * .2, -H * .4, -L * .08, -H * .42], P.fin);
+    fin(c, [-L * .16, H * .4, -L * .24, H * .86, -L * .34, H * .36, -L * .26, H * .36], P.fin);
+    c.strokeStyle = P.spot; c.lineWidth = Math.max(.5, L * .01);
+    c.beginPath(); c.moveTo(L * .04, -H * .46); c.quadraticCurveTo(-L * .06, -H * 1.02 + w2 * L * .02, -L * .2, -H * .42); c.stroke();
+    /* orange pelvic fin */
+    fin(c, [L * .02, H * .42, -L * .04, H * .88, -L * .14, H * .44, -L * .06, H * .42], P.pec);
+    fillBody(c, L, H, .03, P); c.save(); c.clip();
+    /* large round scales, each with a dark spot at its base */
+    c.strokeStyle = P.scale; c.lineWidth = Math.max(.5, L * .009);
+    for (let r = 0; r < 4; r++) { const y = H * (-.3 + r * .2);
+      for (let i = 0; i < 7; i++) { const x = L * (.22 - i * .088 - (r % 2) * .044);
+        c.beginPath(); c.arc(x, y, L * .052, -1.2, 1.2); c.stroke();
+        c.fillStyle = P.spot; dot(c, x - L * .038, y, L * .0085); } }
+    /* lateral line, gently dipping at the front */
+    c.strokeStyle = P.scale; c.lineWidth = Math.max(.5, L * .008);
+    c.beginPath(); c.moveTo(L * .3, -H * .02); c.quadraticCurveTo(L * .05, H * .06, -L * .34, 0); c.stroke();
+    sheen(c, L, H); c.restore();
+    /* the namesake forward-lying spine just before the dorsal fin */
+    c.fillStyle = P.spine; c.beginPath();
+    c.moveTo(L * .145, -H * .45); c.lineTo(L * .04, -H * .53); c.lineTo(L * .032, -H * .42); c.closePath(); c.fill();
+    /* gill curve */
+    c.strokeStyle = P.scale; c.lineWidth = Math.max(.6, L * .011);
+    c.beginPath(); c.moveTo(L * .27, -H * .42); c.quadraticCurveTo(L * .17, 0, L * .27, H * .42); c.stroke();
+    pectoral(c, L, H, ph, P.pec);
+    /* two pairs of barbels: short rostral pair, longer maxillary pair */
+    const wig = Math.sin(ph * 1.7) * L * .008;
+    c.strokeStyle = P.barbel; c.lineWidth = Math.max(.6, L * .012); c.lineCap = 'round';
+    c.beginPath(); c.moveTo(L * .455, H * .1); c.quadraticCurveTo(L * .42, H * .3, L * .36, H * .38 + wig); c.stroke();
+    c.beginPath(); c.moveTo(L * .44, H * .16); c.quadraticCurveTo(L * .36, H * .44, L * .27, H * .5 + wig * 1.4); c.stroke();
+    /* small downturned mouth */
+    c.strokeStyle = P.spine; c.lineWidth = Math.max(.6, L * .011);
+    c.beginPath(); c.arc(L * .47, H * .1, L * .022, .4, 2.4); c.stroke();
+    eye(c, L * .34, -H * .14, L * .042, P); },
   flounder(c, P, L, ph){ const H = L * .24, und = ph * 1.6;
     c.fillStyle = P.fin; c.beginPath(); c.moveTo(-L * .38, 0); c.lineTo(-L * .55, -H * .5); c.quadraticCurveTo(-L * .6, 0, -L * .55, H * .5); c.closePath(); c.fill();
     c.beginPath(); for (let i = 0; i <= 44; i++) { const a = i / 44 * TAU, rr = 1 + .07 * Math.sin(a * 11 + und); const x = Math.cos(a) * L * .45 * rr, y = Math.sin(a) * H * .72 * rr; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.fill();
@@ -4954,7 +5000,7 @@ const EXT = {guppy:[1.5,.75,.18], neon:[1.12,.45,.05], zebra:[1.25,.55,.08], pla
   bamboo:[1.5,.75,-.2,.13], assassin:[1.1,.9,-.1,.38], clam:[1.1,.6,0,.12], pestsnail:[1.1,.85,-.1,.38], nymph:[1.3,.6,0,.05],
   cavefish:[1.12,.55,.05], bichir:[1.15,.45,.05], archer:[1.12,.8,.05], tigerfish:[1.12,.95,.05], eel:[1.12,.4,0], piranha:[1.12,.8,.05], prawn:[1.8,.75,-.35,.13], feeder:[1.12,.55,.05],
   ghost:[1.5,.75,-.2,.13], cherry:[1.5,.75,-.2,.13], amano:[1.5,.75,-.2,.13], crystal:[1.5,.75,-.2,.13], apple:[1.1,.85,-.1,.38], nerite:[1.1,.8,-.1,.35], horned:[1.1,.9,-.1,.38], moonjelly:[.75,1.15,0,-.22], paradise:[1.2,1.1,.06,-.1], bitterling:[1.12,.85,.05], sawacrab:[1.3,.7,0,.15], loong:[1.22,.5,.05,-.02]};
-Object.assign(EXT, {sakuratetra:EXT.neon, lavendertetra:EXT.neon, formosania:[1.18,.85,.02]});
+Object.assign(EXT, {sakuratetra:EXT.neon, lavendertetra:EXT.neon, formosania:[1.18,.85,.02], spinibarbus:[1.24,.72,.02]});
 Object.assign(EXT,{blacktipshark:[1.2,.65,.03,0],tigershark:[1.2,.65,.03,0],blueshark:[1.2,.65,.03,0],whiteshark:[1.2,.68,.03,0],hammerhead:[1.2,.68,.03,0],goblinshark:[1.35,.65,-.03,0],octopus:[1.5,1.25,0,-.1],remora:[1.15,.4,.03,0]});
 Object.assign(EXT, {moonlantern:EXT.neon, abyssribbon:EXT.eel, crystalfin:EXT.diamondtetra});
 
@@ -8026,7 +8072,7 @@ Object.assign(TEMP, {pencil:[24,29], badis:[20,28], kuhli:[24,30], anabas:[22,33
 Object.assign(TEMP, {ayu:[10,26], backswim:[16,33], mittencrab:[8,28], glasseel:[8,28], japeel:[8,30]});
 Object.assign(TEMP, {celestialdanio:[20,26], kubotai:[22,28], espei:[23,28], silvertip:[22,28], blackneon:[22,28], serpae:[22,28], threadfin:[24,29], forktail:[24,29],
   honeygourami:[23,29], pygmycory:[22,27], peacockgoby:[22,28], hillstream:[20,26], vampirefan:[23,29], pompomcrab:[22,28], malaysiansnail:[18,30], spixisnail:[20,28], seedshrimp:[15,28], asellus:[12,25]});
-Object.assign(TEMP, {sakuratetra:[20,27], lavendertetra:[21,28], formosania:[15,26]});
+Object.assign(TEMP, {sakuratetra:[20,27], lavendertetra:[21,28], formosania:[15,26], spinibarbus:[16,29]});
 function tempRange(k){ const S = SPECIES[k]; if (!S || S.alien || S.myth || S.pest || k === 'feeder') return null; if (TEMP[k]) return TEMP[k]; if (S.kind === 'inv') return [15, 30];
   if (S.wild || (S.tags || []).some(t => t.includes('原生'))) return [12, 31]; return [22, 30]; }
 function ambientTemp(now){ const d = new Date(now), lat = HOME ? HOME.lat : 24, al = Math.abs(lat), doy = (d - new Date(d.getFullYear(), 0, 1)) / 864e5;
@@ -9917,7 +9963,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.15.9', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.16.1', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
