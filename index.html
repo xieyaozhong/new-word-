@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.16.3">
+<meta name="application-version" content="2026.12.16.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1360,6 +1360,7 @@ const DECOS = {
   shellgramophone:{name:'水底唱機',price:2180,comfort:25,w:124,h:126,desc:'舊木唱機接上海螺喇叭，唱針停在緩緩旋轉的圓盤上，銅綠與珍珠光一起留住往日旋律。'},
   bamboura:{name:'竹筏',price:460,comfort:12,w:136,h:72,desc:'幾根竹子用麻繩綁成的小筏，斜桅上掛著一片舊帆，安靜停在缸底。'},
   riverpostcards:{name:'河川明信片架',price:640,comfort:16,w:152,h:108,desc:'木架上掛著四張手繪明信片：淡水河的紅樹林夕照、濁水溪的西螺大橋、秀姑巒溪的泛舟急流、高屏溪的斜張橋。魚兒偶爾會游近，一張一張慢慢看，像在挑下一趟旅行。'},
+  lavenderwindow:{name:'薰衣草小窗',price:680,comfort:17,w:118,h:126,desc:'拱形木窗掛著薰衣草色的窗簾，窗外是月亮、星星和遠遠的山。夜裡窗邊會透出暖暖的光，魚兒偶爾會游近，停在窗前看一會兒外面，像在想下一趟旅行。'},
   catcourtyard:{name:'貓咪庭院',price:880,comfort:18,w:152,h:98,desc:'小長椅上睡著一隻橘貓，旁邊放著一杯還冒著熱氣的茶。魚兒偶爾會好奇地游近，看看貓醒了沒；牠睡一睡還會伸個懶腰、打個哈欠，再縮回去繼續睡。'},
   marimo: {name:'毬藻',   price:30,  comfort:6,  w:32,  h:30,  desc:'毛茸茸的綠色小球。'},
   rock:   {name:'青龍石', price:60,  comfort:6,  w:84,  h:52,  desc:'水草造景常用的灰色紋路石。'},
@@ -5327,6 +5328,96 @@ function drawDecoShape(c, dc, t){
       c.fillText('貓咪庭院', 0, 8); c.restore();
       c.restore();
       break; }
+    case 'lavenderwindow': {
+      const night = rt.lightK < .5;
+      c.fillStyle = 'rgba(8,24,20,.2)'; c.beginPath(); c.ellipse(0, -1, 56, 5, 0, 0, TAU); c.fill();
+      if (night) { c.save(); c.globalCompositeOperation = 'lighter';
+        c.fillStyle = rg(c, 0, -66, 0, 0, -66, 84, [[0,'rgba(255,214,150,.30)'],[1,'rgba(255,214,150,0)']]);
+        c.fillRect(-86, -140, 172, 140); c.restore(); }
+      const arch = inset => { c.beginPath(); c.moveTo(-46 + inset, -12);
+        c.lineTo(-46 + inset, -76); c.quadraticCurveTo(-46 + inset, -116 + inset, 0, -120 + inset);
+        c.quadraticCurveTo(46 - inset, -116 + inset, 46 - inset, -76);
+        c.lineTo(46 - inset, -12); c.closePath(); };
+      // wooden frame
+      arch(0); c.fillStyle = lg(c, -46, -120, 46, -12, [[0,'#a97c4e'],[.5,'#8a5f38'],[1,'#6f4a2c']]); c.fill();
+      c.strokeStyle = 'rgba(70,45,25,.55)'; c.lineWidth = 1.2; arch(0); c.stroke();
+      // the view outside: dusk sky, moon, stars, far hills, a river glint
+      c.save(); arch(7); c.clip();
+      c.fillStyle = lg(c, 0, -114, 0, -12, night ? [[0,'#232a52'],[.55,'#4a4a7d'],[1,'#8a7bb8']] : [[0,'#a8d4ee'],[.6,'#cfe6f2'],[1,'#f6e3c8']]);
+      c.fillRect(-40, -114, 80, 102);
+      for (const [sx, sy, sr] of [[-28,-96,1.4],[-14,-104,1.1],[4,-98,1.3],[-32,-78,1],[12,-86,1],[-6,-84,.9],[30,-70,.9],[-22,-64,.8]]) {
+        c.save(); c.globalAlpha = (night ? .95 : .35) * (.65 + .35 * Math.sin(t * 1.6 + sx * 1.3));
+        c.fillStyle = '#fff6d8'; dot(c, sx, sy, sr); c.restore(); }
+      c.fillStyle = night ? '#f7ecc8' : '#ffe9a8'; dot(c, 24, -98, 8.5);
+      c.fillStyle = night ? '#343a68' : '#b9d9ec'; dot(c, 28.5, -101, 7.4);
+      c.fillStyle = night ? '#3d4470' : '#7fae8e';
+      c.beginPath(); c.moveTo(-40, -34); c.quadraticCurveTo(-22, -52, -6, -40); c.quadraticCurveTo(10, -54, 24, -42); c.quadraticCurveTo(34, -48, 40, -42); c.lineTo(40, -12); c.lineTo(-40, -12); c.closePath(); c.fill();
+      c.fillStyle = night ? '#2c3358' : '#5d9070';
+      c.beginPath(); c.moveTo(-40, -24); c.quadraticCurveTo(-16, -36, 2, -27); c.quadraticCurveTo(20, -36, 40, -27); c.lineTo(40, -12); c.lineTo(-40, -12); c.closePath(); c.fill();
+      c.strokeStyle = night ? 'rgba(255,240,200,.75)' : 'rgba(255,255,255,.85)'; c.lineWidth = 1.6; c.lineCap = 'round';
+      for (const [rx, ry, rl] of [[-14,-20,9],[2,-16,12],[16,-21,7]]) {
+        c.beginPath(); c.moveTo(rx, ry); c.quadraticCurveTo(rx + rl / 2, ry - 1.6, rx + rl, ry); c.stroke(); }
+      c.restore();
+      // mullions
+      c.strokeStyle = '#7a5330'; c.lineWidth = 4.4;
+      c.beginPath(); c.moveTo(0, -12); c.lineTo(0, -112); c.stroke();
+      c.lineWidth = 3.6; c.beginPath(); c.moveTo(-39, -58); c.lineTo(39, -58); c.stroke();
+      arch(7); c.strokeStyle = 'rgba(90,60,35,.8)'; c.lineWidth = 2; c.stroke();
+      // curtain rod with round finials
+      c.strokeStyle = '#5d4630'; c.lineWidth = 3.4;
+      c.beginPath(); c.moveTo(-54, -104); c.lineTo(54, -104); c.stroke();
+      c.fillStyle = '#c9a24a'; dot(c, -56, -104, 4); dot(c, 56, -104, 4);
+      // lavender curtains, gathered and tied back, breathing with the water
+      for (const sd of [-1, 1]) {
+        const sway = Math.sin(t * .8 + sd * 1.4 + (dc.seed % 4)) * 1.6;
+        c.fillStyle = lg(c, sd * 46, -104, sd * 18, -30, [[0,'#b7a3dd'],[.55,'#9a82c4'],[1,'#7d66a8']]);
+        c.beginPath();
+        c.moveTo(sd * 47, -103);
+        c.quadraticCurveTo(sd * 34, -96, sd * 30, -78);
+        c.quadraticCurveTo(sd * 27, -62, sd * 33 + sway, -46);
+        c.quadraticCurveTo(sd * 40 + sway, -34, sd * 45, -26);
+        c.lineTo(sd * 47, -26);
+        c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(96,74,140,.55)'; c.lineWidth = 1.3;
+        for (const fo of [0, 5, 10]) {
+          c.beginPath(); c.moveTo(sd * (44 - fo), -100);
+          c.quadraticCurveTo(sd * (33 - fo * .7), -76, sd * (36 - fo * .4) + sway, -50);
+          c.quadraticCurveTo(sd * (42 - fo * .3) + sway, -36, sd * (45 - fo * .2), -28); c.stroke(); }
+        c.fillStyle = '#e8c27b'; c.save(); c.translate(sd * 41 + sway * .6, -44); c.rotate(sd * .38);
+        rr(c, -5, -2.2, 10, 4.4, 2.2); c.fill(); c.restore();
+      }
+      // a tiny star charm swinging from the rod
+      const chx = Math.sin(t * .9 + (dc.seed % 3)) * 4;
+      c.strokeStyle = 'rgba(240,230,200,.8)'; c.lineWidth = 1.1;
+      c.beginPath(); c.moveTo(0, -104); c.quadraticCurveTo(chx * .5, -96, chx, -88); c.stroke();
+      c.save(); c.translate(chx, -84); c.rotate(Math.sin(t * .9) * .18); c.fillStyle = '#f2c94c';
+      c.beginPath();
+      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 2.6 : 5.6;
+        const px = Math.cos(a) * r, py = Math.sin(a) * r; i ? c.lineTo(px, py) : c.moveTo(px, py); }
+      c.closePath(); c.fill(); c.restore();
+      // sill, brackets, and a pot of lavender catching the light
+      c.fillStyle = lg(c, 0, -14, 0, -4, [[0,'#b8895a'],[1,'#7a5330']]);
+      rr(c, -56, -14, 112, 9, 3); c.fill();
+      c.fillStyle = '#6f4a2c';
+      for (const bx of [-40, 40]) { c.beginPath(); c.moveTo(bx - 5, -5); c.lineTo(bx + 5, -5); c.lineTo(bx, 0); c.closePath(); c.fill(); }
+      c.fillStyle = '#b87a52'; c.beginPath(); c.moveTo(24, -26); c.lineTo(42, -26); c.lineTo(39.5, -14); c.lineTo(26.5, -14); c.closePath(); c.fill();
+      c.fillStyle = '#a06844'; rr(c, 23, -29, 20, 4, 1.6); c.fill();
+      c.strokeStyle = '#5a8a4e'; c.lineWidth = 1.6;
+      for (const lx of [27, 30.5, 34, 37.5]) { const sw = Math.sin(t * .9 + lx) * 1.1;
+        c.beginPath(); c.moveTo(33, -28); c.quadraticCurveTo(lx, -35, lx + sw, -41); c.stroke();
+        c.fillStyle = '#9a82c4'; c.beginPath(); c.ellipse(lx + sw, -43.5, 2, 3.6, sw * .06, 0, TAU); c.fill(); }
+      // a small cup left on the sill, still warm
+      c.fillStyle = '#f4efe4'; c.beginPath(); c.ellipse(-33, -14, 8, 1.9, 0, 0, TAU); c.fill();
+      c.fillStyle = lg(c, -40, -24, -26, -15, [[0,'#fdfaf2'],[1,'#d9cfba']]);
+      c.beginPath(); c.moveTo(-40, -23); c.quadraticCurveTo(-39, -15, -33, -15); c.quadraticCurveTo(-27, -15, -26, -23); c.closePath(); c.fill();
+      c.strokeStyle = '#d9cfba'; c.lineWidth = 2; c.beginPath(); c.arc(-24.5, -19.5, 3.4, -1.2, 1.2); c.stroke();
+      c.fillStyle = '#b87a3a'; c.beginPath(); c.ellipse(-33, -23, 6.8, 1.8, 0, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(240,248,255,.5)'; c.lineWidth = 2;
+      const sph = t * 1.3;
+      c.beginPath(); c.moveTo(-34, -26);
+      c.bezierCurveTo(-34 + Math.sin(sph) * 2.4, -30, -34 - Math.sin(sph) * 2.4, -34, -34 + Math.sin(sph + 1) * 2, -38);
+      c.stroke();
+      break; }
     case 'riverpostcards': {
       const night = rt.lightK < .5;
       c.fillStyle = 'rgba(8,24,20,.2)'; c.beginPath(); c.ellipse(0, -1, 72, 5, 0, 0, TAU); c.fill();
@@ -6258,6 +6349,7 @@ function pickTarget(r, sleep){
   if (r.d.friend && !sleep && Math.random() < .45) { const o = rt.fish.find(q => q !== r && q.d.id === r.d.friend && !q.d.box); if (o) { x = clamp(o.x + rand(-28, 28) * U, 24 * U, W - 24 * U); if (sp.kind !== 'inv' && sp.zone !== 'bottom') y = clamp((y + o.y) / 2, top, bot - 8 * U); } }
   if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .16) { const cy = state.deco.find(dc => dc.k === 'catcourtyard'); if (cy) { x = clamp(cy.x * W + rand(-46, 46) * U, 24 * U, W - 24 * U); y = clamp(sandY(cy.x * W) - rand(58, 86) * U, top, bot - 8 * U); r.wait = rand(4, 8); } }
   else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .1) { const pc = state.deco.find(dc => dc.k === 'riverpostcards'); if (pc) { x = clamp(pc.x * W + rand(-52, 52) * U, 24 * U, W - 24 * U); y = clamp(sandY(pc.x * W) - rand(66, 98) * U, top, bot - 8 * U); r.wait = rand(4, 7); } }
+  else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .09) { const lw = state.deco.find(dc => dc.k === 'lavenderwindow'); if (lw) { x = clamp(lw.x * W + rand(-30, 30) * U, 24 * U, W - 24 * U); y = clamp(sandY(lw.x * W) - rand(64, 96) * U, top, bot - 8 * U); r.wait = rand(5, 9); } }
   { const lp = plantLure(r); if (lp) { x = lp.x + rand(-8, 8) * U; y = lp.y + rand(-6, 6) * U; r.wait = rand(1.5, 3); } }
   r.tx = x; r.ty = y;
 }
@@ -10064,7 +10156,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.16.3', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.16.4', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
