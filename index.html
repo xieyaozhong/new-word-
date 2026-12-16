@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.16.4">
+<meta name="application-version" content="2026.12.16.5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -7235,6 +7235,13 @@ STORY.amu3 = {npc:'amu', fac:'cons', after:'amu2', title:'南邊的河', doneTex
     {label:'在日記留一頁空白', cost:0, rep:{cons:10}, after:'阿沐在〈台灣的河〉最後留了一整頁空白，只在角落寫：「下一條，慢慢來。」空白不是結束，是還沒出發的地方。'},
     {label:'邀小安來看明信片（120 金幣）', cost:120, rep:{cons:5, trade:5}, after:'小安趴在缸邊，一張一張唸出河的名字，唸到高屏溪時問：「扇子橋下面，真的有毛蟹嗎？」阿沐笑著說：「等你長大，我們去看。」'}],
    rw:{coins:300}, endText:'後來明信片架的繩子上，又多夾了一張空白的卡片。阿沐說那是留給下一條河的——還沒畫好的，先掛著，提醒自己出發。'}]};
+STORY.amu4 = {npc:'amu', fac:'cons', after:'amu3', title:'冬天來的客人', doneText:'空白的卡片上，畫了一隻黑面琵鷺', ch:[
+  {name:'河口的冬天', say:'「明信片架上那張空白卡片，我想好要畫什麼了——曾文溪。台灣第四長的河，從阿里山下來，上游有全台最大的曾文水庫；以前它愛改道，居民戲稱它『青瞑蛇』。河口在七股一帶，冬天有黑面琵鷺從北方飛來過冬，站在淺水裡，湯匙一樣的長嘴左右掃著找吃的。派夥伴去河口慢慢看，別驚動客人，平安回來就好。」', goal:'派魚去「曾文溪・黑面琵鷺」探險並平安回來', type:'check', prog:() => [riverDone('zengwen') ? 1 : 0, 1], rw:{coins:300, rep:{cons:10}}, after:'夥伴回來時，鰭邊還沾著河口的細泥。阿沐在日記裡畫了一把小小的湯匙：「客人從很遠的地方來，只在冬天住幾個月。河口要安安靜靜的，牠們才敢下來吃飯。」'},
+  {name:'窗邊的位置', say:'「你缸裡那扇薰衣草小窗，我上次來就看了好久——拱形的木窗、薰衣草色的窗簾，窗台上還有一杯冒著熱氣的茶。魚兒游近了會停在窗前看外面，好像也在想下一趟旅行。冬天到了，把窗擺好吧，讓缸裡的大家也有個看冬天的位子。」', goal:'魚缸裡擺著「薰衣草小窗」（造景商店有賣）', type:'check', prog:() => [state.deco.some(dc => dc.k === 'lavenderwindow') ? 1 : 0, 1], rw:{coins:250, rep:{cons:5}}, after:'夜裡窗邊透出暖暖的光，一隻魚停在窗前好久，尾巴慢慢擺。阿沐小聲說：「你看，牠在看月亮。冬天就是要這樣，慢慢看。」'},
+  {name:'第五張明信片', say:'「曾文溪走完了，窗也擺好了。空白的卡片還夾在明信片架上——淡水河、濁水溪、秀姑巒溪、高屏溪，現在要多一條了。這一張，你想怎麼畫呢？」', goal:'做出選擇', type:'choice', choices:[
+    {label:'畫黑面琵鷺的冬天', cost:0, rep:{cons:10}, after:'阿沐在卡片上畫了三隻黑面琵鷺，站在泥灘的淺水裡，湯匙嘴垂進水裡。旁邊寫：「冬天來的客人，春天再見。」'},
+    {label:'邀小澄來拍河口（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小澄帶著相機去了七股，回來時鞋子全是泥，照片裡的黑面琵鷺站在夕陽裡，像一排小小的白帆。她說：「這張要掛在明信片架旁邊。」'}],
+   rw:{coins:300}, endText:'後來明信片架上的五張卡片排得整整齊齊，繩子的最尾端，又夾上了一張新的空白卡片。阿沐說：「台灣的河還沒走完，冬天也還沒過完。慢慢來，我們還有時間。」'}]};
 const storyLocked = k => !!STORY[k].fac && repOf(STORY[k].fac) <= -30;
 function storyRewardBlock(k, outgoing){ const Q = STORY[k], s = storyState(k); if (s.done || !Q.unlock || s.ch !== Q.ch.length - 1) return '';
   const [sp, n] = Q.unlock, S = SPECIES[sp], sameKind = outgoing && SPECIES[outgoing.sp].kind === S.kind ? 1 : 0;
@@ -10156,7 +10163,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.16.4', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.16.5', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
