@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.16.6">
+<meta name="application-version" content="2026.12.17.1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1636,7 +1636,7 @@ Object.assign(BASE, {
   arapaima:{b1:'#3a4a3a', b2:'#8a9a7a', scale:'rgba(210,70,45,.55)', edge:'rgba(40,30,20,.5)', fin:'rgba(200,50,30,.85)'},
   jelly:{bell:'rgba(230,240,255,.35)', rim:'rgba(255,255,255,.7)', gonad:'rgba(255,190,120,.7)', tent:'rgba(240,245,255,.45)'},
   microcrab:{b1:'#8a7a5a', b2:'#c8b890', leg:'rgba(120,105,80,.9)'},
-  turtle:{shell:'#4a3a24', shell2:'#7a6040', scute:'rgba(20,15,8,.5)', skin:'#5a5a48', stripe:'rgba(230,220,180,.8)'},
+  turtle:{shell:'#4a3a24', shell2:'#7a6040', scute:'rgba(20,15,8,.5)', skin:'#6b6248', stripe:'rgba(230,220,180,.8)', keel:1},
   tadpole:{b1:'#3a3a30', b2:'#6a6a58', tail:'rgba(120,120,100,.55)'},
 });
 Object.assign(BASE, {tilapia:{iris:'#c8a020'}, culter:{iris:'#1a1a1a'}, opsari:{H:.3}, chili:{H:.28}});
@@ -1719,7 +1719,7 @@ Object.assign(PAL, {
   sakura:[{b1:'#56664a',b2:'#e6e4da',tail:'#7a8060',tip:'#7a8060',pec:'rgba(235,150,150,.55)',parr:'rgba(45,45,60,.42)',blush:'rgba(240,120,140,.28)',specks:'rgba(30,30,30,.55)'}],
   redarowana:[{b1:'#a8301e',b2:'#ffb08a',scale:'rgba(255,90,60,.55)',edge:'rgba(110,20,10,.45)',fin:'rgba(220,50,30,.9)'},{b1:'#a8781a',b2:'#ffe6a0',scale:'rgba(255,210,90,.55)',edge:'rgba(110,80,10,.4)',fin:'rgba(230,170,40,.85)'}],
   starwhale:[{b1:'#2a2a6a',b2:'#5a4ab8',belly:'#b8a8ff',spark:'#e8f0ff'},{b1:'#164a64',b2:'#3a8ab8',belly:'#a8e8ff',spark:'#e8fff8'}],
-  oldturtle:[{shell:'#3a4a2a',shell2:'#6a7a4a',scute:'rgba(20,25,10,.55)',skin:'#6a6a50',stripe:'rgba(240,210,120,.85)'}],
+  oldturtle:[{shell:'#3a4a2a',shell2:'#6a7a4a',scute:'rgba(20,25,10,.55)',skin:'#6a6a50',stripe:'rgba(240,210,120,.85)',old:1}],
   balashark:[{b1:'#9aa4aa',b2:'#eef2f4',tail:'#dfe4e6',tip:'#141416',pec:'rgba(240,210,90,.75)'}],
   rbshark:[{b1:'#2e313a',b2:'#565c68',tail:'#e8402a',tip:'#e8402a',pec:'rgba(232,64,42,.9)'},{b1:'#e6e1d8',b2:'#ffffff',tail:'#ee5a3a',tip:'#ee5a3a',pec:'rgba(238,90,58,.9)',iris:'#d84040'}],
   altum:[{b1:'#cfc6b2',b2:'#f7f2e6',band:'rgba(105,60,30,.78)',fin:'rgba(225,205,175,.72)',line:'rgba(175,60,40,.75)'}],
@@ -2969,20 +2969,122 @@ function drawBeetle(c, P, L, ph){ const H = L * .3, st = Math.sin(ph * 2.2);
   c.fillStyle = P.b1; c.beginPath(); c.ellipse(L * .42, -H * .08, L * .08, H * .36, 0, 0, TAU); c.fill(); c.fillStyle = P.rim; dot(c, L * .45, -H * .22, L * .02);
   c.fillStyle = 'rgba(232,246,255,.8)'; dot(c, -L * .45, H * .02, L * .06); c.fillStyle = 'rgba(255,255,255,.95)'; dot(c, -L * .47, -H * .04, L * .018); }
 function drawTurtle(c, P, L, ph){
+  /* Domed carapace with a marginal rim and scute seams; each species keeps
+     its own silhouette — slider flat oval with the red ear patch, musk tall
+     keeled shell with twin stripes through the eye, softshell a flat
+     leathery skirt and a snorkel snout, the old turtle mossy and worn. */
+  const flat = P.flat, shH = flat ? .15 : P.keel ? .32 : .29;
+  const bob = Math.sin(ph * 1.5) * L * .008;
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  const leg = (x, o, col, front) => { c.save(); c.translate(x, L * .04 + bob * .4);
+    c.rotate((front ? .45 : -.4) + Math.sin(ph * 1.5 + o) * .36);
+    c.fillStyle = col; c.beginPath(); c.ellipse(0, L * .07, L * .04, L * .09, 0, 0, TAU); c.fill();
+    c.strokeStyle = col; c.lineWidth = Math.max(.6, L * .017);
+    for (let i = -1; i <= 1; i++) { c.beginPath(); c.moveTo(i * L * .02, L * .14);
+      c.lineTo(i * L * .03, L * .175); c.stroke(); }
+    c.restore(); };
+  leg(L * .16, Math.PI, alpha(P.skin, .5), true);
+  leg(-L * .21, 0, alpha(P.skin, .5), false);
+  // tail
+  c.fillStyle = P.skin; c.beginPath();
+  c.moveTo(-L * .32, L * .01 + bob); c.lineTo(-L * .45, L * .055 + bob);
+  c.lineTo(-L * .31, L * .07 + bob); c.closePath(); c.fill();
+  // neck reaching out of the shell
+  c.beginPath();
+  c.moveTo(L * .24, -L * .09 + bob); c.quadraticCurveTo(L * .36, -L * .1 + bob, L * .42, -L * .06 + bob);
+  c.lineTo(L * .42, L * .015 + bob); c.quadraticCurveTo(L * .33, L * .045 + bob, L * .25, L * .04 + bob);
+  c.closePath(); c.fill();
+  if (P.ear || P.keel) { c.strokeStyle = P.stripe; c.lineWidth = Math.max(.6, L * .013);
+    c.beginPath(); c.moveTo(L * .26, -L * .055 + bob);
+    c.quadraticCurveTo(L * .35, -L * .065 + bob, L * .43, -L * .045 + bob); c.stroke();
+    c.beginPath(); c.moveTo(L * .26, L * .005 + bob);
+    c.quadraticCurveTo(L * .35, L * .005 + bob, L * .43, -L * .005 + bob); c.stroke(); }
+  // carapace
+  const shellPath = () => { c.beginPath();
+    c.moveTo(-L * .36, L * .045 + bob);
+    c.bezierCurveTo(-L * .34, -L * shH * .55 + bob, -L * .2, -L * shH * .97 + bob, 0, -L * shH + bob);
+    c.bezierCurveTo(L * .2, -L * shH * .97 + bob, L * .34, -L * shH * .55 + bob, L * .36, L * .045 + bob);
+    if (flat) { for (let i = 1; i <= 6; i++) { const x1 = L * .36 - (i - .5) * L * .12, x2 = L * .36 - i * L * .12;
+      c.quadraticCurveTo(x1, L * .085 + bob, x2, L * .05 + bob); } }
+    else c.quadraticCurveTo(0, L * .095 + bob, -L * .36, L * .045 + bob);
+    c.closePath(); };
+  shellPath();
+  c.fillStyle = lg(c, 0, -L * shH + bob, 0, L * .07 + bob, [[0,P.shell2],[.55,P.shell],[1,P.shell]]);
+  c.fill();
+  c.save(); shellPath(); c.clip();
+  if (flat) { // leathery mottling, no scutes
+    c.fillStyle = 'rgba(28,36,16,.28)';
+    for (const q of [[-.24,-.07,.05],[-.1,-.11,.04],[.04,-.06,.055],[.18,-.1,.04],[.27,-.05,.035],[-.17,-.02,.04],[.11,-.015,.045]])
+      { c.beginPath(); c.ellipse(q[0] * L, q[1] * L + bob, q[2] * L, q[2] * L * .55, .2, 0, TAU); c.fill(); }
+    c.fillStyle = 'rgba(255,255,240,.13)';
+    c.beginPath(); c.ellipse(-L * .05, -L * .1 + bob, L * .2, L * .035, -.06, 0, TAU); c.fill();
+  } else {
+    // costal seam following the dome, then vertical seams between plates
+    c.strokeStyle = P.scute; c.lineWidth = Math.max(.6, L * .014);
+    c.beginPath(); c.moveTo(-L * .35, -L * .02 + bob);
+    c.bezierCurveTo(-L * .3, -L * shH * .62 + bob, L * .3, -L * shH * .62 + bob, L * .35, -L * .02 + bob);
+    c.stroke();
+    for (const x of [-.19, -.02, .15]) { c.beginPath();
+      c.moveTo(x * L, -L * shH * .88 + bob);
+      c.quadraticCurveTo((x + .015) * L, -L * shH * .4 + bob, (x + .03) * L, L * .03 + bob);
+      c.stroke(); }
+    if (P.ear) { // slider: pale pattern line inside each costal plate
+      c.lineWidth = Math.max(.5, L * .01);
+      for (const x of [-.27, -.105, .065, .24]) { c.beginPath();
+        c.ellipse(x * L, -L * shH * .3 + bob, L * .042, L * shH * .15, .1, Math.PI * .95, Math.PI * 2.05); c.stroke(); } }
+    if (P.old) { // moss and worn patches from thirty years in the temple yard
+      c.fillStyle = 'rgba(96,140,70,.5)';
+      for (const q of [[-.2,-.2,.07],[.02,-.26,.09],[.2,-.17,.06],[-.05,-.12,.05]])
+        { c.beginPath(); c.ellipse(q[0] * L, q[1] * L + bob, q[2] * L, q[2] * L * .5, -.15, 0, TAU); c.fill(); }
+      c.fillStyle = 'rgba(240,230,200,.16)';
+      c.beginPath(); c.ellipse(L * .1, -L * .2 + bob, L * .09, L * .04, -.2, 0, TAU); c.fill(); }
+    c.fillStyle = 'rgba(255,255,255,.16)';
+    c.beginPath(); c.ellipse(-L * .08, -L * shH * .78 + bob, L * .13, L * .04, -.14, 0, TAU); c.fill();
+  }
+  // marginal rim band with its own little plates
+  c.fillStyle = alpha(P.shell2, .55); c.fillRect(-L * .37, L * .018 + bob, L * .74, L * .07);
+  c.strokeStyle = 'rgba(0,0,0,.28)'; c.lineWidth = Math.max(.5, L * .011);
+  c.beginPath(); c.moveTo(-L * .36, L * .018 + bob); c.lineTo(L * .36, L * .018 + bob); c.stroke();
+  for (let i = 0; i <= 8; i++) { const x = -L * .32 + i * L * .08;
+    c.beginPath(); c.moveTo(x, L * .02 + bob); c.lineTo(x + L * .012, L * .075 + bob); c.stroke(); }
+  c.restore();
+  if (P.keel) { // musk turtle's raised ridge along the dome
+    c.strokeStyle = alpha(P.shell2, .55); c.lineWidth = Math.max(.7, L * .016);
+    c.beginPath(); c.moveTo(-L * .24, -L * shH * .82 + bob);
+    c.bezierCurveTo(-L * .12, -L * shH * .94 + bob, L * .12, -L * shH * .94 + bob, L * .24, -L * shH * .82 + bob);
+    c.stroke();
+    c.fillStyle = P.shell2;
+    for (const x of [-.17, -.05, .07, .18]) { const y = -L * shH * (.99 - Math.abs(x) * .35) + bob;
+      c.beginPath(); c.moveTo(x * L - L * .026, y + L * .01); c.lineTo(x * L, y - L * .016);
+      c.lineTo(x * L + L * .026, y + L * .01); c.closePath(); c.fill(); } }
+  // near legs paddling in front of the rim
+  leg(L * .22, 0, P.skin, true);
+  leg(-L * .16, Math.PI, P.skin, false);
+  // head
+  const hx = L * .43, hy = -L * .035 + bob;
   c.fillStyle = P.skin;
-  for (const [x, o] of [[L * .2, 0], [-L * .18, Math.PI]]) { c.save(); c.translate(x, L * .08); c.rotate(.4 + Math.sin(ph * 1.5 + o) * .4); c.beginPath(); c.ellipse(0, L * .07, L * .045, L * .09, 0, 0, TAU); c.fill(); c.restore(); }
-  c.beginPath(); c.moveTo(-L * .3, L * .02); c.lineTo(-L * .42, L * .06); c.lineTo(-L * .3, L * .07); c.closePath(); c.fill();
-  c.beginPath(); c.ellipse(L * .36, -L * .02, L * .1, L * .07, -.1, 0, TAU); c.fill();
-  c.strokeStyle = P.stripe; c.lineWidth = Math.max(.6, L * .012); c.beginPath(); c.moveTo(L * .3, -L * .05); c.lineTo(L * .44, -L * .06); c.moveTo(L * .3, 0); c.lineTo(L * .42, L * .005); c.stroke();
-  if (P.ear) { c.fillStyle = P.ear; c.beginPath(); c.ellipse(L * .335, -L * .03, L * .038, L * .015, -.1, 0, TAU); c.fill(); }
-  c.fillStyle = '#111'; dot(c, L * .41, -L * .045, L * .015);
-  c.fillStyle = P.shell2; c.beginPath(); c.ellipse(0, L * .06, L * .33, L * .05, 0, 0, TAU); c.fill();
-  if (P.snout) { c.fillStyle = P.skin; c.beginPath(); c.moveTo(L * .43, -L * .055); c.quadraticCurveTo(L * .52, -L * .07, L * .53, -L * .05); c.lineTo(L * .44, -L * .01); c.closePath(); c.fill(); }
-  const shH = P.flat ? .17 : .3; c.fillStyle = lg(c, 0, -L * shH, 0, L * .06, [[0,P.shell2],[1,P.shell]]); c.beginPath(); c.moveTo(-L * .34, L * .06); c.bezierCurveTo(-L * .3, -L * shH, L * .3, -L * shH, L * .34, L * .06); c.closePath(); c.fill();
-  if (P.flat) { c.fillStyle = 'rgba(30,38,18,.3)'; for (let i = 0; i < 7; i++) dot(c, L * (-.2 + i * .065), -L * (.06 + (i % 3) * .025), L * .014); }
-  c.strokeStyle = P.scute; c.lineWidth = Math.max(.6, L * .014); c.beginPath(); c.moveTo(-L * .2, -L * .14); c.lineTo(L * .2, -L * .14);
-  for (const x of [-.12, .04, .18]) { c.moveTo(x * L, -L * .14); c.lineTo(x * L - L * .03, -L * .2); c.moveTo(x * L, -L * .14); c.lineTo(x * L + L * .02, L * .04); } c.stroke();
-  c.fillStyle = 'rgba(255,255,255,.15)'; c.beginPath(); c.ellipse(-L * .05, -L * .17, L * .12, L * .04, -.1, 0, TAU); c.fill();
+  c.beginPath(); c.ellipse(hx, hy, L * .095, L * .066, -.06, 0, TAU); c.fill();
+  if (P.snout) { // softshell snorkel with two nostrils at the tip
+    c.beginPath(); c.moveTo(hx + L * .05, hy - L * .035);
+    c.quadraticCurveTo(hx + L * .16, hy - L * .045, hx + L * .185, hy - L * .028);
+    c.lineTo(hx + L * .185, hy + L * .002);
+    c.quadraticCurveTo(hx + L * .12, hy + L * .02, hx + L * .05, hy + L * .03);
+    c.closePath(); c.fill();
+    c.fillStyle = 'rgba(20,24,14,.8)';
+    dot(c, hx + L * .178, hy - L * .02, L * .008); dot(c, hx + L * .178, hy - L * .006, L * .008); }
+  if (P.ear) { c.fillStyle = P.ear;
+    c.beginPath(); c.ellipse(hx - L * .055, hy - L * .012, L * .042, L * .016, -.25, 0, TAU); c.fill(); }
+  if (P.keel || P.old) { c.strokeStyle = P.stripe; c.lineWidth = Math.max(.6, L * .013);
+    c.beginPath(); c.moveTo(hx - L * .095, hy - L * .03);
+    c.quadraticCurveTo(hx - L * .03, hy - L * .042, hx + L * .02, hy - L * .036); c.stroke();
+    c.beginPath(); c.moveTo(hx - L * .095, hy + L * .024);
+    c.quadraticCurveTo(hx - L * .03, hy + L * .032, hx + L * .015, hy + L * .026); c.stroke(); }
+  // eye and a small calm mouth
+  c.fillStyle = '#141410'; dot(c, hx + L * .038, hy - L * .026, L * .021);
+  c.fillStyle = 'rgba(255,255,255,.9)'; dot(c, hx + L * .031, hy - L * .034, L * .0075);
+  c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = Math.max(.5, L * .011);
+  c.beginPath(); c.moveTo(hx + L * .055, hy + L * .032);
+  c.quadraticCurveTo(hx + L * .085, hy + L * .04, hx + L * .092, hy + L * .02); c.stroke();
 }
 function drawTadpole(c, P, L, ph){
   // translucent tail fin with a darker muscular core
@@ -10236,7 +10338,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.16.6', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.17.1', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
