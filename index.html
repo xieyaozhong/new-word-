@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.18.2">
+<meta name="application-version" content="2026.12.18.3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -448,6 +448,72 @@ body.mode-clean .mode-row,body.mode-edit .mode-row{display:flex}
 #edInfo{font-size:12px;color:var(--mist);padding:0 4px;white-space:nowrap}
 #edInfo:empty{display:none}
 #edtools button{border:0;background:rgba(255,255,255,.09);border-radius:10px;padding:7px 11px;font-size:13.5px;cursor:pointer;white-space:nowrap}
+
+/* Shop: warm wooden-sign counter, tier-framed goods cards, wave feedback.
+   Structure borrowed from a reference shop UI (sign plaque, framed cells,
+   owned badges, detail hierarchy, chained ripple on buy); art stays ours. */
+#sheet.shop{background:linear-gradient(180deg,rgba(10,44,54,.96),rgba(5,24,31,.97));border-color:rgba(245,196,81,.28)}
+#sheet.shop .sheet-head h2{position:relative;padding:5px 22px 6px;border-radius:12px;color:#fff3d6;letter-spacing:.14em;
+  background:linear-gradient(180deg,#9a683c,#7c4f28 55%,#6b421f);border:1px solid rgba(255,220,150,.45);
+  box-shadow:inset 0 1px 0 rgba(255,235,190,.5),inset 0 -3px 0 rgba(60,32,8,.45),0 4px 14px rgba(0,0,0,.35)}
+#sheet.shop .sheet-head h2::before,#sheet.shop .sheet-head h2::after{content:'';position:absolute;top:50%;width:6px;height:6px;border-radius:50%;
+  transform:translateY(-50%);background:radial-gradient(circle at 35% 30%,#ffe9b0,#b9822e 70%);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+#sheet.shop .sheet-head h2::before{left:8px}#sheet.shop .sheet-head h2::after{right:8px}
+#sheet.shop .x{border:1px solid var(--rim);border-radius:999px;padding:7px 14px}
+#sheet.shop .tab{padding:7px 13px;background:rgba(255,255,255,.05)}
+#sheet.shop .tab[aria-selected="true"]{background:linear-gradient(180deg,#ffd97a,#f5c451);color:#3a2604;border-color:rgba(255,230,160,.7);font-weight:700;box-shadow:0 3px 10px rgba(245,196,81,.35)}
+#sheet.shop .wallet{margin:0 2px 10px;padding:10px 14px;border-radius:16px;gap:8px;
+  background:linear-gradient(135deg,rgba(245,196,81,.14),rgba(127,214,168,.08));border:1px solid rgba(245,196,81,.3)}
+#sheet.shop .wallet .ico{width:22px;height:22px}
+#sheet.shop .wallet b{font-size:19px}
+#sheet.shop .wallet .wcap{margin-left:auto;padding:3px 10px;border-radius:999px;background:rgba(4,22,29,.55);border:1px solid var(--rim);font-size:12.5px;text-align:right}
+#sheet.shop h4.sec{display:flex;align-items:center;gap:8px;margin:16px 4px 8px;font-size:14.5px;letter-spacing:.06em}
+#sheet.shop h4.sec::before{content:'';width:5px;height:16px;border-radius:3px;background:linear-gradient(180deg,#ffd97a,#e8a83c)}
+#sheet.shop h4.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(245,196,81,.35),transparent)}
+#sheet.shop .item,#sheet.shop .pack{margin:0 2px 9px;padding:11px 12px;border:1px solid rgba(196,240,228,.14);border-radius:18px;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:0 3px 10px rgba(0,0,0,.18)}
+#sheet.shop .item.sale{border-color:rgba(245,196,81,.75);background:linear-gradient(160deg,rgba(245,196,81,.16),rgba(255,255,255,.03));
+  box-shadow:0 0 0 1px rgba(245,196,81,.35),0 4px 16px rgba(245,196,81,.22)}
+#sheet.shop .thumbwrap{position:relative;width:72px}
+#sheet.shop .thumb{border:2px solid rgba(163,203,195,.55);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),0 2px 8px rgba(0,0,0,.3)}
+#sheet.shop .t1 .thumb{border-color:#6fc3ff}
+#sheet.shop .t2 .thumb{border-color:#f5c451}
+#sheet.shop .t3 .thumb{border-color:#d48bff;box-shadow:0 0 12px rgba(212,139,255,.55),inset 0 0 0 1px rgba(0,0,0,.25)}
+#sheet.shop .pack canvas{border:2px solid rgba(163,203,195,.55);border-radius:16px;background:radial-gradient(circle at 50% 38%,rgba(255,240,200,.22),rgba(10,50,64,.55) 72%)}
+#sheet.shop .pack.t2 canvas{border-color:#f5c451}
+#sheet.shop .pack.t3 canvas{border-color:#d48bff;box-shadow:0 0 12px rgba(212,139,255,.55)}
+#sheet.shop .ownbadge{position:absolute;top:-7px;right:-7px;min-width:24px;padding:1px 7px;border-radius:999px;text-align:center;
+  background:#0d3342;border:1.5px solid var(--kelp);color:#c9f2dc;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+#sheet.shop .tierchip{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;border:1.5px solid currentColor;line-height:1.5}
+#sheet.shop .buy{position:relative;overflow:hidden;min-height:44px;padding:10px 13px;border-radius:14px;
+  background:linear-gradient(180deg,#ffd97a,#f0b93e);box-shadow:0 4px 12px rgba(245,196,81,.35),inset 0 1px 0 rgba(255,250,220,.8);
+  transition:transform .12s ease}
+#sheet.shop .buy:active{transform:scale(.93)}
+#sheet.shop .buy::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transition:left .45s ease}
+#sheet.shop .buy:active::after{left:125%}
+#sheet.shop .buy:disabled{background:rgba(255,255,255,.1);box-shadow:none}
+#sheet.shop .buy:disabled::after{display:none}
+#sheet.shop .evcard{border-radius:18px}
+#sheet.shop .restock{border-radius:16px}
+.sheet-body.wave .item,.sheet-body.wave .pack{animation:shopIn .5s cubic-bezier(.2,.9,.3,1.15) both}
+.sheet-body.wave .item:nth-child(2),.sheet-body.wave .pack:nth-child(2){animation-delay:.03s}
+.sheet-body.wave .item:nth-child(3),.sheet-body.wave .pack:nth-child(3){animation-delay:.07s}
+.sheet-body.wave .item:nth-child(4),.sheet-body.wave .pack:nth-child(4){animation-delay:.11s}
+.sheet-body.wave .item:nth-child(5),.sheet-body.wave .pack:nth-child(5){animation-delay:.15s}
+.sheet-body.wave .item:nth-child(6),.sheet-body.wave .pack:nth-child(6){animation-delay:.19s}
+.sheet-body.wave .item:nth-child(7),.sheet-body.wave .pack:nth-child(7){animation-delay:.23s}
+.sheet-body.wave .item:nth-child(n+8),.sheet-body.wave .pack:nth-child(n+8){animation-delay:.27s}
+@keyframes shopIn{from{opacity:0;transform:translateY(16px) scale(.97)}60%{opacity:1}to{opacity:1;transform:none}}
+.shopfx{position:fixed;z-index:60;pointer-events:none}
+.shopfx i{position:absolute;left:0;top:0;border-radius:50%;border:2.5px solid rgba(245,196,81,.9);transform:translate(-50%,-50%);animation:shopRipple .85s ease-out both}
+.shopfx i:nth-child(2){border-color:rgba(127,214,168,.85);animation-delay:.1s}
+.shopfx i:nth-child(3){border-color:rgba(255,240,200,.9);animation-delay:.2s}
+@keyframes shopRipple{from{width:14px;height:14px;opacity:.95}to{width:150px;height:150px;opacity:0}}
+.shopfx b{position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff3c4,#f5c451 65%,#c8901d);animation:shopCoin .8s cubic-bezier(.2,.7,.3,1) both}
+@keyframes shopCoin{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}18%{opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -9519,7 +9585,16 @@ function updateHud(dt){
 /* ---------- Sheets ---------- */
 let sheetKind = null, sheetArg = null, shopTab = 'today', listTab = 'mine';
 const sheet = $('#sheet'), scrim = $('#scrim'), sheetBody = $('#sheetBody');
-function openSheet(kind, arg){ sheetKind = kind; sheetArg = arg; sheetBody.scrollTop = 0; renderSheet(); sheet.classList.add('on'); scrim.classList.add('on'); sheet.setAttribute('aria-hidden', 'false'); }
+function openSheet(kind, arg){ sheetKind = kind; sheetArg = arg; sheetBody.scrollTop = 0; sheet.classList.toggle('shop', kind === 'shop'); renderSheet(); sheet.classList.add('on'); scrim.classList.add('on'); sheet.setAttribute('aria-hidden', 'false'); if (kind === 'shop') shopWave(); }
+function shopWave(){ if (reduced) return; sheetBody.classList.remove('wave'); void sheetBody.offsetWidth; sheetBody.classList.add('wave'); clearTimeout(shopWave.t); shopWave.t = setTimeout(() => sheetBody.classList.remove('wave'), 1100); }
+/* Buy feedback: three chained ripple rings (a little wave) plus coin sparkles, spawned on body so the shop re-render cannot cut it short. */
+function shopFx(x, y){ if (reduced) return; const old = document.querySelectorAll('.shopfx'); if (old.length > 2) old[0].remove();
+  const f = mk('div', 'shopfx'); f.style.left = x + 'px'; f.style.top = y + 'px';
+  for (let i = 0; i < 3; i++) f.appendChild(document.createElement('i'));
+  for (let i = 0; i < 7; i++){ const b = document.createElement('b'), a = -Math.PI / 2 + (i - 3) * .42, d = 46 + (i % 3) * 22;
+    b.style.setProperty('--dx', Math.round(Math.cos(a) * d) + 'px'); b.style.setProperty('--dy', Math.round(Math.sin(a) * d - 26) + 'px'); b.style.animationDelay = (i * 35) + 'ms'; f.appendChild(b); }
+  document.body.appendChild(f); setTimeout(() => f.remove(), 1250); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#sheet.shop .buy:not(:disabled)'); if (!b) return; const r = b.getBoundingClientRect(); shopFx(r.left + r.width / 2, r.top + r.height / 2); }, true);
 function closeSheet(){ if (document.activeElement && sheet.contains(document.activeElement)) document.activeElement.blur(); sheet.classList.remove('on'); scrim.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true'); sheetKind = null; }
 function renderSheet(){ if (sheetKind === 'shop') renderShop(); else if (sheetKind === 'fish') renderFishCard(); else if (sheetKind === 'list') renderList(); else if (sheetKind === 'today') renderToday(); else if (sheetKind === 'expo') renderExpo(); else if (sheetKind === 'sea') renderSea(); }
 function ensureQuest(){
@@ -9611,6 +9686,11 @@ function renderToday(){
 function setTabs(list, cur){ const t = $('#tabs'); if (!list) { t.hidden = true; return; } t.hidden = false; t.innerHTML = '';
   for (const [k, label] of list) { const b = document.createElement('button'); b.className = 'tab'; b.setAttribute('role', 'tab'); b.dataset.tab = k; b.textContent = label; b.setAttribute('aria-selected', k === cur ? 'true' : 'false'); t.appendChild(b); } }
 const coinSvg = '<svg class="ico"><use href="#i-coin"/></svg>';
+/* Shop goods framing by price band: frame colour + chip, owned-count badge on the thumbnail. */
+const SHOP_TIERS = [{n:'常見', c:'#7fd6a8'}, {n:'人氣', c:'#6fc3ff'}, {n:'珍貴', c:'#f5c451'}, {n:'鎮店之寶', c:'#d48bff'}];
+const shopTier = p => p >= 2500 ? 3 : p >= 800 ? 2 : p >= 200 ? 1 : 0;
+function tierChip(price){ const t = shopTier(price); if (!t) return null; const s = mk('span', 'tierchip', SHOP_TIERS[t].n); s.style.color = SHOP_TIERS[t].c; return s; }
+function thumbWrap(cnv, owned, unit){ const w = mk('div', 'thumbwrap'); w.appendChild(cnv); if (owned) w.appendChild(mk('span', 'ownbadge', '×' + owned)); if (owned) w.title = '缸裡有 ' + owned + ' ' + (unit || '隻'); return w; }
 function mk(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function rareTag(rare){ const s = mk('span', 'rtag', RARES[rare].name); s.style.color = RARES[rare].col; return s; }
 function sexSpan(d){ return mk('span', d.sex === 'm' ? 'm' : 'f', d.sex === 'm' ? '♂' : '♀'); }
@@ -9984,7 +10064,7 @@ function renderShop(){
   const keep = sheetBody.scrollTop; sheetBody.innerHTML = '';
   const wallet = mk('div', 'wallet');
   const extra = shopTab === 'tanks' ? '已開設 ' + state.tankRooms.length + ' / ' + MAX_TANKS + ' 缸' : shopTab === 'visit' ? '魚 ' + fishCount() + ' / ' + capF() + '・活餌 ' + feederStock() + ' 隻' : shopTab === 'today' ? '魚 ' + fishCount() + ' / ' + capF() + '・小生物 ' + invCount() + ' / ' + capI() : shopTab === 'fish' ? '魚 ' + fishCount() + ' / ' + capF() + ' 隻' : shopTab === 'inv' ? '小生物 ' + invCount() + ' / ' + capI() + ' 隻' : shopTab === 'trade' ? '魚 ' + fishCount() + ' / ' + capF() + '・小生物 ' + invCount() + ' / ' + capI() : shopTab === 'gear' ? '設備只升級目前魚缸，主題解鎖全缸共用' : shopTab === 'deco' || shopTab === 'plant' ? '造景 ' + state.deco.length + ' / ' + MAXDECO + ' 件・舒適度 ' + comfort() : '繁殖秘方 ×' + state.items.charm + '・再抽 ' + (PITY - state.pity) + ' 次保證神秘魚種';
-  wallet.innerHTML = coinSvg + '你有 <b>' + state.coins.toLocaleString('zh-TW') + '</b> 金幣・'; wallet.append(extra, '・目前：' + tankRoom().name);
+  wallet.innerHTML = coinSvg + '你有 <b>' + state.coins.toLocaleString('zh-TW') + '</b> 金幣'; wallet.appendChild(mk('span', 'wcap', extra + '・' + tankRoom().name));
   sheetBody.appendChild(wallet);
   if (shopTab === 'tanks') { renderTankShop(); sheetBody.scrollTop = keep; return; }
   if (shopTab === 'today') { renderShopChrono(); rendered.stock = dailyStock().key; const rs = mk('div', 'restock'), b = mk('b', '', fmtHMS(msToMidnight())); b.id = 'restock';
@@ -10000,7 +10080,7 @@ function renderShop(){
   if (shopTab === 'inv') { sheetBody.appendChild(feederRow(5, 30, '', () => buyFeeder(5, 30), false)); sheetBody.appendChild(itemRow('med1', 120, '現在有 ' + state.items.med + ' 瓶', buyMed, false)); }
   if (shopTab === 'pack') {
     for (const [k, pk] of Object.entries(PACKS)) {
-      const row = mk('div', 'pack'), cnv = document.createElement('canvas'); cnv.width = 152; cnv.height = 152;
+      const row = mk('div', 'pack t' + shopTier(pk.price)), cnv = document.createElement('canvas'); cnv.width = 152; cnv.height = 152;
       const c = cnv.getContext('2d'); drawGiftBox(c, 76, 86, 96, pk.box, pk.rib, 0);
       const info = mk('div'); info.append(mk('h3', '', pk.name), mk('p', '', pk.desc), mk('p', 'odds', '機率：' + pk.table.map(([kk, w]) => KIND_LABEL[kk] + ' ' + w + '%').join('・')));
       const btn = mk('button', 'buy'); btn.innerHTML = coinSvg + pk.price.toLocaleString('zh-TW'); btn.disabled = state.coins < pk.price; btn.setAttribute('aria-label', '用 ' + pk.price + ' 金幣抽' + pk.name);
@@ -10013,9 +10093,10 @@ function renderShop(){
   const keys = shopTab === 'today' ? seasonSp().concat(dailyStock().items) : (shopTab === 'fish' ? SHOP_FISH : INVS).filter(k => CORE.includes(k));
   for (const k of keys) {
     const it = SPECIES[k];
-    const row = mk('div', 'item'), cnv = document.createElement('canvas'); cnv.className = 'thumb'; cnv.width = 144; cnv.height = 96;
+    const row = mk('div', 'item t' + shopTier(it.price) + (dailyStock().sale === k ? ' sale' : '')), cnv = document.createElement('canvas'); cnv.className = 'thumb'; cnv.width = 144; cnv.height = 96;
     const info = mk('div'), h3 = mk('h3', '', it.name);
     let reason = '', sub = '';
+    { const tc = tierChip(it.price); if (tc) h3.appendChild(tc); }
     if (dailyStock().sale === k) h3.appendChild(mk('span', 'tag sale', '今日 8 折'));
     if (it.season) h3.appendChild(mk('span', 'tag sale', SEASONS[it.season].full + '限定'));
     for (const tg of it.tags) h3.appendChild(mk('span', 'tag', tg));
@@ -10030,7 +10111,7 @@ function renderShop(){
     if (reason) { btn.textContent = reason; btn.disabled = true; }
     else { const price = priceOf(k); btn.innerHTML = coinSvg + price.toLocaleString('zh-TW'); btn.disabled = state.coins < price; btn.setAttribute('aria-label', '用 ' + price + ' 金幣買' + it.name); }
     btn.addEventListener('click', () => buyCreature(k));
-    row.append(cnv, info, btn); sheetBody.appendChild(row);
+    row.append(thumbWrap(cnv, owned), info, btn); sheetBody.appendChild(row);
   }
   if (shopTab === 'today' && dailyStock().plants.length) { sheetBody.appendChild(mk('h4', 'sec', '今日水草')); for (const k of dailyStock().plants) sheetBody.appendChild(plantRow(k)); }
   if (shopTab === 'fish' || shopTab === 'inv') { const rot = shopTab === 'fish' ? ROT_FISH : ROT_INV, today = rot.filter(k => dailyStock().items.includes(k)).map(k => SPECIES[k].name);
@@ -10126,7 +10207,7 @@ function newDeco(k){
   const o = {id:uid(), k, x:+bestX.toFixed(3), d:D.plant ? +rand(0, .35).toFixed(2) : +rand(.35, 1).toFixed(2), flip:Math.random() < .5, seed:(Math.random() * 1e9) | 0};
   if (D.plant) { o.g = .45; o.hp = 100; o.dead = 0; } return o;
 }
-function plantRow(k){ const D = DECOS[k], sale = dailyStock().psale === k, price = plantPrice(k), row = mk('div', 'item'), cnv = document.createElement('canvas'); cnv.className = 'thumb'; cnv.width = 144; cnv.height = 96; drawDecoThumb(cnv, k);
+function plantRow(k){ const D = DECOS[k], sale = dailyStock().psale === k, price = plantPrice(k), row = mk('div', 'item t' + shopTier(D.price) + (sale ? ' sale' : '')), cnv = document.createElement('canvas'); cnv.className = 'thumb'; cnv.width = 144; cnv.height = 96; drawDecoThumb(cnv, k);
   const info = mk('div'), h3 = mk('h3', '', D.name), owned = state.deco.filter(d => d.k === k && !d.dead).length;
   if (sale) h3.appendChild(mk('span', 'tag sale', '今日 8 折'));
   h3.appendChild(mk('span', 'tag', '舒適 +' + D.comfort)); h3.appendChild(mk('span', 'tag', SPREAD.includes(k) ? '會長大・會繁殖' : '會長大'));
@@ -10135,7 +10216,7 @@ function plantRow(k){ const D = DECOS[k], sale = dailyStock().psale === k, price
   if (D.eats) h3.appendChild(mk('span', 'tag sale', '會吃魚')); else if (D.plank) h3.appendChild(mk('span', 'tag sp', '浮游生物')); else if (NGLOW[k]) h3.appendChild(mk('span', 'tag sp', '夜光'));
   info.append(h3, mk('p', '', D.desc)); const sub = [sale ? '原價 ' + D.price : '', owned ? '缸裡有 ' + owned + ' 叢' : '', D.need && (state.up.led | 0) < D.need ? '燈具不夠亮，種了會慢慢衰弱' : ''].filter(Boolean).join('・'); if (sub) info.appendChild(mk('p', 'sub', sub));
   const btn = mk('button', 'buy'); if (state.deco.length >= MAXDECO) { btn.textContent = '放不下了'; btn.disabled = true; } else { btn.innerHTML = coinSvg + price.toLocaleString('zh-TW'); btn.disabled = state.coins < price; btn.setAttribute('aria-label', '用 ' + price + ' 金幣買' + D.name); }
-  btn.addEventListener('click', () => buyDeco(k)); row.append(cnv, info, btn); return row; }
+  btn.addEventListener('click', () => buyDeco(k)); row.append(thumbWrap(cnv, owned, '叢'), info, btn); return row; }
 function renderPlantShop(){ const ps = plantStats(), S = dailyStock(); rendered.stock = S.key;
   sheetBody.appendChild(mk('div', 'restock', '水草會慢慢長大，也可能被魚啃、水太髒或光線不夠而枯死。現在茂密度 ' + Math.round(ps.PM / ps.cap * 100) + '%，超過 100% 會擠掉魚的空間，記得用「佈置」點水草修剪。'));
   sheetBody.appendChild(itemRow('fert', 150, (state.fert || 0) > Date.now() ? '液肥效果還有 ' + fmtDur(state.fert - Date.now()) : '', () => { if (state.coins < 150) return; state.coins -= 150; toast(ITEMS.fert.give()); bumpCoins(); markDirty(); renderShop(); }, false));
@@ -10145,9 +10226,10 @@ function renderPlantShop(){ const ps = plantStats(), S = dailyStock(); rendered.
   { const vr = varPlantRow(S.pvar); if (vr) { sheetBody.appendChild(mk('h4', 'sec', '今日變異株・每天限購一株')); sheetBody.appendChild(vr); } }
   sheetBody.appendChild(mk('p', 'foot', '常駐款天天都有；另外 ' + ROT_PLANT.length + ' 種每天輪流進 ' + STOCK_PLANT + ' 種，其中一種打 8 折。標「需要高亮燈／水草燈」的品種，LED 燈具不夠亮會慢慢衰弱，夠亮時有些還會冒出氧氣泡。')); }
 function decoRow(k){
-  const d = DECOS[k], row = mk('div','item'), canvas = document.createElement('canvas');
+  const d = DECOS[k], row = mk('div','item t' + shopTier(d.price)), canvas = document.createElement('canvas');
   canvas.className = 'thumb'; canvas.width = 144; canvas.height = 96; drawDecoThumb(canvas, k);
   const info = mk('div'), name = mk('h3','',d.name), owned = state.deco.filter(item => item.k === k).length;
+  { const tc = tierChip(d.price); if (tc) name.appendChild(tc); }
   name.appendChild(mk('span','tag','舒適 +' + d.comfort));
   if (d.fest) name.appendChild(mk('span','tag sale','節日限定'));
   if (d.season) name.appendChild(mk('span','tag sale',SEASONS[d.season].full + '限定'));
@@ -10162,7 +10244,7 @@ function decoRow(k){
   }
   button.disabled = full || state.coins < d.price;
   button.addEventListener('click', () => buyDeco(k));
-  row.append(canvas, info, button); return row;
+  row.append(thumbWrap(canvas, owned, '個'), info, button); return row;
 }
 function renderDecoShop(){
   const stock = dailyStock(), clock = mk('b','',fmtHMS(msToMidnight())), restock = mk('div','restock');
@@ -10654,7 +10736,7 @@ $('#photoDl').addEventListener('click', savePhoto);
 $('#photo').addEventListener('click', e => { if (e.target.id === 'photo') $('#photo').classList.remove('on'); });
 $('#lamp').addEventListener('click', () => { if (outageOn()) { toast('停電中，燈打不開。按住水面可以當手電筒'); return; } const on = !lightOn(); state.light = {on, until:nextBoundary()}; rt.hudT = 0; markDirty(); toast(on ? '開燈了，魚兒醒來囉' : '關燈了，魚兒準備睡覺'); });
 $('#sheetClose').addEventListener('click', closeSheet); scrim.addEventListener('click', closeSheet);
-$('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (!t) return; if (sheetKind === 'shop') shopTab = t.dataset.tab; else if (sheetKind === 'list') listTab = t.dataset.tab; else if (sheetKind === 'sea') { seaTab = t.dataset.tab; FB.msg = ''; } sheetBody.scrollTop = 0; renderSheet(); });
+$('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (!t) return; if (sheetKind === 'shop') shopTab = t.dataset.tab; else if (sheetKind === 'list') listTab = t.dataset.tab; else if (sheetKind === 'sea') { seaTab = t.dataset.tab; FB.msg = ''; } sheetBody.scrollTop = 0; renderSheet(); if (sheetKind === 'shop') shopWave(); });
 $('#mOk').addEventListener('click', () => { $('#modal').classList.remove('on'); bumpCoins(); setTimeout(nextCeleb, 250); });
 giftCv.addEventListener('click', revealGift);
 $('#gOk').addEventListener('click', closeGift);
@@ -10688,7 +10770,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.18.2', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.18.3', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
