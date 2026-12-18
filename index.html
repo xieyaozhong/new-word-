@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.18.7">
+<meta name="application-version" content="2026.12.18.8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -586,7 +586,7 @@ body.mode-clean .mode-row,body.mode-edit .mode-row{display:flex}
 </div>
 <div class="modal" id="gift" role="dialog" aria-modal="true" aria-labelledby="gTitle">
   <div class="mcard gcard hide" id="gcard">
-    <canvas id="giftCv" aria-label="開箱動畫，點一下直接打開"></canvas>
+    <canvas id="giftCv" aria-label="拉霸機動畫，點一下直接看結果"></canvas>
     <div class="gtext"><div class="rarity" id="gRarity">普通</div><h2 id="gTitle"></h2><p id="gText"></p>
       <div class="gbtns"><button class="btn ghost" id="gAgain">再抽一次</button><button class="btn" id="gOk">收下</button></div></div>
   </div>
@@ -10313,13 +10313,13 @@ function renderShop(){
   if (shopTab === 'pack') {
     for (const [k, pk] of Object.entries(PACKS)) {
       const row = mk('div', 'pack t' + shopTier(pk.price)), cnv = document.createElement('canvas'); cnv.width = 152; cnv.height = 152;
-      const c = cnv.getContext('2d'); drawGiftBox(c, 76, 86, 96, pk.box, pk.rib, 0);
+      const c = cnv.getContext('2d'); c.fillStyle = rg(c, 76, 76, 0, 76, 76, 110, [[0,'#1e6474'],[1,'#062530']]); c.fillRect(0, 0, 152, 152); drawSlot(c, 152, 152, {t:2.2, pack:k, prize:{kind:'coins', amount:0, tier:0}, slot:slotSetup({kind:'coins', amount:0, tier:0})});
       const info = mk('div'); info.append(mk('h3', '', pk.name), mk('p', '', pk.desc), mk('p', 'odds', '機率：' + pk.table.map(([kk, w]) => KIND_LABEL[kk] + ' ' + w + '%').join('・')));
-      const btn = mk('button', 'buy'); btn.innerHTML = coinSvg + pk.price.toLocaleString('zh-TW'); btn.disabled = state.coins < pk.price; btn.setAttribute('aria-label', '用 ' + pk.price + ' 金幣抽' + pk.name);
+      const btn = mk('button', 'buy'); btn.innerHTML = coinSvg + pk.price.toLocaleString('zh-TW'); btn.disabled = state.coins < pk.price; btn.setAttribute('aria-label', '用 ' + pk.price + ' 金幣拉一次' + pk.name + '拉霸');
       btn.addEventListener('click', () => rollPack(k));
       row.append(cnv, info, btn); sheetBody.appendChild(row);
     }
-    const p = mk('p', 'foot'); p.textContent = '神秘魚種只能從禮包抽到：' + MYSTERY.map(k => SPECIES[k].name).join('、') + '。禮包裡的魚不受每日進貨限制。不管抽哪一種禮包，連續 ' + PITY + ' 次沒抽到神秘魚種，下一次一定會中。繁殖秘方會在下一窩寶寶自動使用。'; sheetBody.appendChild(p);
+    const p = mk('p', 'foot'); p.textContent = '神秘魚種只能從禮包抽到：' + MYSTERY.map(k => SPECIES[k].name).join('、') + '。禮包裡的魚不受每日進貨限制。不管抽哪一種禮包，連續 ' + PITY + ' 次沒抽到神秘魚種，下一次一定會中。繁殖秘方會在下一窩寶寶自動使用。拉霸三連是傳說或神秘魚種、兩連是對應的獎勵，機率與保底和以前一樣。'; sheetBody.appendChild(p);
     sheetBody.scrollTop = keep; return;
   }
   rendered.stock = dailyStock().key;
@@ -10544,30 +10544,210 @@ function rollPack(key){
 }
 const giftEl = $('#gift'), gcard = $('#gcard'), giftCv = $('#giftCv');
 function openGift(pack, prize){
-  rt.gift = {t:0, pack, prize, shown:false, at:0};
+  rt.gift = {t:0, pack, prize, shown:false, at:0, dur:pack && !reduced ? SLOT_DUR : 0, slot:pack ? slotSetup(prize) : null}; if (pack) slotSfx('lever');
   gcard.classList.add('hide'); giftEl.classList.add('on');
   giftCv.width = Math.round((giftCv.clientWidth || 300) * DPR); giftCv.height = Math.round(220 * DPR);
   const tr = TIERS[prize.tier]; const rb = $('#gRarity'); rb.textContent = (prize.head ? prize.head + '・' : '') + (prize.tname || tr.name); rb.style.color = prize.col || tr.col;
   $('#gTitle').textContent = prize.title; $('#gText').textContent = prize.text;
   const again = $('#gAgain');
-  if (pack) { again.hidden = false; again.textContent = '再抽一次（' + PACKS[pack].price + '）'; again.disabled = state.coins < PACKS[pack].price; } else again.hidden = true;
+  if (pack) { again.hidden = false; again.textContent = '再拉一次（' + PACKS[pack].price + '）'; again.disabled = state.coins < PACKS[pack].price; } else again.hidden = true;
   $('#gOk').textContent = prize.kind === 'lost' ? '好' : prize.kind === 'hurt' ? '好痛……' : prize.tier >= 2 ? '太好了' : '收下';
-  if (!pack) revealGift();
+  if (!pack || reduced) revealGift();
 }
-function revealGift(){ const g = rt.gift; if (!g || g.shown) return; g.shown = true; g.at = g.t; gcard.classList.remove('hide'); }
+function revealGift(){ const g = rt.gift; if (!g || g.shown) return; g.shown = true; g.at = g.t; gcard.classList.remove('hide'); if (g.pack && !reduced) slotSfx(g.prize.tier >= 2 ? 'jackpot' : g.prize.tier >= 1 ? 'win' : 'stop'); }
 function closeGift(){ giftEl.classList.remove('on'); rt.gift = null; if (sheetKind === 'shop') renderShop(); else if (sheetKind === 'today') renderToday(); else if (sheetKind === 'expo') renderExpo(); setTimeout(nextCeleb, 250); }
 function celebrate(prize){ rt.celebQ.push(prize); nextCeleb(); }
 function nextCeleb(){ if (rt.gift || $('#modal').classList.contains('on') || !rt.celebQ.length) return; openGift(null, rt.celebQ.shift()); }
+
+/* Slot machine presentation for gift packs.
+   The prize is decided by rollPack/grant exactly as before (same tables,
+   prices and pity); the reels only present that result. Final symbols map
+   honestly to the prize: triple = legend/mystery (or a big coin prize),
+   pair = the prize kind that was actually granted. */
+const SLOT_STOP = [1.05, 1.5, 1.95], SLOT_DUR = 2.35;
+function slotFinal(prize){
+  if (prize.tier >= 3) return ['mystery', 'mystery', 'mystery'];
+  if (prize.tier >= 2) return ['legend', 'legend', 'legend'];
+  if (prize.kind === 'coins') return prize.amount >= 1000 ? ['coin', 'coin', 'coin'] : ['coin', 'coin', 'plant'];
+  if (prize.kind === 'charm') return ['charm', 'charm', 'coin'];
+  if (prize.kind === 'deco') return ['deco', 'deco', 'fish'];
+  if (prize.sp && SPECIES[prize.sp] && SPECIES[prize.sp].kind === 'inv') return ['shrimp', 'shrimp', 'plant'];
+  if (prize.tier >= 1) return ['rare', 'rare', 'fish'];
+  return ['fish', 'fish', 'plant'];
+}
+function slotSetup(prize){
+  const finals = slotFinal(prize), pool = ['coin', 'fish', 'plant', 'shrimp', 'deco', 'charm', 'rare', 'coin', 'fish', 'legend', 'plant', 'mystery'];
+  const strips = finals.map((target, i) => {
+    const n = 16 + i * 6, strip = [];
+    for (let j = 0; j < n; j++) { let sym = pickArr(pool); if (j > 1 && sym === strip[j - 1] && sym === strip[j - 2]) sym = pickArr(pool); strip.push(sym); }
+    strip[n - 1] = target;
+    if (strip[n - 2] === target) strip[n - 2] = target === 'plant' ? 'fish' : 'plant';
+    let tail = pickArr(pool); if (tail === target) tail = target === 'plant' ? 'coin' : 'plant';
+    strip.push(tail);
+    return strip;
+  });
+  return {finals, strips, stopped:[false, false, false]};
+}
+let slotAC = null;
+function slotTone(f, delay, dur, type, gain){
+  try {
+    slotAC = slotAC || new (window.AudioContext || window.webkitAudioContext)();
+    if (slotAC.state === 'suspended') slotAC.resume();
+    const t0 = slotAC.currentTime + delay, o = slotAC.createOscillator(), g = slotAC.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+    g.gain.setValueAtTime(gain || .05, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    o.connect(g).connect(slotAC.destination); o.start(t0); o.stop(t0 + dur + .02);
+  } catch (e) { /* sound is decoration only */ }
+}
+function slotSfx(kind){
+  if (kind === 'lever') { slotTone(220, 0, .12, 'triangle', .06); slotTone(440, .08, .1, 'triangle', .04); }
+  else if (kind === 'stop') slotTone(660, 0, .07, 'square', .025);
+  else if (kind === 'win') [523, 659, 784].forEach((f, i) => slotTone(f, i * .09, .16, 'triangle', .05));
+  else if (kind === 'jackpot') [523, 659, 784, 1047, 784, 1047].forEach((f, i) => slotTone(f, i * .1, .22, 'triangle', .06));
+  try { if (navigator.vibrate) navigator.vibrate(kind === 'jackpot' ? [40, 40, 80] : kind === 'win' ? 30 : 10); } catch (e) {}
+}
+function drawSlotFish(c, x, y, s, body, belly){
+  c.save(); c.translate(x, y);
+  c.fillStyle = body;
+  c.beginPath(); c.moveTo(-s * .28, 0); c.lineTo(-s * .52, -s * .3); c.lineTo(-s * .52, s * .3); c.closePath(); c.fill();
+  c.beginPath(); c.ellipse(0, 0, s * .42, s * .3, 0, 0, TAU); c.fill();
+  c.fillStyle = belly; c.beginPath(); c.ellipse(s * .05, s * .13, s * .3, s * .15, 0, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.85)'; dot(c, s * .2, -s * .08, s * .09);
+  c.fillStyle = '#22303a'; dot(c, s * .22, -s * .08, s * .05);
+  c.strokeStyle = 'rgba(34,48,58,.5)'; c.lineWidth = Math.max(1, s * .03);
+  c.beginPath(); c.arc(s * .08, 0, s * .18, -.9, .9); c.stroke();
+  c.restore();
+}
+function drawSlotSym(c, sym, x, y, s, t){
+  if (sym === 'coin') { drawCoinAt(c, x, y, s * .4); return; }
+  if (sym === 'charm') { drawCharm(c, x, y, s * .85); return; }
+  if (sym === 'fish') { drawSlotFish(c, x, y, s, '#ff9a4a', '#ffe3c2'); return; }
+  if (sym === 'rare') { drawSlotFish(c, x, y, s, '#4aa8e0', '#d8f0ff'); c.fillStyle = '#fff3b0'; dot(c, x + s * .34, y - s * .34, s * .07); dot(c, x - s * .3, y + s * .3, s * .05); return; }
+  if (sym === 'legend') {
+    c.save(); c.translate(x, y);
+    const g = lg(c, -s * .5, 0, s * .5, 0, [[0,'#ff8ab0'],[.35,'#ffd166'],[.65,'#7fe0a8'],[1,'#6fc3ff']]);
+    c.fillStyle = g; c.beginPath(); c.moveTo(-s * .28, 0); c.lineTo(-s * .52, -s * .3); c.lineTo(-s * .52, s * .3); c.closePath(); c.fill();
+    c.beginPath(); c.ellipse(0, 0, s * .42, s * .3, 0, 0, TAU); c.fill();
+    c.fillStyle = '#fff'; dot(c, s * .2, -s * .08, s * .09); c.fillStyle = '#22303a'; dot(c, s * .22, -s * .08, s * .05);
+    c.fillStyle = '#ffe066'; c.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? s * .09 : s * .2, px = s * .3 + Math.cos(a) * r, py = -s * .36 + Math.sin(a) * r; i ? c.lineTo(px, py) : c.moveTo(px, py); }
+    c.closePath(); c.fill(); c.restore(); return;
+  }
+  if (sym === 'mystery') {
+    c.save(); c.globalAlpha = .92; drawSlotFish(c, x, y, s, '#6a3fa0', '#9a6fd0'); c.restore();
+    c.fillStyle = '#e8d8ff'; c.font = '700 ' + Math.round(s * .5) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('？', x + s * .28, y - s * .3); return;
+  }
+  if (sym === 'shrimp') {
+    c.save(); c.translate(x, y); c.strokeStyle = '#ff8fa8'; c.lineCap = 'round';
+    c.lineWidth = s * .2; c.beginPath(); c.arc(0, s * .02, s * .3, Math.PI * .15, Math.PI * 1.25); c.stroke();
+    c.strokeStyle = 'rgba(200,70,100,.7)'; c.lineWidth = Math.max(1, s * .04);
+    for (let i = 0; i < 4; i++) { const a = Math.PI * (.35 + i * .22); c.beginPath(); c.moveTo(Math.cos(a) * s * .2, s * .02 + Math.sin(a) * s * .2); c.lineTo(Math.cos(a) * s * .4, s * .02 + Math.sin(a) * s * .4); c.stroke(); }
+    c.strokeStyle = '#ff8fa8'; c.lineWidth = Math.max(1, s * .045);
+    c.beginPath(); c.moveTo(s * .3, -s * .22); c.quadraticCurveTo(s * .55, -s * .5, s * .62, -s * .28); c.stroke();
+    c.fillStyle = '#22303a'; dot(c, s * .3, -s * .2, s * .06);
+    c.restore(); return;
+  }
+  if (sym === 'plant') {
+    c.save(); c.translate(x, y); c.lineCap = 'round';
+    for (let i = -2; i <= 2; i++) {
+      c.strokeStyle = ['#3f9e5f', '#57b96e', '#2f8a4e', '#57b96e', '#3f9e5f'][i + 2]; c.lineWidth = s * .11;
+      const sway = Math.sin(t * 2 + i) * s * .03;
+      c.beginPath(); c.moveTo(i * s * .14, s * .42); c.quadraticCurveTo(i * s * .2, 0, i * s * .3 + sway, -s * .42 + Math.abs(i) * s * .07); c.stroke();
+    }
+    c.fillStyle = '#c9a86a'; c.beginPath(); c.ellipse(0, s * .44, s * .34, s * .09, 0, 0, TAU); c.fill();
+    c.restore(); return;
+  }
+  /* deco: treasure chest */
+  c.save(); c.translate(x, y);
+  c.fillStyle = '#8a5a34'; rr(c, -s * .42, -s * .08, s * .84, s * .46, s * .06); c.fill();
+  c.fillStyle = '#a06a3e'; c.beginPath(); c.ellipse(0, -s * .08, s * .42, s * .3, 0, Math.PI, TAU); c.fill();
+  c.fillStyle = '#f5c451'; c.fillRect(-s * .07, -s * .38, s * .14, s * .76);
+  c.fillStyle = '#ffe08a'; dot(c, 0, s * .02, s * .11);
+  c.fillStyle = '#8a5a34'; dot(c, 0, s * .02, s * .045);
+  c.restore();
+}
+function drawSlot(c, w, h, g){
+  const pk = PACKS[g.pack], u = h / 220, t = g.t, slot = g.slot || slotSetup(g.prize);
+  const cw = Math.min(w * .84, 300 * u), x0 = w / 2 - cw / 2 - 13 * u, y0 = 12 * u, ch = 196 * u;
+  /* cabinet */
+  c.save();
+  c.fillStyle = 'rgba(0,0,0,.3)'; rr(c, x0 + 3 * u, y0 + 5 * u, cw, ch, 18 * u); c.fill();
+  c.fillStyle = lg(c, x0, y0, x0, y0 + ch, [[0, pk.box], [1, '#123a4a']]); rr(c, x0, y0, cw, ch, 18 * u); c.fill();
+  c.strokeStyle = pk.rib; c.lineWidth = 2.5 * u; rr(c, x0 + 3 * u, y0 + 3 * u, cw - 6 * u, ch - 6 * u, 15 * u); c.stroke();
+  /* sign + chasing lights */
+  c.fillStyle = 'rgba(6,37,48,.85)'; rr(c, x0 + cw * .18, y0 + 9 * u, cw * .64, 30 * u, 15 * u); c.fill();
+  c.strokeStyle = pk.rib; c.lineWidth = 1.6 * u; rr(c, x0 + cw * .18, y0 + 9 * u, cw * .64, 30 * u, 15 * u); c.stroke();
+  c.fillStyle = '#ffe9b0'; c.font = '700 ' + Math.round(16 * u) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(pk.name + '拉霸', x0 + cw / 2, y0 + 25 * u);
+  for (let i = 0; i < 12; i++) {
+    const lx = x0 + 14 * u + i * (cw - 28 * u) / 11, on = (i + Math.floor(t * 6)) % 2 === 0;
+    c.fillStyle = on ? '#ffe066' : 'rgba(255,224,102,.25)'; dot(c, lx, y0 + 47 * u, 3.2 * u);
+  }
+  /* reels */
+  const rw = (cw - 44 * u) / 3, rh = 104 * u, ry = y0 + 56 * u, symH = 52 * u;
+  const allStopped = t >= SLOT_STOP[2];
+  for (let i = 0; i < 3; i++) {
+    const rx = x0 + 14 * u + i * (rw + 8 * u), strip = slot.strips[i], finalIdx = strip.length - 2;
+    const u01 = clamp((t - .28) / (SLOT_STOP[i] - .28), 0, 1);
+    let pos = finalIdx * (1 - Math.pow(1 - u01, 4));
+    if (t > SLOT_STOP[i]) { const d = t - SLOT_STOP[i]; if (d < .3) pos += Math.sin(d / .3 * Math.PI) * .07 * (1 - d / .3); }
+    if (t >= SLOT_STOP[i] && !slot.stopped[i]) { slot.stopped[i] = true; if (!reduced) slotSfx('stop'); }
+    c.fillStyle = lg(c, rx, ry, rx, ry + rh, [[0,'#e8dcc0'],[.18,'#fff8e8'],[.5,'#fffdf4'],[.82,'#fff8e8'],[1,'#e0d0ac']]);
+    rr(c, rx, ry, rw, rh, 10 * u); c.fill();
+    c.save(); rr(c, rx, ry, rw, rh, 10 * u); c.clip();
+    const speed = u01 < 1 ? finalIdx * 4 * Math.pow(1 - u01, 3) / (SLOT_STOP[i] - .28) : 0;
+    for (let k = Math.floor(pos) - 1; k <= Math.floor(pos) + 2; k++) {
+      if (k < 0 || k >= strip.length) continue;
+      const sy = ry + rh / 2 + (k - pos) * symH;
+      if (speed > 14) { c.globalAlpha = .45; drawSlotSym(c, strip[k], rx + rw / 2, sy - 7 * u, 42 * u, t); drawSlotSym(c, strip[k], rx + rw / 2, sy + 7 * u, 42 * u, t); c.globalAlpha = 1; }
+      drawSlotSym(c, strip[k], rx + rw / 2, sy, 44 * u, t);
+    }
+    c.fillStyle = lg(c, rx, ry, rx, ry + rh, [[0,'rgba(60,40,10,.4)'],[.22,'rgba(60,40,10,0)'],[.78,'rgba(60,40,10,0)'],[1,'rgba(60,40,10,.4)']]);
+    c.fillRect(rx, ry, rw, rh);
+    c.restore();
+    c.strokeStyle = allStopped && g.prize.tier >= 1 ? '#ffe066' : 'rgba(120,90,40,.55)';
+    c.lineWidth = (allStopped && g.prize.tier >= 1 ? 3 : 1.6) * u; rr(c, rx, ry, rw, rh, 10 * u); c.stroke();
+  }
+  /* payline */
+  const py = ry + rh / 2, flash = allStopped ? .65 + .35 * Math.sin(t * 10) : .4;
+  c.strokeStyle = 'rgba(245,196,81,' + flash.toFixed(2) + ')'; c.lineWidth = 2.2 * u;
+  c.beginPath(); c.moveTo(x0 + 6 * u, py); c.lineTo(x0 + cw - 6 * u, py); c.stroke();
+  c.fillStyle = '#f5c451';
+  for (const sx of [x0 + 6 * u, x0 + cw - 6 * u]) { c.beginPath(); c.moveTo(sx, py - 6 * u); c.lineTo(sx + (sx < w / 2 ? 9 : -9) * u, py); c.lineTo(sx, py + 6 * u); c.closePath(); c.fill(); }
+  /* lever */
+  const pull = t < .28 ? t / .28 : t < .75 ? 1 - (t - .28) / .47 : 0;
+  const px = x0 + cw + 12 * u, pyv = y0 + 78 * u, ang = -.55 + pull * 1.5, len = 62 * u;
+  c.strokeStyle = '#d8e2ea'; c.lineWidth = 6 * u; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(px, pyv); c.lineTo(px + Math.sin(ang) * len, pyv - Math.cos(ang) * len); c.stroke(); c.lineCap = 'butt';
+  c.fillStyle = '#8a97a3'; dot(c, px, pyv, 8 * u);
+  c.fillStyle = lg(c, px + Math.sin(ang) * len - 10 * u, pyv - Math.cos(ang) * len - 10 * u, px + Math.sin(ang) * len + 10 * u, pyv - Math.cos(ang) * len + 10 * u, [[0,'#ff9a8a'],[1,'#d83a2e']]);
+  dot(c, px + Math.sin(ang) * len, pyv - Math.cos(ang) * len, 11 * u);
+  /* coin burst on a good stop */
+  if (allStopped && g.prize.tier >= 1) {
+    const age = t - SLOT_STOP[2];
+    for (let i = 0; i < 14; i++) {
+      const vx = ((i * 37) % 11 - 5) * 16 * u, vy = -(90 + (i * 53) % 70) * u;
+      const cxp = x0 + cw / 2 + vx * age, cyp = y0 + ch - 26 * u + vy * age + 260 * u * age * age;
+      if (cyp < y0 + ch + 8 * u) drawCoinAt(c, cxp, cyp, (5 + i % 3 * 1.6) * u);
+    }
+  }
+  /* tray + caption */
+  c.fillStyle = 'rgba(6,37,48,.8)'; rr(c, x0 + 14 * u, y0 + ch - 30 * u, cw - 28 * u, 20 * u, 10 * u); c.fill();
+  c.fillStyle = '#cfe8de'; c.font = Math.round(12.5 * u) + 'px ' + FONT;
+  const label = !allStopped ? '拉霸中…點一下直接看結果'
+    : g.prize.tier >= 3 ? '神秘三連！' : g.prize.tier >= 2 ? '傳說三連！'
+    : g.prize.kind === 'coins' && g.prize.amount >= 1000 ? '金幣三連！'
+    : {coins:'金幣連線', charm:'秘方連線', deco:'造景連線', fish:'魚兒連線'}[g.prize.kind] || '連線！';
+  c.fillText(label, x0 + cw / 2, y0 + ch - 19 * u);
+  c.restore();
+}
+
 function drawGift(){
   const g = rt.gift, c = giftCv.getContext('2d'), w = giftCv.width, h = giftCv.height, p = g.prize, col = p.col || TIERS[p.tier].col;
   c.setTransform(1,0,0,1,0,0); c.clearRect(0, 0, w, h);
   c.fillStyle = rg(c, w/2, h/2, 0, w/2, h/2, Math.max(w, h) * .7, [[0,'#1e6474'],[1,'#062530']]); c.fillRect(0, 0, w, h);
-  if (!g.shown) {
-    const pk = PACKS[g.pack], q = g.t / 1.3;
-    for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + g.t * 2, r = h * (.3 + .1 * Math.sin(g.t * 6 + i)); c.fillStyle = 'rgba(255,240,200,' + (.25 * q).toFixed(3) + ')'; dot(c, w/2 + Math.cos(a) * r, h * .55 + Math.sin(a) * r * .6, 2 * DPR); }
-    c.save(); c.translate(w/2, h * .58); c.rotate(Math.sin(g.t * 38) * .1 * q); drawGiftBox(c, 0, 0, h * .46, pk.box, pk.rib, 0); c.restore();
-    return;
-  }
+  if (!g.shown) { drawSlot(c, w, h, g); return; }
   const since = g.t - g.at;
   c.save(); c.translate(w/2, h/2); c.rotate(g.t * .35); c.fillStyle = alpha(col, .16 + (p.tier >= 2 ? .08 : 0));
   for (let i = 0; i < 12; i++) { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, Math.max(w, h), i / 12 * TAU, i / 12 * TAU + TAU / 24); c.closePath(); c.fill(); }
@@ -11012,7 +11192,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.18.7', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.18.8', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
@@ -11625,7 +11805,7 @@ function loop(now){
   if (sheetKind === 'fish') drawPortrait();
   if (sheetKind === 'expo') drawExpoMap();
   if (mini) (mini.kind === 'shrimp' ? stepShrimp : stepMini)(dt);
-  if (rt.gift) { rt.gift.t += dt; if (!rt.gift.shown && rt.gift.t > 1.3) revealGift(); drawGift(); }
+  if (rt.gift) { rt.gift.t += dt; if (!rt.gift.shown && rt.gift.t > (rt.gift.dur || 1.3)) revealGift(); drawGift(); }
   state.t = Date.now();
   requestAnimationFrame(loop);
 }
