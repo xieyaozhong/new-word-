@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.17.2">
+<meta name="application-version" content="2026.12.17.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1367,6 +1367,7 @@ const DECOS = {
   bamboura:{name:'竹筏',price:460,comfort:12,w:136,h:72,desc:'幾根竹子用麻繩綁成的小筏，斜桅上掛著一片舊帆，安靜停在缸底。'},
   riverpostcards:{name:'河川明信片架',price:640,comfort:16,w:152,h:108,desc:'木架上掛著四張手繪明信片：淡水河的紅樹林夕照、濁水溪的西螺大橋、秀姑巒溪的泛舟急流、高屏溪的斜張橋。魚兒偶爾會游近，一張一張慢慢看，像在挑下一趟旅行。'},
   lavenderwindow:{name:'薰衣草小窗',price:680,comfort:17,w:118,h:126,desc:'拱形木窗掛著薰衣草色的窗簾，窗外是月亮、星星和遠遠的山。夜裡窗邊會透出暖暖的光，魚兒偶爾會游近，停在窗前看一會兒外面，像在想下一趟旅行。'},
+  capybaraonsen:{name:'礁溪溫泉水豚池',price:720,comfort:18,w:148,h:104,desc:'石頭圍成的小溫泉池，水面冒著白白的蒸氣，一隻水豚閉著眼睛泡在裡面，頭上還頂著一顆柚子。冬天魚兒偶爾會游近蒸氣邊，停下來暖一暖，像在礁溪過冬。'},
   catcourtyard:{name:'貓咪庭院',price:880,comfort:18,w:152,h:98,desc:'小長椅上睡著一隻橘貓，旁邊放著一杯還冒著熱氣的茶。魚兒偶爾會好奇地游近，看看貓醒了沒；牠睡一睡還會伸個懶腰、打個哈欠，再縮回去繼續睡。'},
   marimo: {name:'毬藻',   price:30,  comfort:6,  w:32,  h:30,  desc:'毛茸茸的綠色小球。'},
   rock:   {name:'青龍石', price:60,  comfort:6,  w:84,  h:52,  desc:'水草造景常用的灰色紋路石。'},
@@ -5594,6 +5595,106 @@ function drawDecoShape(c, dc, t){
       c.bezierCurveTo(-34 + Math.sin(sph) * 2.4, -30, -34 - Math.sin(sph) * 2.4, -34, -34 + Math.sin(sph + 1) * 2, -38);
       c.stroke();
       break; }
+    case 'capybaraonsen': {
+      const night = rt.lightK < .5, bob = Math.sin(t * .9 + (dc.seed % 5)) * 1.1;
+      c.fillStyle = 'rgba(8,24,20,.2)'; c.beginPath(); c.ellipse(0, -1, 68, 5.5, 0, 0, TAU); c.fill();
+      if (night) { c.save(); c.globalCompositeOperation = 'lighter';
+        c.fillStyle = rg(c, 0, -34, 0, 0, -34, 86, [[0,'rgba(255,214,150,.26)'],[1,'rgba(255,214,150,0)']]);
+        c.fillRect(-88, -118, 176, 118); c.restore(); }
+      // back rocks with a dusting of snow
+      for (const [rx, ry, rw, rh, tone] of [[-52,-34,30,24,'#7d8a8c'],[-30,-42,34,28,'#8b979a'],[-4,-46,36,30,'#7d8a8c'],[24,-42,32,27,'#93a1a3'],[48,-34,28,23,'#7d8a8c']]) {
+        c.fillStyle = tone; c.beginPath(); c.ellipse(rx, ry, rw / 2, rh / 2, 0, Math.PI, TAU); c.closePath(); c.fill();
+        c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.ellipse(rx - 2, ry - rh / 2 + 1.6, rw / 4.4, 2.2, -.12, 0, TAU); c.fill(); }
+      // wooden sign: Jiaoxi hot spring
+      c.fillStyle = '#6f4a2c'; rr(c, 57, -66, 5, 52, 2); c.fill();
+      c.fillStyle = lg(c, 50, -96, 70, -62, [[0,'#b8895a'],[1,'#8a5f38']]); rr(c, 49, -97, 21, 36, 3); c.fill();
+      c.strokeStyle = 'rgba(70,45,25,.6)'; c.lineWidth = 1; rr(c, 49, -97, 21, 36, 3); c.stroke();
+      c.save(); c.translate(59.5, 0); if (dc.flip) c.scale(-1, 1);
+      c.fillStyle = '#fff3dc'; c.font = '700 10px serif'; c.textAlign = 'center';
+      c.fillText('礁', 0, -82); c.fillText('溪', 0, -70);
+      c.restore();
+      c.fillStyle = '#c9543e'; rr(c, 61, -67.5, 6, 5.5, 1.2); c.fill();
+      // steam behind the bather, two slow curls
+      c.lineCap = 'round';
+      for (const [sx, ph] of [[-42, 0], [40, 2.2]]) {
+        const sw = Math.sin(t * .8 + ph);
+        c.strokeStyle = 'rgba(240,248,255,.34)'; c.lineWidth = 4.6;
+        c.beginPath(); c.moveTo(sx, -38);
+        c.bezierCurveTo(sx - 7 + sw * 3, -50, sx + 7 - sw * 3, -60, sx - 3 + sw * 4, -74);
+        c.stroke();
+        c.strokeStyle = 'rgba(248,252,255,.5)'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(sx, -38);
+        c.bezierCurveTo(sx - 7 + sw * 3, -50, sx + 7 - sw * 3, -60, sx - 3 + sw * 4, -74);
+        c.stroke(); }
+      // milky hot-spring water
+      c.fillStyle = lg(c, 0, -44, 0, -6, night ? [[0,'#9fd8d2'],[.6,'#6fb8b4'],[1,'#4f9494']] : [[0,'#cdeeea'],[.6,'#93d4cd'],[1,'#63ada9']]);
+      c.beginPath(); c.ellipse(0, -25, 63, 20, 0, 0, TAU); c.fill();
+      // the capybara, front-on, eyes closed, yuzu on its head
+      const hy = bob;
+      c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.8;
+      for (let i = 0; i < 3; i++) { const k = (t * .28 + i / 3) % 1;
+        c.save(); c.globalAlpha = (1 - k) * .8;
+        c.beginPath(); c.ellipse(-2, -24 + hy * .5, 30 + k * 26, 7 + k * 6, 0, Math.PI * .08, Math.PI * .92); c.stroke(); c.restore(); }
+      c.fillStyle = lg(c, 0, -46 + hy, 0, -14 + hy, [[0,'#a87c52'],[1,'#8a6238']]);
+      c.beginPath(); c.ellipse(-2, -30 + hy, 37, 21, 0, 0, TAU); c.fill();
+      for (const sd of [-1, 1]) { // small round ears
+        c.fillStyle = '#8a6238'; dot(c, sd * 18 - 2, -74 + hy, 5.4);
+        c.fillStyle = '#c9a071'; dot(c, sd * 18 - 2, -73 + hy, 2.6); }
+      c.fillStyle = lg(c, 0, -82 + hy, 0, -34 + hy, [[0,'#b98a5c'],[.55,'#a87c52'],[1,'#96703f']]);
+      rr(c, -24, -82 + hy, 44, 48, 15); c.fill();
+      c.strokeStyle = 'rgba(110,76,40,.35)'; c.lineWidth = 1.2; rr(c, -24, -82 + hy, 44, 48, 15); c.stroke();
+      // blunt muzzle
+      c.fillStyle = lg(c, 0, -56 + hy, 0, -36 + hy, [[0,'#d9b98c'],[1,'#c4a06e']]);
+      rr(c, -17, -57 + hy, 30, 21, 8); c.fill();
+      c.fillStyle = '#5d4630';
+      c.beginPath(); c.ellipse(-6.5, -50 + hy, 2.3, 3.1, .25, 0, TAU); c.fill();
+      c.beginPath(); c.ellipse(2.5, -50 + hy, 2.3, 3.1, -.25, 0, TAU); c.fill();
+      c.strokeStyle = '#5d4630'; c.lineWidth = 1.7;
+      c.beginPath(); c.moveTo(-2, -46 + hy); c.lineTo(-2, -42.5 + hy); c.stroke();
+      c.beginPath(); c.arc(-5.4, -43 + hy, 3.4, .15, Math.PI * .72); c.stroke();
+      c.beginPath(); c.arc(1.4, -43 + hy, 3.4, Math.PI * .28, Math.PI * .85); c.stroke();
+      // closed, contented eyes and warm cheeks
+      c.strokeStyle = '#4a3620'; c.lineWidth = 2.4;
+      for (const sd of [-1, 1]) { c.beginPath(); c.arc(sd * 12 - 2, -66 + hy, 4.6, Math.PI * .12, Math.PI * .88); c.stroke(); }
+      c.fillStyle = 'rgba(240,150,130,.45)';
+      c.beginPath(); c.ellipse(-19, -58 + hy, 4.6, 3, 0, 0, TAU); c.fill();
+      c.beginPath(); c.ellipse(15, -58 + hy, 4.6, 3, 0, 0, TAU); c.fill();
+      // yuzu on top, winter-solstice style
+      c.fillStyle = lg(c, -10, -98 + hy, 6, -82 + hy, [[0,'#ffc95e'],[1,'#f09a2e']]);
+      dot(c, -2, -89 + hy, 8.6);
+      c.fillStyle = 'rgba(255,255,255,.55)'; dot(c, -5.4, -92.4 + hy, 2.4);
+      c.save(); c.translate(-2, -97 + hy); c.rotate(-.5 + Math.sin(t * .9) * .06);
+      c.fillStyle = '#5a9a4e'; c.beginPath(); c.ellipse(4.6, 0, 5.4, 2.4, 0, 0, TAU); c.fill(); c.restore();
+      // front paws resting on the rim, waterline ripples
+      for (const px of [-29, 25]) {
+        c.fillStyle = '#a87c52'; c.beginPath(); c.ellipse(px, -13 + hy * .3, 8.4, 5.2, px < 0 ? .25 : -.25, 0, TAU); c.fill();
+        c.strokeStyle = 'rgba(110,76,40,.55)'; c.lineWidth = 1.2;
+        for (const to of [-3, 0, 3]) { c.beginPath(); c.moveTo(px + to, -16.6 + hy * .3); c.lineTo(px + to * 1.15, -13.4 + hy * .3); c.stroke(); } }
+      // floating yuzu bobbing in the pool
+      for (const [fx, fy, ph] of [[-46, -27, 1.2], [42, -31, 3.4]]) {
+        const yy = fy + Math.sin(t * 1.1 + ph) * 1.4;
+        c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(fx, yy + 3.4, 8, 2.4, 0, 0, TAU); c.fill();
+        c.fillStyle = lg(c, fx - 6, yy - 7, fx + 6, yy + 5, [[0,'#ffc95e'],[1,'#f09a2e']]); dot(c, fx, yy, 6.4);
+        c.fillStyle = '#5a9a4e'; c.beginPath(); c.ellipse(fx + 2.6, yy - 6.4, 3.6, 1.7, -.5, 0, TAU); c.fill(); }
+      // front stone rim
+      for (const [rx, ry, rw, rh, tone] of [[-56,-13,26,15,'#8b979a'],[-34,-9,28,16,'#7d8a8c'],[-10,-7,30,17,'#93a1a3'],[15,-7,28,16,'#7d8a8c'],[38,-9,27,15,'#8b979a'],[57,-13,24,14,'#7d8a8c']]) {
+        c.fillStyle = tone; c.beginPath(); c.ellipse(rx, ry, rw / 2, rh / 2, 0, 0, TAU); c.fill();
+        c.fillStyle = 'rgba(255,255,255,.28)'; c.beginPath(); c.ellipse(rx - 3, ry - rh / 4, rw / 4.2, rh / 5, -.2, 0, TAU); c.fill(); }
+      // wooden bucket with a ladle, left side
+      c.strokeStyle = '#8a6238'; c.lineWidth = 2.2;
+      c.beginPath(); c.arc(-60, -26, 9, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
+      c.fillStyle = lg(c, -70, -28, -50, -8, [[0,'#c49a68'],[1,'#9a7448']]);
+      c.beginPath(); c.moveTo(-70, -27); c.lineTo(-50, -27); c.lineTo(-53, -9); c.quadraticCurveTo(-60, -6.4, -67, -9); c.closePath(); c.fill();
+      c.fillStyle = '#cdeeea'; c.beginPath(); c.ellipse(-60, -27, 10, 2.8, 0, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(110,76,40,.6)'; c.lineWidth = 1.4;
+      c.beginPath(); c.moveTo(-68.6, -20); c.quadraticCurveTo(-60, -17.6, -51.4, -20); c.stroke();
+      c.beginPath(); c.moveTo(-60, -27); c.lineTo(-60, -10); c.stroke();
+      // one last wisp of steam in front, low over the water
+      c.strokeStyle = 'rgba(240,248,255,.32)'; c.lineWidth = 3.6;
+      c.beginPath(); c.moveTo(-36, -30);
+      c.bezierCurveTo(-42 + Math.sin(t * .9 + 4) * 2.4, -40, -30 - Math.sin(t * .9 + 4) * 2.4, -48, -37 + Math.sin(t * .9 + 5) * 2.4, -58);
+      c.stroke();
+      break; }
     case 'riverpostcards': {
       const night = rt.lightK < .5;
       c.fillStyle = 'rgba(8,24,20,.2)'; c.beginPath(); c.ellipse(0, -1, 72, 5, 0, 0, TAU); c.fill();
@@ -6526,6 +6627,7 @@ function pickTarget(r, sleep){
   if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .16) { const cy = state.deco.find(dc => dc.k === 'catcourtyard'); if (cy) { x = clamp(cy.x * W + rand(-46, 46) * U, 24 * U, W - 24 * U); y = clamp(sandY(cy.x * W) - rand(58, 86) * U, top, bot - 8 * U); r.wait = rand(4, 8); } }
   else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .1) { const pc = state.deco.find(dc => dc.k === 'riverpostcards'); if (pc) { x = clamp(pc.x * W + rand(-52, 52) * U, 24 * U, W - 24 * U); y = clamp(sandY(pc.x * W) - rand(66, 98) * U, top, bot - 8 * U); r.wait = rand(4, 7); } }
   else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .09) { const lw = state.deco.find(dc => dc.k === 'lavenderwindow'); if (lw) { x = clamp(lw.x * W + rand(-30, 30) * U, 24 * U, W - 24 * U); y = clamp(sandY(lw.x * W) - rand(64, 96) * U, top, bot - 8 * U); r.wait = rand(5, 9); } }
+  else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .09) { const on = state.deco.find(dc => dc.k === 'capybaraonsen'); if (on) { x = clamp(on.x * W + rand(-44, 44) * U, 24 * U, W - 24 * U); y = clamp(sandY(on.x * W) - rand(78, 108) * U, top, bot - 8 * U); r.wait = rand(5, 9); } }
   { const lp = plantLure(r); if (lp) { x = lp.x + rand(-8, 8) * U; y = lp.y + rand(-6, 6) * U; r.wait = rand(1.5, 3); } }
   r.tx = x; r.ty = y;
 }
@@ -7418,6 +7520,13 @@ STORY.amu4 = {npc:'amu', fac:'cons', after:'amu3', title:'冬天來的客人', d
     {label:'畫黑面琵鷺的冬天', cost:0, rep:{cons:10}, after:'阿沐在卡片上畫了三隻黑面琵鷺，站在泥灘的淺水裡，湯匙嘴垂進水裡。旁邊寫：「冬天來的客人，春天再見。」'},
     {label:'邀小澄來拍河口（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小澄帶著相機去了七股，回來時鞋子全是泥，照片裡的黑面琵鷺站在夕陽裡，像一排小小的白帆。她說：「這張要掛在明信片架旁邊。」'}],
    rw:{coins:300}, endText:'後來明信片架上的五張卡片排得整整齊齊，繩子的最尾端，又夾上了一張新的空白卡片。阿沐說：「台灣的河還沒走完，冬天也還沒過完。慢慢來，我們還有時間。」'}]};
+STORY.amu5 = {npc:'amu', fac:'cons', after:'amu4', title:'埡口另一邊的河', doneText:'第六張明信片上，龜山島趴在海上', ch:[
+  {name:'翻過思源埡口', say:'「明信片架尾端那張新的空白卡片，這次我們往東北走——蘭陽溪。主流73公里，從南湖北山下來，源頭在思源埡口附近；翻過埡口，另一邊就是大甲溪，兩條河在山頂上背對背出發。它把蘭陽平原切成溪北和溪南，河口有水鳥保護區，天氣好的時候，遠遠望得見龜山島趴在海上。派夥伴去河口看看，平安回來就好。」', goal:'派魚去「蘭陽溪・龜山島望」探險並平安回來', type:'check', prog:() => [riverDone('lanyang') ? 1 : 0, 1], rw:{coins:300, rep:{cons:10}}, after:'夥伴回來時，鰭邊沾著河口的細沙。阿沐在日記裡畫了一隻趴在海上的大烏龜：「宜蘭人說龜山島的頭會跟著角度轉。河走到海邊，就能看見牠了。」'},
+  {name:'冬天泡個湯', say:'「蘭陽溪走完了，順路去礁溪吧。那裡的溫泉是台灣少見的平地溫泉，泡完皮膚滑滑的。你缸裡那座礁溪溫泉水豚池，石頭圍著乳白色的水，一隻水豚閉著眼睛，頭上還頂著柚子——把池子擺好，讓大家冬天也有個暖一暖的地方。」', goal:'魚缸裡擺著「礁溪溫泉水豚池」（造景商店有賣）', type:'check', prog:() => [state.deco.some(dc => dc.k === 'capybaraonsen') ? 1 : 0, 1], rw:{coins:250, rep:{cons:5}}, after:'蒸氣慢慢升起來，幾隻魚停在池邊，尾巴都不太動了。阿沐小聲說：「你看，水豚的柚子還沒掉。冬天泡湯，就是要這樣什麼都不想。」'},
+  {name:'第六張明信片', say:'「河走完了，湯也泡了。空白的卡片還夾在明信片架上——淡水河、濁水溪、秀姑巒溪、高屏溪、曾文溪，現在要多一條蘭陽溪了。這一張，你想怎麼畫呢？」', goal:'做出選擇', type:'choice', choices:[
+    {label:'畫龜山島望海', cost:0, rep:{cons:10}, after:'阿沐在卡片上畫了扇形的平原、彎彎的河，還有海上一隻趴著的大烏龜。旁邊寫：「埡口另一邊的河，走到海，就看見龜了。」'},
+    {label:'邀小安去礁溪泡湯（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小安回來時臉紅紅的，頭髮還濕濕的，手裡抱著一顆柚子：「水豚借我的！牠說冬天泡湯頭上要放這個，才算完整。」阿沐笑著把柚子畫進明信片的角落。'}],
+   rw:{coins:300}, endText:'後來明信片架上的六張卡片排得整整齊齊，繩子的最尾端，又夾上了一張新的空白卡片。阿沐說：「台灣的河還沒走完。下一條，慢慢來，我們還有時間。」'}]};
 const storyLocked = k => !!STORY[k].fac && repOf(STORY[k].fac) <= -30;
 function storyRewardBlock(k, outgoing){ const Q = STORY[k], s = storyState(k); if (s.done || !Q.unlock || s.ch !== Q.ch.length - 1) return '';
   const [sp, n] = Q.unlock, S = SPECIES[sp], sameKind = outgoing && SPECIES[outgoing.sp].kind === S.kind ? 1 : 0;
@@ -10361,7 +10470,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.17.2', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.17.4', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
