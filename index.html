@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.19.3">
+<meta name="application-version" content="2026.12.19.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1700,19 +1700,19 @@ const BASE = {
   arowana:{iris:'#2a1a0a'},
   puffer:{b1:'#c6b13a', b2:'#f6eeb8', spot:'rgba(60,70,30,.7)', ring:'#4ad0e0', fin:'rgba(240,230,170,.6)'},
   parrot:{beak:'rgba(110,25,15,.65)'},
-  ghost:{b1:'rgba(196,206,200,.55)', b2:'rgba(236,240,238,.4)', dot:'rgba(30,40,40,.6)', leg:'rgba(200,210,205,.6)'},
-  cherry:{b1:'#c4141e', b2:'#ff5a4a', leg:'rgba(220,60,50,.8)'},
-  amano:{b1:'rgba(160,166,150,.62)', b2:'rgba(225,228,215,.48)', dot:'rgba(110,70,50,.75)', leg:'rgba(180,180,165,.6)'},
-  crystal:{leg:'rgba(240,230,230,.7)', bands:1},
+  ghost:{sk:'ghost', b1:'rgba(196,206,200,.55)', b2:'rgba(236,240,238,.4)', dot:'rgba(30,40,40,.6)', leg:'rgba(200,210,205,.6)'},
+  cherry:{sk:'dwarf', b1:'#c4141e', b2:'#ff5a4a', leg:'rgba(220,60,50,.8)'},
+  amano:{sk:'amano', b1:'rgba(160,166,150,.62)', b2:'rgba(225,228,215,.48)', dot:'rgba(110,70,50,.75)', leg:'rgba(180,180,165,.6)'},
+  crystal:{sk:'dwarf', leg:'rgba(240,230,230,.7)', bands:1},
   headtail:{b1:'#9a9468', b2:'#efe8cc', fin:'rgba(235,230,205,.55)', glowc:'#ff9a3a', dark:'#1a1712'},
   glasscat:{b1:'rgba(200,225,230,.22)', edge:'rgba(220,240,245,.45)', bone:'rgba(240,250,255,.55)', head:'rgba(200,210,215,.6)', fin:'rgba(220,235,240,.25)'},
   rainbowfish:{b1:'#3a4fb8', b2:'#ff8a2a', fin:'rgba(255,140,60,.6)'},
   redtail:{b1:'#0f0f12', b2:'#2a2a30', tail:'#e2231a', tip:'#f4f4f4', pec:'rgba(40,40,45,.8)'},
   ranchu:{scale:'rgba(255,255,255,.18)'},
   elephant:{b1:'#3a2e2a', b2:'#6a5a50', fin:'rgba(80,65,58,.85)', band:'rgba(230,220,200,.55)'},
-  tiger:{b1:'rgba(210,170,120,.55)', b2:'rgba(240,225,200,.45)', stripes:'rgba(25,20,15,.7)', leg:'rgba(200,170,130,.6)'},
-  neocaridina:{leg:'rgba(200,200,210,.6)'},
-  crayfish:{claws:1},
+  tiger:{sk:'dwarf', b1:'rgba(210,170,120,.55)', b2:'rgba(240,225,200,.45)', stripes:'rgba(25,20,15,.7)', leg:'rgba(200,170,130,.6)'},
+  neocaridina:{sk:'dwarf', leg:'rgba(200,200,210,.6)'},
+  crayfish:{sk:'cray', claws:1},
   apple:{pat:'band',shell:'apple'}, nerite:{pat:'zebra',shell:'nerite'}, horned:{pat:'horn',shell:'horn'},
   rabbit:{pat:'cone',shell:'rabbit', sh1:'#3b2a1a', sh2:'#8a6a44', band:'rgba(20,12,6,.5)', foot:'#f0c64a'},
   frog:{b1:'#6b6a4a', b2:'#a8a585', b1dark:'rgba(70,68,45,.9)', spot:'rgba(40,40,25,.55)'},
@@ -1725,7 +1725,8 @@ Object.assign(BASE, {
   tigerfish:{b1:'#d9a63a', b2:'#ffe9a8', band:'#17140f', fin:'rgba(200,160,70,.8)'},
   eel:{b1:'#4a4036', b2:'#6e6152', fin:'rgba(120,100,80,.75)', belly:'#e2843a', eelKind:'electric'},
   piranha:{b1:'#7d8a8c', b2:'#cfd6d4', red:'#d8442a', fin:'rgba(90,100,100,.7)', spark:'rgba(255,255,255,.5)', iris:'#b8201a'},
-  prawn:{b1:'rgba(120,130,110,.78)', b2:'rgba(205,210,190,.62)', leg:'rgba(150,160,140,.7)', claws:2, claw:'#2f6fd0', dot:'rgba(60,70,60,.5)'},
+  prawn:{sk:'prawn', b1:'rgba(120,130,110,.78)', b2:'rgba(205,210,190,.62)', leg:'rgba(150,160,140,.7)', claws:2, claw:'#2f6fd0', dot:'rgba(60,70,60,.5)'},
+  sulawesi:{sk:'sulawesi'}, bamboo:{sk:'fan'}, vampirefan:{sk:'fan'}, goldprawn:{sk:'prawn'}, nanoshrimp:{sk:'nano'},
   feeder:{b1:'#7f8a84', b2:'#e2e8e5', fin:'rgba(220,228,225,.45)', glowc:'#cdd4d1', dark:'#56615b'},
 });
 
@@ -1936,7 +1937,7 @@ Object.assign(PAL, {
   pygmycory:[{b1:'#8b9992',bm:'#d1dacf',b2:'#eff3e5',fin:'rgba(222,234,219,.65)',barb:'#dbe3d1',stripe:'#2f3938'}],
   peacockgoby:[{b1:'#5db5c2',b2:'#e9e4ad',fin:'rgba(77,166,193,.65)',edge:'#f1d46d',band:'rgba(220,96,102,.72)',cheek:'rgba(226,102,109,.85)'},{b1:'#b77194',b2:'#eee1bd',fin:'rgba(188,112,155,.65)',edge:'#f4d98b',band:'rgba(173,65,103,.75)',cheek:'rgba(206,87,120,.85)'}],
   hillstream:[{b1:'#655037',b2:'#c9ad6a',fin:'rgba(168,144,91,.78)',rim:'rgba(250,225,159,.7)',bar:'rgba(48,35,20,.65)',spot:'rgba(247,221,157,.9)'},{b1:'#87612a',b2:'#e3be6d',fin:'rgba(187,149,69,.78)',rim:'rgba(255,226,145,.7)',bar:'rgba(71,42,18,.6)',spot:'rgba(255,232,175,.92)'}],
-  vampirefan:[{b1:'#3d628c',b2:'#94b4cf',leg:'rgba(88,125,163,.85)',fans:1},{b1:'#77648b',b2:'#bba9cf',leg:'rgba(127,111,158,.85)',fans:1}],
+  vampirefan:[{b1:'#3d628c',b2:'#94b4cf',leg:'rgba(88,125,163,.85)',fans:'rgba(46,74,104,.8)'},{b1:'#77648b',b2:'#bba9cf',leg:'rgba(127,111,158,.85)',fans:'rgba(96,78,120,.8)'}],
   pompomcrab:[{b1:'#c4a770',b2:'#f3dfb1',leg:'rgba(190,155,105,.9)',mitten:'#f3e6c8'},{b1:'#bd7454',b2:'#ebba8e',leg:'rgba(176,111,78,.9)',mitten:'#ead0ac'}],
   malaysiansnail:[{pat:'cone',shell:'tower',sh1:'#6d5131',sh2:'#bfa77c',band:'rgba(67,44,22,.65)',foot:'#8b7a60'},{pat:'cone',shell:'tower',sh1:'#a47b31',sh2:'#e8ce88',band:'rgba(100,62,17,.55)',foot:'#b59e6c'}],
   spixisnail:[{pat:'band',shell:'spixi',sh1:'#c7af6e',sh2:'#f7ecc2',band:'rgba(84,56,29,.86)',foot:'#c7b888'}],
@@ -2874,31 +2875,178 @@ function neonStripe(c, L, H, P){
   c.strokeStyle = P.stripe2; c.lineWidth = L * .025; c.stroke();
 }
 function drawShrimp(c, P, L, ph){
-  const band = P.bands;
-  c.lineCap = 'round'; c.strokeStyle = P.leg; c.lineWidth = Math.max(.5, L * .018);
-  for (let i = 0; i < 5; i++) { const x = L * .24 - i * L * .08; c.beginPath(); c.moveTo(x, L * .06); c.lineTo(x + Math.sin(ph * 2.2 + i * 1.3) * L * .05, L * .2); c.stroke(); }
-  c.lineWidth = Math.max(.4, L * .012);
-  c.beginPath(); c.moveTo(L * .36, -L * .06); c.quadraticCurveTo(L * .7, -L * .28 + Math.sin(ph * .7) * L * .05, L * .95, -L * .12 + Math.sin(ph * .5) * L * .08); c.stroke();
-  c.beginPath(); c.moveTo(L * .36, -L * .05); c.quadraticCurveTo(L * .55, -L * .45, L * .1, -L * .5 + Math.sin(ph * .6) * L * .04); c.stroke();
-  c.fillStyle = band ? P.b1 : P.b2; c.beginPath(); c.moveTo(-L * .34, L * .08); c.lineTo(-L * .5, -L * .01); c.lineTo(-L * .52, L * .18); c.closePath(); c.fill();
-  for (let i = 4; i >= 0; i--) { const t = i / 4, x = lerp(0, -L * .34, t), y = lerp(-L * .03, L * .07, t * t), rx = L * .085 * (1 - t * .25), ry = L * .11 * (1 - t * .3);
-    c.fillStyle = band ? (i % 2 ? P.b2 : P.b1) : lg(c, 0, y - ry, 0, y + ry, [[0,P.b1],[1,P.b2]]); c.beginPath(); c.ellipse(x, y, rx, ry, .2 + t * .5, 0, TAU); c.fill(); }
-  c.fillStyle = band ? P.b1 : lg(c, 0, -L * .14, 0, L * .1, [[0,P.b1],[1,P.b2]]); c.beginPath(); c.ellipse(L * .2, -L * .02, L * .2, L * .115, -.08, 0, TAU); c.fill();
-  if (band) { c.fillStyle = P.b2; c.beginPath(); c.ellipse(L * .14, -L * .02, L * .065, L * .1, 0, 0, TAU); c.fill(); }
-  c.fillStyle = P.b1; c.beginPath(); c.moveTo(L * .36, -L * .06); c.lineTo(L * .5, -L * .09); c.lineTo(L * .36, -L * .02); c.closePath(); c.fill();
-  if (P.dot) { c.fillStyle = P.dot; for (let i = 0; i < 6; i++) dot(c, L * .26 - i * L * .1, L * .01 + (i % 2) * L * .03, L * .013); }
-  if (P.stripes) { c.strokeStyle = P.stripes; c.lineWidth = L * .026;
-    for (let i = 0; i < 5; i++) { const t = i / 4, x = lerp(0, -L * .34, t), y = lerp(-L * .03, L * .07, t * t); c.beginPath(); c.moveTo(x - L * .02, y - L * .1); c.lineTo(x + L * .02, y + L * .09); c.stroke(); }
-    c.beginPath(); c.moveTo(L * .2, -L * .12); c.lineTo(L * .22, L * .08); c.stroke(); }
-  if (P.claws === 2) for (const k of [0, 1]) { const o = k ? L * .03 : 0, sw = Math.sin(ph * .7 + k) * L * .04;
-    c.strokeStyle = P.claw; c.lineWidth = L * .028; c.beginPath(); c.moveTo(L * .3, L * .05 + o); c.quadraticCurveTo(L * .6, L * .2 + o, L * .86 + sw, L * .1 + o); c.stroke();
-    c.save(); c.translate(L * .95 + sw, L * .09 + o); c.rotate(-.15 + Math.sin(ph * 1.2 + k) * .1); c.fillStyle = P.claw; c.beginPath(); c.ellipse(0, 0, L * .1, L * .028, 0, 0, TAU); c.fill(); c.restore(); }
-  else if (P.claws) for (const k of [0, 1]) { const o = k ? L * .03 : 0, sw = Math.sin(ph * .8 + k) * L * .03;
-    c.strokeStyle = P.b1; c.lineWidth = L * .04; c.beginPath(); c.moveTo(L * .3, L * .05 + o); c.quadraticCurveTo(L * .48, L * .16 + o, L * .6 + sw, L * .08 + o); c.stroke();
-    c.save(); c.translate(L * .68 + sw, L * .06 + o); c.rotate(-.25 + Math.sin(ph * 1.3 + k) * .12);
-    c.fillStyle = k ? P.b1 : P.b2; c.beginPath(); c.ellipse(0, 0, L * .12, L * .05, 0, 0, TAU); c.fill();
-    c.fillStyle = P.b1; c.beginPath(); c.ellipse(L * .03, L * .045, L * .08, L * .025, .2, 0, TAU); c.fill(); c.restore(); }
-  c.fillStyle = '#111'; dot(c, L * .36, -L * .07, L * .03); c.fillStyle = 'rgba(255,255,255,.7)'; dot(c, L * .37, -L * .08, L * .01);
+  /* Shrimp remodel: a humped segmented abdomen curving down to a real tail
+     fan (telson + uropods), carapace with a serrated rostrum, eye on a
+     stalk, jointed walking legs and fluttering swimmerets. Each kind keeps
+     its silhouette — dwarf shrimp (cherry/crystal/tiger/neo/sulawesi) with
+     the third-segment hump, ghost/amano slender and translucent, fan shrimp
+     thick-armoured, crayfish broad with raised pincers, prawns with a long
+     upcurved rostrum and threadlike blue claw arms, nano plated metal. */
+  const sk = P.sk || (P.claws === 2 ? 'prawn' : P.claws ? 'cray' : P.fans ? 'fan' : P.led ? 'nano' : 'dwarf');
+  const band = P.bands, bob = Math.sin(ph * 1.6) * L * .006;
+  const thick = sk === 'fan' ? 1.18 : sk === 'cray' ? 1.1 : sk === 'ghost' || sk === 'amano' ? .82 : 1;
+  const hump = sk === 'dwarf' || sk === 'nano' || sk === 'sulawesi' ? 1 : .45;
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  // abdomen segment centres along a curving spine, front to tail
+  const seg = [];
+  for (let i = 0; i < 6; i++) { const t = i / 5;
+    seg.push({x: L * (.03 - t * .4), y: bob + L * (-.045 - Math.sin(t * Math.PI * .82) * .038 * hump + t * t * .085),
+      rx: L * (.072 - t * .018), ry: L * (.086 - t * .033) * thick, a: -.12 + t * .85 * hump + t * .18}); }
+  const tail = seg[5];
+  // far-side walking legs (darker, behind the body)
+  const legSet = (col, dx, dy, wMul) => { c.strokeStyle = col;
+    for (let i = 0; i < 4; i++) { const hx = L * (.3 - i * .085) + dx, hy = L * .045 + dy + bob;
+      const sw = Math.sin(ph * 2.4 + i * 1.5) * L * .014;
+      const kx = hx + L * (.035 - i * .012), ky = hy + L * .075;
+      const fx = kx - L * (.05 + i * .014) + sw, fy = L * .195 + dy;
+      c.lineWidth = Math.max(.5, L * .02 * wMul);
+      c.beginPath(); c.moveTo(hx, hy); c.lineTo(kx, ky); c.stroke();
+      c.lineWidth = Math.max(.4, L * .013 * wMul);
+      c.beginPath(); c.moveTo(kx, ky); c.lineTo(fx, fy); c.stroke(); } };
+  legSet(alpha(P.leg, .45), -L * .018, -L * .012, .85);
+  // antennae: one sweeping forward, one laid back over the body
+  const antLen = sk === 'prawn' ? 1.35 : 1;
+  c.strokeStyle = P.leg; c.lineWidth = Math.max(.4, L * .011);
+  c.beginPath(); c.moveTo(L * .38, -L * .05 + bob);
+  c.quadraticCurveTo(L * (.72 * antLen), -L * .3 + Math.sin(ph * .7) * L * .04, L * (.98 * antLen), -L * .1 + Math.sin(ph * .5) * L * .07); c.stroke();
+  c.beginPath(); c.moveTo(L * .37, -L * .045 + bob);
+  c.quadraticCurveTo(L * .5, -L * .42, L * .02, -L * .46 + Math.sin(ph * .6) * L * .04); c.stroke();
+  // short antennules flicking in front of the mouth
+  c.lineWidth = Math.max(.35, L * .008);
+  for (const o of [0, 1]) { const fl = Math.sin(ph * 3.2 + o * 2.1) * L * .02;
+    c.beginPath(); c.moveTo(L * .39, -L * .02 + bob);
+    c.quadraticCurveTo(L * .52, -L * .06 + fl, L * .6, -L * .02 + fl * 1.6 + o * L * .035); c.stroke(); }
+  if (sk === 'nano') { c.fillStyle = P.dot;
+    for (let i = 1; i <= 4; i++) dot(c, L * (.38 + i * .15), -L * (.05 + i * .055) + Math.sin(ph * .7) * L * .02 * i / 4, L * .011); }
+  // tail fan: two uropod paddles around a pointed telson
+  const fanW = sk === 'cray' ? 1.3 : 1;
+  const paddle = (ang, len, wid, col) => { c.save();
+    c.translate(tail.x - L * .015, tail.y); c.rotate(Math.PI + ang);
+    c.fillStyle = col; c.beginPath();
+    c.moveTo(0, 0); c.quadraticCurveTo(len * .55, -wid, len, -wid * .25);
+    c.quadraticCurveTo(len * 1.04, 0, len, wid * .3);
+    c.quadraticCurveTo(len * .5, wid * .8, 0, wid * .35); c.closePath(); c.fill(); c.restore(); };
+  paddle(-.42, L * .15 * fanW, L * .045 * fanW, alpha(P.b1, .75));
+  paddle(.38, L * .15 * fanW, L * .045 * fanW, alpha(P.b1, .75));
+  paddle(0, L * .16 * fanW, L * .032 * fanW, band ? P.b2 : P.b1);
+  // swimmerets fluttering under the abdomen
+  c.strokeStyle = alpha(P.leg, .8); c.lineWidth = Math.max(.4, L * .012);
+  for (let i = 1; i < 5; i++) { const q = seg[i], fl = Math.sin(ph * 6 - i * 1.4) * L * .02;
+    c.beginPath(); c.moveTo(q.x, q.y + q.ry * .72);
+    c.quadraticCurveTo(q.x - L * .03, q.y + q.ry * 1.05, q.x - L * .055 + fl, q.y + q.ry * 1.22); c.stroke(); }
+  // abdomen segments, tail first so each plate overlaps the next
+  for (let i = 5; i >= 0; i--) { const q = seg[i];
+    const col = band ? (i % 2 ? P.b2 : P.b1) : lg(c, 0, q.y - q.ry, 0, q.y + q.ry, [[0,P.b1],[.62,P.b1],[1,P.b2]]);
+    c.save(); c.translate(q.x, q.y); c.rotate(q.a);
+    c.fillStyle = col; c.beginPath(); c.ellipse(0, 0, q.rx, q.ry, 0, 0, TAU); c.fill();
+    // pleura: the side plate hanging below each segment
+    c.beginPath(); c.ellipse(-q.rx * .18, q.ry * .62, q.rx * .82, q.ry * .5, .15, 0, Math.PI); c.fill();
+    // seam where this plate tucks under the one in front
+    c.strokeStyle = sk === 'nano' ? alpha(P.dot, .55) : 'rgba(0,0,0,.13)';
+    c.lineWidth = Math.max(.4, L * .011);
+    c.beginPath(); c.ellipse(q.rx * .42, 0, q.rx * .5, q.ry * .96, 0, -1.25, 1.25); c.stroke();
+    if (P.stripes) { c.strokeStyle = P.stripes; c.lineWidth = L * .03;
+      c.beginPath(); c.moveTo(-q.rx * .3, -q.ry * .92); c.quadraticCurveTo(-q.rx * .05, 0, -q.rx * .3, q.ry * .95); c.stroke(); }
+    c.restore(); }
+  // carapace: domed shield over the head and thorax
+  const cx0 = L * .0, cyT = -L * .135 * thick + bob, cyB = L * .075 + bob;
+  const cara = () => { c.beginPath();
+    c.moveTo(cx0, cyB - L * .02);
+    c.bezierCurveTo(cx0 - L * .015, cyT + L * .03, L * .1, cyT, L * .24, cyT + L * .008);
+    c.quadraticCurveTo(L * .37, cyT + L * .03, L * .405, -L * .055 + bob);
+    c.quadraticCurveTo(L * .42, L * .01 + bob, L * .36, L * .05 + bob);
+    c.quadraticCurveTo(L * .18, cyB + L * .012, cx0, cyB - L * .02);
+    c.closePath(); };
+  cara();
+  c.fillStyle = band ? P.b1 : lg(c, 0, cyT, 0, cyB, [[0,P.b1],[.6,P.b1],[1,P.b2]]);
+  c.fill();
+  c.save(); cara(); c.clip();
+  if (band) { c.fillStyle = P.b2; c.beginPath(); c.ellipse(L * .17, bob - L * .02, L * .07, L * .13, .1, 0, TAU); c.fill(); }
+  if (P.stripes) { c.strokeStyle = P.stripes; c.lineWidth = L * .032;
+    for (const x of [.12, .26]) { c.beginPath(); c.moveTo(L * x, cyT); c.quadraticCurveTo(L * (x + .03), bob, L * x, cyB); c.stroke(); } }
+  // cervical groove + branchial sheen
+  c.strokeStyle = 'rgba(0,0,0,.22)'; c.lineWidth = Math.max(.4, L * .011);
+  c.beginPath(); c.moveTo(L * .13, cyT + L * .015); c.quadraticCurveTo(L * .09, bob - L * .01, L * .12, cyB - L * .01); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.2)';
+  c.beginPath(); c.ellipse(L * .2, cyT + L * .035, L * .13, L * .028, -.06, 0, TAU); c.fill();
+  if (sk === 'nano') { c.strokeStyle = alpha(P.dot, .5); c.lineWidth = Math.max(.4, L * .01);
+    for (const x of [.06, .2, .32]) { c.beginPath(); c.moveTo(L * x, cyT + L * .01); c.lineTo(L * (x - .015), cyB - L * .005); c.stroke(); } }
+  c.restore();
+  // rostrum: serrated blade over the eyes, long and upcurved on prawns
+  const ros = sk === 'prawn' ? [.64, -.17] : sk === 'cray' ? [.5, -.075] : sk === 'fan' ? [.46, -.07] : sk === 'ghost' || sk === 'amano' ? [.54, -.1] : [.5, -.095];
+  c.fillStyle = band ? P.b1 : P.b1; c.beginPath();
+  c.moveTo(L * .34, -L * .1 + bob);
+  const teeth = sk === 'prawn' ? 6 : 4;
+  for (let i = 1; i <= teeth; i++) { const t = i / teeth;
+    const x = lerp(L * .34, L * ros[0], t), y = lerp(-.1, ros[1], t * t * .6 + t * .4) * L + bob;
+    c.lineTo(x - L * .012, y - L * .016); c.lineTo(x, y); }
+  c.lineTo(L * .4, -L * .035 + bob); c.closePath(); c.fill();
+  // markings: dotted rows (amano/sulawesi/ghost/bamboo/nano/prawn)
+  if (P.dot) { c.fillStyle = P.dot;
+    for (let i = 0; i < 6; i++) { const q = seg[i];
+      dot(c, q.x + L * .008, q.y - q.ry * .18, L * .012);
+      if (sk === 'amano' || sk === 'sulawesi' || sk === 'nano') dot(c, q.x - L * .02, q.y + q.ry * .34, L * .012); }
+    dot(c, L * .26, bob - L * .045, L * .014); dot(c, L * .15, bob + L * .01, L * .013); }
+  if (sk === 'amano') { c.strokeStyle = 'rgba(110,70,50,.55)'; c.lineWidth = Math.max(.4, L * .012);
+    c.setLineDash([L * .03, L * .025]); c.beginPath();
+    c.moveTo(L * .3, cyT + L * .02);
+    for (const q of seg) c.lineTo(q.x, q.y - q.ry * .82);
+    c.stroke(); c.setLineDash([]); }
+  // near walking legs in front of the belly
+  legSet(P.leg, 0, 0, 1);
+  // front arms by kind
+  if (sk === 'cray') {
+    const clawArm = (col, s, dy, phO) => {
+      const open = .32 + Math.sin(ph * 1.7 + phO) * .16;
+      c.strokeStyle = col; c.lineWidth = L * .045 * s; c.beginPath();
+      c.moveTo(L * .3, L * .04 + dy + bob);
+      c.quadraticCurveTo(L * .45, L * .1 + dy, L * .52, L * .02 + dy + bob); c.stroke();
+      c.save(); c.translate(L * .54, dy + bob); c.rotate(-.5 + Math.sin(ph * 1.1 + phO) * .08);
+      c.fillStyle = col;
+      c.beginPath(); c.ellipse(L * .07 * s, 0, L * .105 * s, L * .055 * s, 0, 0, TAU); c.fill(); // palm
+      c.save(); c.rotate(-open); c.beginPath(); // movable finger
+      c.moveTo(L * .13 * s, -L * .02 * s);
+      c.quadraticCurveTo(L * .24 * s, -L * .045 * s, L * .27 * s, -L * .012 * s);
+      c.quadraticCurveTo(L * .2 * s, L * .012 * s, L * .13 * s, L * .014 * s); c.closePath(); c.fill(); c.restore();
+      c.beginPath(); // fixed finger
+      c.moveTo(L * .13 * s, L * .018 * s);
+      c.quadraticCurveTo(L * .24 * s, L * .05 * s, L * .265 * s, L * .03 * s);
+      c.quadraticCurveTo(L * .19 * s, L * .005 * s, L * .13 * s, -L * .008 * s); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.28)';
+      c.beginPath(); c.ellipse(L * .05 * s, -L * .028 * s, L * .06 * s, L * .018 * s, -.2, 0, TAU); c.fill();
+      c.restore(); };
+    clawArm(alpha(P.b1, .65), .95, L * .05, 2.2);
+    clawArm(P.b1, 1.18, 0, 0);
+  } else if (sk === 'prawn') {
+    for (const o of [0, 1]) { const dy = o * L * .04, sw = Math.sin(ph * .8 + o * 1.7) * L * .03;
+      c.strokeStyle = P.claw; c.lineWidth = L * .026;
+      c.beginPath(); c.moveTo(L * .32, L * .045 + dy + bob);
+      c.quadraticCurveTo(L * .62, L * .1 + dy, L * .88 + sw, L * .01 + dy + bob); c.stroke();
+      c.fillStyle = alpha(P.claw, .55);
+      for (let i = 1; i <= 3; i++) dot(c, L * (.32 + i * .15), L * (.075 + i * .012) + dy + bob, L * .017);
+      // long thin pincer at the tip
+      const tipX = L * .88 + sw, tipY = L * .01 + dy + bob, op = .14 + Math.sin(ph * 1.9 + o) * .09;
+      c.strokeStyle = P.claw; c.lineWidth = L * .016;
+      for (const s2 of [-1, 1]) { c.beginPath(); c.moveTo(tipX, tipY);
+        c.quadraticCurveTo(tipX + L * .09, tipY + s2 * L * op * .5, tipX + L * .15, tipY + s2 * L * op); c.stroke(); } }
+  } else if (sk === 'fan') {
+    // stout front legs holding the filter fans up
+    c.strokeStyle = P.leg; c.lineWidth = L * .034;
+    for (const o of [0, 1]) { c.beginPath(); c.moveTo(L * .3, L * .04 + bob);
+      c.quadraticCurveTo(L * .4, L * .02 + o * L * .03, L * .42, -L * .015 + o * L * .025 + bob); c.stroke(); }
+  } else {
+    // tiny picking claws busy at the mouth
+    for (const o of [0, 1]) { const pk = Math.sin(ph * 4.2 + o * Math.PI) * L * .018;
+      c.strokeStyle = P.leg; c.lineWidth = Math.max(.4, L * .014);
+      c.beginPath(); c.moveTo(L * .33, L * .04 + bob);
+      c.quadraticCurveTo(L * .44, L * .09 + o * L * .02, L * .47 + pk, L * .045 + o * L * .03 + bob); c.stroke();
+      c.fillStyle = P.leg; dot(c, L * .475 + pk, L * .045 + o * L * .03 + bob, L * .016); }
+  }
+  // eye on its stalk
+  c.strokeStyle = P.leg; c.lineWidth = Math.max(.4, L * .016);
+  c.beginPath(); c.moveTo(L * .35, -L * .045 + bob); c.lineTo(L * .415, -L * .075 + bob); c.stroke();
+  c.fillStyle = '#141210'; dot(c, L * .43, -L * .082 + bob, L * .03);
+  c.fillStyle = 'rgba(255,255,255,.85)'; dot(c, L * .42, -L * .094 + bob, L * .0105);
 }
 function drawSnail(c, P, L, ph){
   /* Each snail keeps its own shell silhouette: assassin a banded cone with
@@ -11377,7 +11525,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.19.3', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.19.4', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
