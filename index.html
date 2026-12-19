@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.19.4">
+<meta name="application-version" content="2026.12.19.5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -523,16 +523,17 @@ body.mode-clean .mode-row,body.mode-edit .mode-row{display:flex}
 #sheet.shop .sheet-head::after{right:calc(50% - 86px);transform:rotate(-9deg);transform-origin:bottom}
 #sheet.shop .sheet-head h2{z-index:2;padding:7px 34px 8px;font-size:23px}
 #sheet.shop .x{position:absolute;right:14px;top:50%;transform:translateY(-38%)}
-#sheet.shop .wallet{margin:10px 0 2px;padding:10px 14px;gap:8px;border-radius:12px;position:sticky;bottom:0;z-index:7;
-  background:linear-gradient(180deg,rgba(58,38,116,.97),rgba(30,19,72,.98));border:1.5px solid var(--gold-dim);
+#sheet.shop .sheet-body{padding-bottom:112px}
+#sheet.shop .wallet{margin:10px 0 2px;padding:10px 14px;gap:8px;border-radius:12px;position:sticky;bottom:6px;z-index:7;
+  background:linear-gradient(180deg,#3d2878,#20134e);border:1.5px solid var(--gold-dim);
   box-shadow:0 -6px 20px rgba(4,1,18,.55),inset 0 1px 0 rgba(255,238,194,.25);color:var(--arc-mist)}
 #sheet.shop .wallet .ico{width:22px;height:22px}
 #sheet.shop .wallet b{font-size:19px;color:var(--gold)}
 #sheet.shop .wallet .wcap{margin-left:auto;padding:3px 10px;border-radius:999px;background:rgba(14,8,40,.65);
   border:1px solid rgba(154,123,255,.45);font-size:12.5px;text-align:right;color:var(--arc-text)}
-.shopdetail{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;
-  margin:2px 0 6px;padding:12px;border-radius:14px;border:1.5px solid var(--gold-dim);
-  background:linear-gradient(155deg,rgba(96,64,178,.5),rgba(28,18,70,.92) 62%);
+.shopdetail{grid-column:1/-1;display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;
+  margin:2px 0 4px;padding:12px;border-radius:14px;border:1.5px solid var(--gold-dim);
+  background:linear-gradient(155deg,#4c368f,#251858 62%);
   box-shadow:inset 0 0 0 1px rgba(20,12,52,.8),inset 0 0 0 4px rgba(232,193,90,.1),0 8px 24px rgba(4,1,18,.55)}
 .shopdetail .dthumb{position:relative}
 .shopdetail .dthumb canvas{width:112px;height:84px;display:block;border-radius:11px;border:2px solid var(--gold);
@@ -583,6 +584,41 @@ body.mode-clean .mode-row,body.mode-edit .mode-row{display:flex}
   background:radial-gradient(circle at 35% 30%,#fff3c4,#f5c451 65%,#c8901d);animation:shopCoin .8s cubic-bezier(.2,.7,.3,1) both}
 @keyframes shopCoin{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}18%{opacity:1}
   100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1);opacity:0}}
+/* Tank quality pass: HUD, dock and buttons share the shop's deep
+   indigo + gold-trim material so the whole screen reads as one piece. */
+.coins,.qpill,.gauges,.lamp,.dock-row,.mode-row{
+  background:linear-gradient(165deg,rgba(58,40,120,.78),rgba(24,16,58,.84));
+  border:1px solid rgba(232,193,90,.42);
+  box-shadow:inset 0 1px 0 rgba(255,238,194,.28),inset 0 -6px 14px rgba(10,5,34,.35),0 6px 18px rgba(4,1,18,.45)}
+.coins{color:#fff3d0}
+.coins .ico{filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.qpill{color:var(--arc-text)}
+.qpill.ready{border-color:var(--gold);color:#ffe9a8;box-shadow:inset 0 1px 0 rgba(255,238,194,.35),0 0 14px rgba(232,193,90,.35)}
+.meta{display:inline-block;margin-top:2px;padding:2px 9px;border-radius:999px;
+  background:rgba(24,16,58,.55);border:1px solid rgba(154,123,255,.35);color:#e6ddff;opacity:1}
+.gauges .gauge b{color:var(--arc-mist)}
+.gauges .gauge b span{color:#fff3d0}
+.gauges .bar,.gauges .strip{background:rgba(10,6,34,.65);box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.lamp{color:var(--arc-mist)}
+.lamp[aria-pressed="true"]{color:#ffe08a;background:linear-gradient(165deg,rgba(122,85,201,.85),rgba(58,38,116,.9));
+  border-color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,238,194,.4),0 0 16px rgba(232,193,90,.45)}
+.dock-row{border-radius:24px;padding:7px}
+.dock-btn{color:var(--arc-mist);border-radius:17px;transition:background .15s ease,color .15s ease,transform .12s ease}
+.dock-btn .ico{filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.dock-btn:active{background:linear-gradient(180deg,rgba(122,85,201,.75),rgba(74,50,150,.75));color:#fff3d0;transform:scale(.94)}
+.hint{display:inline-block;padding:3px 14px;border-radius:999px;background:rgba(24,16,58,.5);
+  border:1px solid rgba(154,123,255,.28);color:#f2ecff}
+.hint:empty{background:none;border:0;padding:0}
+.btn{background:linear-gradient(180deg,#ffe08a,#e8b83e);border:1px solid rgba(255,240,190,.75);
+  box-shadow:0 4px 14px rgba(232,193,90,.35),inset 0 1px 0 rgba(255,252,230,.9);transition:transform .12s ease}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:linear-gradient(165deg,rgba(84,55,156,.65),rgba(40,27,92,.7));color:var(--arc-text);
+  border:1px solid rgba(154,123,255,.45);box-shadow:inset 0 1px 0 rgba(255,238,194,.22)}
+.btn:disabled{background:rgba(120,100,190,.25);color:var(--arc-mist);border-color:rgba(154,123,255,.3);box-shadow:none}
+#toast{background:linear-gradient(165deg,rgba(58,40,120,.94),rgba(28,18,70,.96));border:1px solid var(--gold-dim);
+  color:#fff3d0;box-shadow:inset 0 1px 0 rgba(255,238,194,.3),0 8px 24px rgba(4,1,18,.55)}
+.mcard,.gbox{background:linear-gradient(170deg,#2c1e63,#171233 60%)!important;border:1.5px solid var(--gold-dim)!important;
+  box-shadow:inset 0 0 0 4px rgba(232,193,90,.1),0 18px 50px rgba(4,1,18,.65)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -2654,12 +2690,25 @@ function buildSand(){
     c.beginPath(); c.ellipse(x, y, (1 + R() * 2.6) * U, (.8 + R() * 1.6) * U, R() * 3, 0, TAU); c.fill();
   }
   c.globalAlpha = 1;
+  /* Dune shading + pebbles: soft light/shadow bands give the bed depth
+     instead of a flat fill. Prerendered once, zero per-frame cost. */
+  for (let i = 0; i < 8; i++) { const x = R() * W, y = sandY(x) - sandOY + (8 + R() * 42) * U, w = (46 + R() * 90) * U;
+    c.fillStyle = i % 2 ? 'rgba(60,44,20,.13)' : 'rgba(255,246,220,.12)';
+    c.beginPath(); c.ellipse(x, y, w, (5 + R() * 6) * U, (R() - .5) * .12, 0, TAU); c.fill(); }
+  for (let i = 0; i < 26; i++) { const x = R() * W, y = sandY(x) - sandOY + (4 + R() * 46) * U, r = (2 + R() * 3.4) * U;
+    c.fillStyle = cols[(R() * cols.length) | 0]; c.globalAlpha = .8;
+    c.beginPath(); c.ellipse(x, y, r, r * .68, R() * 3, 0, TAU); c.fill();
+    c.globalAlpha = .55; c.fillStyle = 'rgba(255,250,235,.8)';
+    c.beginPath(); c.ellipse(x - r * .3, y - r * .32, r * .42, r * .2, -.5, 0, TAU); c.fill(); }
+  c.globalAlpha = 1;
   if (TH.leaves) for (let i = 0; i < 26; i++) { const x = R() * W, y = sandY(x) - sandOY + 4 + R() * 30 * U; c.save(); c.translate(x, y); c.rotate(R() * TAU); c.fillStyle = ['#7a4a1e','#5a3414','#8a5a22','#4a2a10'][(R() * 4) | 0]; c.beginPath(); c.ellipse(0, 0, (6 + R() * 5) * U, (2.5 + R() * 2) * U, 0, 0, TAU); c.fill(); c.strokeStyle = 'rgba(30,15,5,.5)'; c.lineWidth = .8; c.beginPath(); c.moveTo(-6 * U, 0); c.lineTo(6 * U, 0); c.stroke(); c.restore(); }
   if (TH.ember) for (let i = 0; i < 16; i++) { const x = R() * W, y = sandY(x) - sandOY + 6 + R() * 34 * U; c.fillStyle = 'rgba(255,90,30,.5)'; c.beginPath(); c.ellipse(x, y, (3 + R() * 4) * U, (2 + R() * 2) * U, R() * 3, 0, TAU); c.fill(); c.fillStyle = 'rgba(255,190,80,.6)'; dot(c, x, y, 1.2 * U); }
-  c.fillStyle = lg(c, 0, sandTop - sandOY, 0, H - sandOY, [[0,'rgba(30,20,10,0)'],[1,'rgba(30,20,10,.35)']]); c.fillRect(0, 0, W, H);
+  c.fillStyle = lg(c, 0, sandTop - sandOY, 0, H - sandOY, [[0,'rgba(30,20,10,0)'],[.55,'rgba(30,20,10,.14)'],[1,'rgba(24,14,6,.46)']]); c.fillRect(0, 0, W, H);
   c.restore();
-  c.strokeStyle = 'rgba(255,248,225,.45)'; c.lineWidth = 1.4;
+  c.strokeStyle = 'rgba(255,248,225,.5)'; c.lineWidth = 1.6;
   c.beginPath(); for (let x = 0; x <= W + 8; x += 8) { const y = sandY(x) - sandOY; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
+  c.strokeStyle = 'rgba(90,66,34,.35)'; c.lineWidth = 2.6;
+  c.beginPath(); for (let x = 0; x <= W + 8; x += 8) { const y = sandY(x) - sandOY + 3.4 * U; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
 }
 /* Draw once into farCv, and reuse the same geometry in the shop thumbnail. */
 function drawThemeScenery(c, T, w, h, floor){
@@ -2808,26 +2857,60 @@ function drawThemeScenery(c, T, w, h, floor){
 }
 function buildFar(){
   const c = canvasFor(farCv, W, H), R = rng(42), TH = theme();
-  if (TH.scene) { drawThemeScenery(c, TH, W, H, sandTop); return; }
+  if (TH.scene) drawThemeScenery(c, TH, W, H, sandTop);
+  else {
   if (TH.stars) { for (let i = 0; i < 90; i++) { c.fillStyle = 'rgba(255,255,255,' + (.25 + R() * .6).toFixed(2) + ')'; dot(c, R() * W, R() * sandTop, (R() < .1 ? 1.4 : .7) * U); }
     for (const [x, y, r, col] of [[.25, .3, 120, '150,80,255'], [.75, .5, 140, '60,160,255']]) { c.fillStyle = rg(c, W * x, H * y, 0, W * x, H * y, r * U, [[0,'rgba(' + col + ',.22)'],[1,'rgba(' + col + ',0)']]); c.fillRect(0, 0, W, H); } }
   if (TH.coral) for (let i = 0; i < 7; i++) { const x = R() * W, h = (40 + R() * 70) * U; c.strokeStyle = 'rgba(255,140,170,.22)'; c.lineWidth = (5 + R() * 4) * U; c.lineCap = 'round'; const br = (x0, y0, a, l, d) => { const x1 = x0 + Math.cos(a) * l, y1 = y0 + Math.sin(a) * l; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); if (d) { br(x1, y1, a - .45, l * .7, d - 1); br(x1, y1, a + .4, l * .7, d - 1); } }; br(x, sandTop + 6 * U, -Math.PI / 2 + (R() - .5) * .3, h * .45, 3); }
+  /* Far layer: paler hills and taller, thinner weed silhouettes behind the
+     near layer, so the back of the tank has depth instead of one flat row. */
+  c.lineCap = 'round';
+  for (let i = 0; i < 4; i++) { const x = R() * W, w = (90 + R() * 120) * U, h = (34 + R() * 60) * U;
+    c.globalAlpha = .55; c.fillStyle = TH.hill; c.beginPath(); c.ellipse(x, sandTop + 10 * U, w, h, 0, Math.PI, 0); c.fill(); c.globalAlpha = 1; }
+  for (let i = 0; i < 9; i++) { const x = R() * W, n = 4 + ((R() * 4) | 0);
+    for (let j = 0; j < n; j++) { const h = (130 + R() * 190) * U, lean = (R() - .5) * .9, bx = x + (R() - .5) * 46 * U;
+      c.strokeStyle = 'rgba(' + (TH.weed[0] + 26 + R() * 20 | 0) + ',' + (TH.weed[1] + 44 + R() * 40 | 0) + ',' + (TH.weed[2] + 26 + R() * 20 | 0) + ',.16)'; c.lineWidth = (2 + R() * 2) * U;
+      c.beginPath(); c.moveTo(bx, sandTop + 10 * U); c.quadraticCurveTo(bx + lean * h * .3, sandTop - h * .5, bx + lean * h * .62, sandTop - h); c.stroke(); } }
   for (let i = 0; i < 5; i++) { const x = R() * W, w = (60 + R() * 90) * U, h = (20 + R() * 46) * U;
     c.fillStyle = TH.hill; c.beginPath(); c.ellipse(x, sandTop + 8 * U, w, h, 0, Math.PI, 0); c.fill(); }
-  c.lineCap = 'round';
   for (let i = 0; i < 10; i++) { const x = R() * W, n = 5 + ((R() * 5) | 0);
     for (let j = 0; j < n; j++) { const h = (70 + R() * 150) * U, lean = (R() - .5) * .7, bx = x + (R() - .5) * 40 * U;
-      c.strokeStyle = 'rgba(' + (TH.weed[0] + R() * 20 | 0) + ',' + (TH.weed[1] + R() * 40 | 0) + ',' + (TH.weed[2] + R() * 20 | 0) + ',.34)'; c.lineWidth = (3 + R() * 3) * U;
-      c.beginPath(); c.moveTo(bx, sandTop + 10 * U); c.quadraticCurveTo(bx + lean * h * .3, sandTop - h * .5, bx + lean * h * .6, sandTop - h); c.stroke(); } }
+      const wc = 'rgba(' + (TH.weed[0] + R() * 20 | 0) + ',' + (TH.weed[1] + R() * 40 | 0) + ',' + (TH.weed[2] + R() * 20 | 0) + ',.34)';
+      c.strokeStyle = wc; c.lineWidth = (3 + R() * 3) * U;
+      c.beginPath(); c.moveTo(bx, sandTop + 10 * U); c.quadraticCurveTo(bx + lean * h * .3, sandTop - h * .5, bx + lean * h * .6, sandTop - h); c.stroke();
+      /* a lighter centre rib so blades read as leaves, not sticks */
+      c.strokeStyle = 'rgba(210,255,225,.13)'; c.lineWidth = Math.max(1, U);
+      c.beginPath(); c.moveTo(bx + 1.2 * U, sandTop + 8 * U); c.quadraticCurveTo(bx + lean * h * .3 + 1.2 * U, sandTop - h * .5, bx + lean * h * .6 + 1.2 * U, sandTop - h + 4 * U); c.stroke(); } }
   c.fillStyle = lg(c, 0, sandTop - 240 * U, 0, sandTop + 12 * U, [[0,'rgba(' + TH.glow + ',0)'],[1,'rgba(' + TH.glow + ',.22)']]);
   c.fillRect(0, sandTop - 240 * U, W, 252 * U);
+  }
+  /* Suspended motes + a soft top glow, prerendered for every theme. */
+  c.fillStyle = lg(c, 0, 0, 0, H * .42, [[0,'rgba(' + TH.glow + ',.16)'],[1,'rgba(' + TH.glow + ',0)']]);
+  c.fillRect(0, 0, W, H * .42);
+  for (let i = 0; i < 80; i++) { const x = R() * W, y = R() * sandTop;
+    c.fillStyle = 'rgba(235,250,255,' + (.04 + R() * .12).toFixed(3) + ')';
+    dot(c, x, y, (.6 + R() * 1.3) * U); }
 }
 function buildVignette(){
   const c = canvasFor(vigCv, W, H);
-  c.fillStyle = rg(c, W/2, H*.45, Math.min(W,H)*.38, W/2, H*.45, Math.max(W,H)*.82, [[0,'rgba(0,12,18,0)'],[1,'rgba(0,12,18,.5)']]);
+  c.fillStyle = rg(c, W/2, H*.45, Math.min(W,H)*.4, W/2, H*.45, Math.max(W,H)*.84, [[0,'rgba(0,12,18,0)'],[.72,'rgba(0,12,18,.12)'],[1,'rgba(0,10,20,.52)']]);
   c.fillRect(0, 0, W, H);
-  c.fillStyle = 'rgba(255,255,255,.035)'; c.beginPath(); c.moveTo(W*.06, 0); c.lineTo(W*.15, 0); c.lineTo(W*.03, H); c.lineTo(-W*.06, H); c.closePath(); c.fill();
-  c.fillStyle = 'rgba(255,255,255,.02)'; c.beginPath(); c.moveTo(W*.19, 0); c.lineTo(W*.22, 0); c.lineTo(W*.1, H); c.lineTo(W*.07, H); c.closePath(); c.fill();
+  /* Glass reflections: soft-edged diagonal sheen bands (gradient across
+     each band, not hard polygons), a faint right-edge return, and an
+     inner frame highlight so the screen reads as tank glass. All
+     prerendered into vigCv, zero per-frame cost. */
+  const sheen = (x0, x1, a) => {
+    c.fillStyle = lg(c, x0, 0, x1, 0, [[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,' + a + ')'],[1,'rgba(255,255,255,0)']]);
+    c.beginPath(); c.moveTo(x0, 0); c.lineTo(x1, 0); c.lineTo(x1 - W * .14, H); c.lineTo(x0 - W * .14, H); c.closePath(); c.fill(); };
+  sheen(W * .02, W * .2, .075);
+  sheen(W * .24, W * .31, .045);
+  sheen(W * .86, W * .97, .03);
+  c.strokeStyle = 'rgba(220,245,255,.13)'; c.lineWidth = 1.4;
+  c.strokeRect(1, 1, W - 2, H - 2);
+  c.fillStyle = lg(c, 0, 0, 0, 26 * U, [[0,'rgba(255,255,255,.14)'],[1,'rgba(255,255,255,0)']]);
+  c.fillRect(0, 0, W, 26 * U);
+  c.fillStyle = lg(c, 0, H - 40 * U, 0, H, [[0,'rgba(0,8,16,0)'],[1,'rgba(0,8,16,.34)']]);
+  c.fillRect(0, H - 40 * U, W, 40 * U);
 }
 function buildAlgaeSprite(){
   const s = 64, c = canvasFor(algaeCv, s, s), R = rng(3);
@@ -9960,12 +10043,22 @@ function draw(){
   c.drawImage(sandCv, 0, sandOY, W, H - sandOY);
   if (k > .05 && !reduced) { c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(255,251,224,' + (.07 * k).toFixed(3) + ')';
     for (let i = 0; i < 14; i++) { const span = W + 80, x = (((i * 97.3 + t * 14 * (i % 2 ? 1 : -1)) % span) + span) % span - 40, y = sandY(x) + (6 + (i % 4) * 7) * U; c.beginPath(); c.ellipse(x, y, (16 + (i % 5) * 5) * U, 2.6 * U, 0, 0, TAU); c.fill(); }
+    c.fillStyle = 'rgba(255,251,224,' + (.045 * k).toFixed(3) + ')';
+    for (let i = 0; i < 10; i++) { const span = W + 60, x = (((i * 131.7 - t * 9 * (i % 2 ? 1 : -1)) % span) + span) % span - 30, y = sandY(x) + (16 + (i % 3) * 9) * U; c.beginPath(); c.ellipse(x, y, (9 + (i % 4) * 4) * U, 1.8 * U, 0, 0, TAU); c.fill(); }
     c.restore(); }
   const decos = [...state.deco].sort((a, b) => a.d - b.d);
   for (const dc of decos) if (dc.d < .55) drawDeco(dc);
   drawEggs();
   for (const p of rt.food) if (p.landed) drawPellet(p);
   const fish = [...rt.fish, ...rt.feeders].sort((a, b) => (a.sp.kind === 'inv' ? 0 : 1) - (b.sp.kind === 'inv' ? 0 : 1) || a.z - b.z);
+  /* Soft shadows on the sand ground the fish in the water column:
+     nearer the bed = smaller, darker shadow. One ellipse per fish. */
+  if (k > .04) { c.save(); c.fillStyle = 'rgba(24,18,8,1)';
+    for (const r of fish) { if (r.sp.kind === 'inv' || r.bur) continue;
+      const sy = sandY(r.x), hgt = clamp((sy - r.y) / (H * .62), 0, 1), L = fishLen(r);
+      c.globalAlpha = .2 * k * (1 - hgt * .72);
+      c.beginPath(); c.ellipse(r.x + 6 * U, sy + 12 * U, L * (.34 + hgt * .3), L * .07, 0, 0, TAU); c.fill(); }
+    c.restore(); c.globalAlpha = 1; }
   for (const r of fish) drawRunner(r);
   drawPlantFront();
   for (const p of rt.food) if (!p.landed && p.t >= 0) drawPellet(p);
@@ -10571,8 +10664,10 @@ function renderAfterShop(v){ const list = npcAfter(v.npc), N = NPCS[v.npc]; if (
     if (SPECIES[k]) npcSpeciesRow(v, k); } }
 
 /* Goods grid + detail pane (reference-shop structure): cells carry icon,
-   owned badge and price; tapping a cell fills the sticky detail pane and
-   moves that row's real buy button into it, so prices/logic stay untouched. */
+   owned badge and price; tapping a cell expands the detail pane in-flow
+   under that cell's grid row (never a translucent overlay covering the
+   goods) and moves that row's real buy button into it, so prices/logic
+   stay untouched. */
 let shopSel = '';
 function shopGridify(){
   const rows = [...sheetBody.querySelectorAll(':scope > .item, :scope > .pack')];
@@ -10590,9 +10685,16 @@ function shopGridify(){
   }
   const dthumb = detail.querySelector('.dthumb'), dinfo = detail.querySelector('.dinfo');
   let cur = null;
-  const select = row => {
+  const select = (row, userTap) => {
     if (cur && cur !== row) { const b = detail.querySelector('.buy'); if (b) cur.appendChild(b); cur.classList.remove('sel'); }
     cur = row; row.classList.add('sel'); shopSel = row.dataset.gname || '';
+    const grid = row.parentElement, cells = grid ? [...grid.querySelectorAll(':scope > .cell')] : [];
+    if (cells.length) {
+      const cols = Math.max(1, (getComputedStyle(grid).gridTemplateColumns || '').split(' ').filter(Boolean).length || 4);
+      const idx = cells.indexOf(row), rowEnd = Math.min(cells.length - 1, Math.floor(idx / cols) * cols + cols - 1);
+      cells[rowEnd].after(detail);
+    }
+    if (userTap) detail.scrollIntoView({block:'nearest', behavior: reduced ? 'auto' : 'smooth'});
     const src = row.querySelector('canvas'), big = document.createElement('canvas');
     big.width = src.width * 2; big.height = src.height * 2;
     if (src.width === src.height) big.className = 'sq';
@@ -10619,8 +10721,8 @@ function shopGridify(){
     else { price.classList.add('dim'); price.textContent = btn ? btn.textContent.trim() : ''; }
     row.append(mk('div', 'cname', name), price);
     row.setAttribute('aria-label', name + (btn ? '・' + btn.textContent.trim() : ''));
-    row.addEventListener('click', e => { if (!e.target.closest('.buy')) select(row); });
-    row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(row); } });
+    row.addEventListener('click', e => { if (!e.target.closest('.buy')) select(row, true); });
+    row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(row, true); } });
   }
   select(rows.find(r => r.dataset.gname === shopSel) || rows[0]);
   if (wallet) sheetBody.appendChild(wallet);
@@ -11525,7 +11627,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.19.4', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.19.5', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
