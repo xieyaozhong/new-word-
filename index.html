@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.18.8">
+<meta name="application-version" content="2026.12.19.3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -449,67 +449,136 @@ body.mode-clean .mode-row,body.mode-edit .mode-row{display:flex}
 #edInfo:empty{display:none}
 #edtools button{border:0;background:rgba(255,255,255,.09);border-radius:10px;padding:7px 11px;font-size:13.5px;cursor:pointer;white-space:nowrap}
 
-/* Shop: warm wooden-sign counter, tier-framed goods cards, wave feedback.
-   Structure borrowed from a reference shop UI (sign plaque, framed cells,
-   owned badges, detail hierarchy, chained ripple on buy); art stays ours. */
-#sheet.shop{background:linear-gradient(180deg,rgba(10,44,54,.96),rgba(5,24,31,.97));border-color:rgba(245,196,81,.28)}
-#sheet.shop .sheet-head h2{position:relative;padding:5px 22px 6px;border-radius:12px;color:#fff3d6;letter-spacing:.14em;
-  background:linear-gradient(180deg,#9a683c,#7c4f28 55%,#6b421f);border:1px solid rgba(255,220,150,.45);
-  box-shadow:inset 0 1px 0 rgba(255,235,190,.5),inset 0 -3px 0 rgba(60,32,8,.45),0 4px 14px rgba(0,0,0,.35)}
-#sheet.shop .sheet-head h2::before,#sheet.shop .sheet-head h2::after{content:'';position:absolute;top:50%;width:6px;height:6px;border-radius:50%;
-  transform:translateY(-50%);background:radial-gradient(circle at 35% 30%,#ffe9b0,#b9822e 70%);box-shadow:0 1px 2px rgba(0,0,0,.5)}
-#sheet.shop .sheet-head h2::before{left:8px}#sheet.shop .sheet-head h2::after{right:8px}
-#sheet.shop .x{border:1px solid var(--rim);border-radius:999px;padding:7px 14px}
-#sheet.shop .tab{padding:7px 13px;background:rgba(255,255,255,.05)}
-#sheet.shop .tab[aria-selected="true"]{background:linear-gradient(180deg,#ffd97a,#f5c451);color:#3a2604;border-color:rgba(255,230,160,.7);font-weight:700;box-shadow:0 3px 10px rgba(245,196,81,.35)}
-#sheet.shop .wallet{margin:0 2px 10px;padding:10px 14px;border-radius:16px;gap:8px;
-  background:linear-gradient(135deg,rgba(245,196,81,.14),rgba(127,214,168,.08));border:1px solid rgba(245,196,81,.3)}
+/* Arcane night-shop panels: deep indigo-violet, gold trim, hanging plaque,
+   framed goods grid + detail pane. Aesthetic logic borrowed from a reference
+   shop UI (chains, plaque, cells, rarity frames, detail, wave feedback);
+   all art and layout details are ours. */
+:root{--arc:#171233;--arc2:#2a2060;--arc3:#3b2a75;--gold:#e8c15a;--gold-dim:rgba(232,193,90,.5);
+  --violet:#9a7bff;--arc-text:#f2ecff;--arc-mist:#bdb0e8}
+#scrim{background:rgba(9,4,30,.58)}
+#sheet.arcane{background:
+  radial-gradient(120% 60% at 50% -10%,rgba(122,90,255,.28),transparent 60%),
+  linear-gradient(180deg,#221856 0%,#171233 34%,#120c2b 100%);
+  border:1.5px solid var(--gold-dim);border-bottom:0;border-radius:22px 22px 0 0;color:var(--arc-text);
+  box-shadow:inset 0 0 0 1px rgba(20,12,52,.9),inset 0 0 0 4px rgba(232,193,90,.13),0 -12px 44px rgba(6,2,24,.65)}
+#sheet.arcane .grip{width:10px;height:10px;border-radius:2px;transform:rotate(45deg);margin:10px auto 0;
+  background:linear-gradient(135deg,#ffe9a8,#c9962e);box-shadow:0 0 8px rgba(232,193,90,.7)}
+#sheet.arcane .sheet-head{position:relative;padding:8px 16px 8px}
+#sheet.arcane .sheet-head h2{position:relative;padding:5px 26px 6px;border-radius:10px;color:#ffeec2;letter-spacing:.18em;font-size:21px;
+  background:linear-gradient(180deg,#5b3a8f,#3d2568 55%,#2c1a52);border:1.5px solid var(--gold-dim);
+  box-shadow:inset 0 1px 0 rgba(255,238,194,.45),inset 0 -3px 0 rgba(16,8,40,.55),0 5px 16px rgba(4,1,18,.55)}
+#sheet.arcane .sheet-head h2::before,#sheet.arcane .sheet-head h2::after{content:'◆';position:absolute;top:50%;transform:translateY(-50%);
+  font-size:9px;color:var(--gold);text-shadow:0 0 6px rgba(232,193,90,.9)}
+#sheet.arcane .sheet-head h2::before{left:9px}#sheet.arcane .sheet-head h2::after{right:9px}
+#sheet.arcane .x{border:1.5px solid var(--gold-dim);border-radius:9px;padding:6px 12px;background:rgba(28,18,66,.85);color:var(--arc-text)}
+#sheet.arcane .tab{padding:7px 13px;background:rgba(46,32,102,.55);border:1px solid rgba(154,123,255,.4);color:var(--arc-mist);border-radius:10px}
+#sheet.arcane .tab[aria-selected="true"]{background:linear-gradient(180deg,#7a55c9,#54379c);color:#fff3d0;border-color:var(--gold);
+  font-weight:700;box-shadow:0 0 0 1px rgba(232,193,90,.35),0 4px 14px rgba(90,55,190,.55)}
+#sheet.arcane h4.sec{display:flex;align-items:center;gap:8px;margin:16px 4px 9px;font-size:14.5px;letter-spacing:.08em;color:#ffe9b0}
+#sheet.arcane h4.sec::before{content:'◆';font-size:9px;color:var(--gold)}
+#sheet.arcane h4.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(232,193,90,.55),transparent)}
+#sheet.arcane .item,#sheet.arcane .pack{border:1px solid rgba(154,123,255,.32);border-radius:14px;
+  background:linear-gradient(160deg,rgba(84,55,156,.32),rgba(30,20,74,.5));box-shadow:0 3px 12px rgba(4,1,18,.4)}
+#sheet.arcane .item.sale{border-color:rgba(232,193,90,.8);background:linear-gradient(160deg,rgba(232,193,90,.2),rgba(60,40,110,.45));
+  box-shadow:0 0 0 1px rgba(232,193,90,.35),0 4px 18px rgba(232,193,90,.25)}
+#sheet.arcane .evcard,#sheet.arcane .restock,#sheet.arcane .story,#sheet.arcane .req,#sheet.arcane .npc{
+  border:1px solid rgba(154,123,255,.35);border-radius:14px;background:linear-gradient(160deg,rgba(84,55,156,.3),rgba(30,20,74,.5))}
+#sheet.arcane .item p,#sheet.arcane .pack p,#sheet.arcane .foot,#sheet.arcane .mapnote{color:var(--arc-mist)}
+#sheet.arcane .buy{position:relative;overflow:hidden;min-height:44px;padding:10px 14px;border-radius:11px;color:#3a2604;
+  background:linear-gradient(180deg,#ffe08a,#e8b83e);border:1px solid rgba(255,240,190,.75);
+  box-shadow:0 4px 14px rgba(232,193,90,.4),inset 0 1px 0 rgba(255,252,230,.9);transition:transform .12s ease}
+#sheet.arcane .buy:active{transform:scale(.93)}
+#sheet.arcane .buy::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transition:left .45s ease}
+#sheet.arcane .buy:active::after{left:125%}
+#sheet.arcane .buy:disabled{background:rgba(120,100,190,.25);color:var(--arc-mist);border-color:rgba(154,123,255,.3);box-shadow:none}
+#sheet.arcane .buy:disabled::after{display:none}
+#sheet.arcane .chipbtn{border-color:rgba(154,123,255,.45);background:rgba(46,32,102,.55);color:var(--arc-text)}
+#sheet.arcane .chipbtn.on{background:linear-gradient(180deg,#ffe08a,#e8b83e);color:#3a2604;border-color:transparent}
+#sheet.arcane .emap{border:1.5px solid var(--gold-dim);box-shadow:0 6px 22px rgba(4,1,18,.5)}
+#sheet.arcane .dcell{background:linear-gradient(160deg,rgba(84,55,156,.3),rgba(30,20,74,.5));border:1px solid rgba(154,123,255,.32)}
+#sheet.arcane .dexsearch,#sheet.arcane .savecard{background:rgba(30,20,74,.6);border-color:rgba(154,123,255,.35)}
+#sheet.arcane .dexsearch input,#sheet.arcane .dexsearch select,#sheet.arcane .tankname input,#sheet.arcane .tankname select,
+#sheet.arcane .regin,#sheet.arcane .trsel{background:#1c1444;border-color:rgba(154,123,255,.45);color:var(--arc-text)}
+#sheet.arcane .frow{border-top-color:rgba(154,123,255,.22)}
+#sheet.arcane .thumb{border:1.5px solid rgba(154,123,255,.5);box-shadow:inset 0 0 0 1px rgba(8,4,28,.5),0 2px 8px rgba(4,1,18,.45)}
+#sheet.arcane .t1 .thumb{border-color:#6fc3ff}
+#sheet.arcane .t2 .thumb{border-color:#e8c15a}
+#sheet.arcane .t3 .thumb{border-color:#d48bff;box-shadow:0 0 12px rgba(212,139,255,.6),inset 0 0 0 1px rgba(8,4,28,.5)}
+#sheet.arcane .pack canvas{border:1.5px solid rgba(154,123,255,.5);border-radius:12px;background:radial-gradient(circle at 50% 38%,rgba(255,236,180,.25),rgba(24,14,64,.7) 72%)}
+#sheet.arcane .pack.t2 canvas{border-color:#e8c15a}
+#sheet.arcane .pack.t3 canvas{border-color:#d48bff;box-shadow:0 0 12px rgba(212,139,255,.6)}
+#sheet.arcane .ownbadge{position:absolute;top:-7px;right:-7px;min-width:24px;padding:1px 7px;border-radius:999px;text-align:center;z-index:2;
+  background:#241856;border:1.5px solid var(--gold);color:#ffeec2;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 2px 7px rgba(4,1,18,.6)}
+#sheet.arcane .tierchip{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;border:1.5px solid currentColor;line-height:1.5}
+.gcard{background:linear-gradient(180deg,#2a1c5e,#171233);border:1.5px solid var(--gold-dim);color:var(--arc-text);
+  box-shadow:inset 0 0 0 4px rgba(232,193,90,.12),0 18px 50px rgba(4,1,18,.7)}
+.gcard p{color:var(--arc-mist)}
+/* Shop: hanging plaque with chains, goods grid + detail pane, bottom wallet bar */
+#sheet.shop .sheet-head{justify-content:center;padding-top:16px}
+#sheet.shop .sheet-head::before,#sheet.shop .sheet-head::after{content:'';position:absolute;top:-30px;width:9px;height:52px;z-index:1;
+  background:repeating-radial-gradient(circle at 50% 6px,transparent 0 2.6px,#caa24e 3px 4.4px,transparent 4.8px 11px);
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+#sheet.shop .sheet-head::before{left:calc(50% - 86px);transform:rotate(9deg);transform-origin:bottom}
+#sheet.shop .sheet-head::after{right:calc(50% - 86px);transform:rotate(-9deg);transform-origin:bottom}
+#sheet.shop .sheet-head h2{z-index:2;padding:7px 34px 8px;font-size:23px}
+#sheet.shop .x{position:absolute;right:14px;top:50%;transform:translateY(-38%)}
+#sheet.shop .wallet{margin:10px 0 2px;padding:10px 14px;gap:8px;border-radius:12px;position:sticky;bottom:0;z-index:7;
+  background:linear-gradient(180deg,rgba(58,38,116,.97),rgba(30,19,72,.98));border:1.5px solid var(--gold-dim);
+  box-shadow:0 -6px 20px rgba(4,1,18,.55),inset 0 1px 0 rgba(255,238,194,.25);color:var(--arc-mist)}
 #sheet.shop .wallet .ico{width:22px;height:22px}
-#sheet.shop .wallet b{font-size:19px}
-#sheet.shop .wallet .wcap{margin-left:auto;padding:3px 10px;border-radius:999px;background:rgba(4,22,29,.55);border:1px solid var(--rim);font-size:12.5px;text-align:right}
-#sheet.shop h4.sec{display:flex;align-items:center;gap:8px;margin:16px 4px 8px;font-size:14.5px;letter-spacing:.06em}
-#sheet.shop h4.sec::before{content:'';width:5px;height:16px;border-radius:3px;background:linear-gradient(180deg,#ffd97a,#e8a83c)}
-#sheet.shop h4.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(245,196,81,.35),transparent)}
-#sheet.shop .item,#sheet.shop .pack{margin:0 2px 9px;padding:11px 12px;border:1px solid rgba(196,240,228,.14);border-radius:18px;
-  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:0 3px 10px rgba(0,0,0,.18)}
-#sheet.shop .item.sale{border-color:rgba(245,196,81,.75);background:linear-gradient(160deg,rgba(245,196,81,.16),rgba(255,255,255,.03));
-  box-shadow:0 0 0 1px rgba(245,196,81,.35),0 4px 16px rgba(245,196,81,.22)}
-#sheet.shop .thumbwrap{position:relative;width:72px}
-#sheet.shop .thumb{border:2px solid rgba(163,203,195,.55);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),0 2px 8px rgba(0,0,0,.3)}
-#sheet.shop .t1 .thumb{border-color:#6fc3ff}
-#sheet.shop .t2 .thumb{border-color:#f5c451}
-#sheet.shop .t3 .thumb{border-color:#d48bff;box-shadow:0 0 12px rgba(212,139,255,.55),inset 0 0 0 1px rgba(0,0,0,.25)}
-#sheet.shop .pack canvas{border:2px solid rgba(163,203,195,.55);border-radius:16px;background:radial-gradient(circle at 50% 38%,rgba(255,240,200,.22),rgba(10,50,64,.55) 72%)}
-#sheet.shop .pack.t2 canvas{border-color:#f5c451}
-#sheet.shop .pack.t3 canvas{border-color:#d48bff;box-shadow:0 0 12px rgba(212,139,255,.55)}
-#sheet.shop .ownbadge{position:absolute;top:-7px;right:-7px;min-width:24px;padding:1px 7px;border-radius:999px;text-align:center;
-  background:#0d3342;border:1.5px solid var(--kelp);color:#c9f2dc;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(0,0,0,.4)}
-#sheet.shop .tierchip{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;border:1.5px solid currentColor;line-height:1.5}
-#sheet.shop .buy{position:relative;overflow:hidden;min-height:44px;padding:10px 13px;border-radius:14px;
-  background:linear-gradient(180deg,#ffd97a,#f0b93e);box-shadow:0 4px 12px rgba(245,196,81,.35),inset 0 1px 0 rgba(255,250,220,.8);
-  transition:transform .12s ease}
-#sheet.shop .buy:active{transform:scale(.93)}
-#sheet.shop .buy::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;transform:skewX(-22deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transition:left .45s ease}
-#sheet.shop .buy:active::after{left:125%}
-#sheet.shop .buy:disabled{background:rgba(255,255,255,.1);box-shadow:none}
-#sheet.shop .buy:disabled::after{display:none}
-#sheet.shop .evcard{border-radius:18px}
-#sheet.shop .restock{border-radius:16px}
-.sheet-body.wave .item,.sheet-body.wave .pack{animation:shopIn .5s cubic-bezier(.2,.9,.3,1.15) both}
-.sheet-body.wave .item:nth-child(2),.sheet-body.wave .pack:nth-child(2){animation-delay:.03s}
-.sheet-body.wave .item:nth-child(3),.sheet-body.wave .pack:nth-child(3){animation-delay:.07s}
-.sheet-body.wave .item:nth-child(4),.sheet-body.wave .pack:nth-child(4){animation-delay:.11s}
-.sheet-body.wave .item:nth-child(5),.sheet-body.wave .pack:nth-child(5){animation-delay:.15s}
-.sheet-body.wave .item:nth-child(6),.sheet-body.wave .pack:nth-child(6){animation-delay:.19s}
-.sheet-body.wave .item:nth-child(7),.sheet-body.wave .pack:nth-child(7){animation-delay:.23s}
-.sheet-body.wave .item:nth-child(n+8),.sheet-body.wave .pack:nth-child(n+8){animation-delay:.27s}
-@keyframes shopIn{from{opacity:0;transform:translateY(16px) scale(.97)}60%{opacity:1}to{opacity:1;transform:none}}
+#sheet.shop .wallet b{font-size:19px;color:var(--gold)}
+#sheet.shop .wallet .wcap{margin-left:auto;padding:3px 10px;border-radius:999px;background:rgba(14,8,40,.65);
+  border:1px solid rgba(154,123,255,.45);font-size:12.5px;text-align:right;color:var(--arc-text)}
+.shopdetail{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;
+  margin:2px 0 6px;padding:12px;border-radius:14px;border:1.5px solid var(--gold-dim);
+  background:linear-gradient(155deg,rgba(96,64,178,.5),rgba(28,18,70,.92) 62%);
+  box-shadow:inset 0 0 0 1px rgba(20,12,52,.8),inset 0 0 0 4px rgba(232,193,90,.1),0 8px 24px rgba(4,1,18,.55)}
+.shopdetail .dthumb{position:relative}
+.shopdetail .dthumb canvas{width:112px;height:84px;display:block;border-radius:11px;border:2px solid var(--gold);
+  background:radial-gradient(circle at 50% 36%,rgba(255,236,180,.3),rgba(24,14,64,.75) 74%);box-shadow:0 0 16px rgba(232,193,90,.35)}
+.shopdetail .dthumb canvas.sq{width:92px;height:92px;margin:0 auto}
+.shopdetail .dinfo{min-width:0}
+.shopdetail .dinfo h3{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#fff6dd}
+.shopdetail .dinfo p{margin:0;font-size:13px;line-height:1.5;color:var(--arc-mist);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.shopdetail .dinfo p.sub{margin-top:3px;font-size:12px;-webkit-line-clamp:2;color:#d8ccff}
+.shopdetail .downed{font-size:12.5px;color:var(--gold);font-weight:700}
+.shopdetail .dbuy{margin-top:8px;display:flex;align-items:center;gap:10px}
+.shopdetail .dbuy .buy{min-width:118px;font-size:16px}
+.shopgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 4px}
+@media (min-width:500px){.shopgrid{grid-template-columns:repeat(5,1fr)}}
+#sheet.shop .item.cell,#sheet.shop .pack.cell{display:flex;flex-direction:column;align-items:stretch;gap:3px;
+  margin:0;padding:7px 6px 6px;border-radius:12px;cursor:pointer;text-align:center;position:relative;
+  background:linear-gradient(180deg,#2e2270,#1b1448);border:1.5px solid rgba(154,123,255,.42);
+  box-shadow:inset 0 1px 0 rgba(200,180,255,.18),0 3px 10px rgba(4,1,18,.45);transition:transform .12s ease,border-color .12s ease}
+#sheet.shop .cell:active{transform:scale(.95)}
+#sheet.shop .cell.t1{border-color:rgba(111,195,255,.75)}
+#sheet.shop .cell.t2{border-color:rgba(232,193,90,.8)}
+#sheet.shop .cell.t3{border-color:rgba(212,139,255,.9);box-shadow:0 0 13px rgba(212,139,255,.45),inset 0 1px 0 rgba(200,180,255,.18)}
+#sheet.shop .cell.sale{border-color:rgba(232,193,90,.95)}
+#sheet.shop .cell.sale::before{content:'8折';position:absolute;top:-7px;left:-4px;z-index:2;padding:1px 7px;border-radius:999px;
+  background:linear-gradient(180deg,#ffe08a,#e8b83e);color:#3a2604;font-size:11px;font-weight:800;box-shadow:0 2px 7px rgba(4,1,18,.6)}
+#sheet.shop .cell.sel{border-color:var(--gold);background:linear-gradient(180deg,#5a3d99,#33206e);
+  box-shadow:0 0 0 1.5px var(--gold),0 0 18px rgba(232,193,90,.55),inset 0 1px 0 rgba(255,238,194,.35)}
+#sheet.shop .cell .thumbwrap{position:relative;width:100%}
+#sheet.shop .cell .thumb,#sheet.shop .cell canvas{width:100%;height:auto;aspect-ratio:3/2;display:block;border-radius:8px;border-width:1px}
+#sheet.shop .pack.cell canvas{aspect-ratio:1/1}
+#sheet.shop .cell .cinfo,#sheet.shop .cell .buy{display:none}
+#sheet.shop .cell .cname{font-size:11.5px;line-height:1.3;color:var(--arc-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sheet.shop .cell .cprice{display:flex;align-items:center;justify-content:center;gap:3px;font-size:12.5px;font-weight:700;
+  color:var(--gold);font-variant-numeric:tabular-nums;min-height:17px}
+#sheet.shop .cell .cprice .ico{width:13px;height:13px}
+#sheet.shop .cell .cprice.dim{color:var(--arc-mist);font-weight:400;font-size:11.5px}
+.sheet-body.wave .cell{animation:shopIn .45s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:var(--d,0s)}
+.sheet-body.wave .shopdetail{animation:shopIn .4s cubic-bezier(.2,.9,.3,1.15) both}
+.sheet-body.wave .item:not(.cell),.sheet-body.wave .pack:not(.cell){animation:shopIn .5s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes shopIn{from{opacity:0;transform:translateY(16px) scale(.96)}60%{opacity:1}to{opacity:1;transform:none}}
 .shopfx{position:fixed;z-index:60;pointer-events:none}
-.shopfx i{position:absolute;left:0;top:0;border-radius:50%;border:2.5px solid rgba(245,196,81,.9);transform:translate(-50%,-50%);animation:shopRipple .85s ease-out both}
-.shopfx i:nth-child(2){border-color:rgba(127,214,168,.85);animation-delay:.1s}
-.shopfx i:nth-child(3){border-color:rgba(255,240,200,.9);animation-delay:.2s}
-@keyframes shopRipple{from{width:14px;height:14px;opacity:.95}to{width:150px;height:150px;opacity:0}}
+.shopfx i{position:absolute;left:0;top:0;border-radius:50%;border:2.5px solid rgba(232,193,90,.95);transform:translate(-50%,-50%);animation:shopRipple .85s ease-out both}
+.shopfx i:nth-child(2){border-color:rgba(154,123,255,.9);animation-delay:.1s}
+.shopfx i:nth-child(3){border-color:rgba(255,240,200,.95);animation-delay:.2s}
+@keyframes shopRipple{from{width:14px;height:14px;opacity:.95}to{width:160px;height:160px;opacity:0}}
 .shopfx b{position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#fff3c4,#f5c451 65%,#c8901d);animation:shopCoin .8s cubic-bezier(.2,.7,.3,1) both}
 @keyframes shopCoin{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}18%{opacity:1}
@@ -574,7 +643,7 @@ body.mode-clean .mode-row,body.mode-edit .mode-row{display:flex}
 <div id="edtools"><span id="edInfo"></span><button id="edTrim">修剪</button><button id="edFlip">左右翻轉</button><button id="edSell">收回</button></div>
 
 <div id="scrim"></div>
-<section id="sheet" aria-hidden="true" role="dialog" aria-labelledby="sheetTitle">
+<section id="sheet" class="arcane" aria-hidden="true" role="dialog" aria-labelledby="sheetTitle">
   <div class="grip"></div>
   <div class="sheet-head"><h2 id="sheetTitle">水族店</h2><button class="x" id="sheetClose">關閉</button></div>
   <div class="tabs" id="tabs" role="tablist"></div>
@@ -978,8 +1047,9 @@ Object.assign(SPECIES, {
 Object.assign(SPECIES, {
   candidianus:{name:'明潭吻鰕虎', kind:'fish', expansion:true, draw:'candidianus', price:300, len:54, interval:55, value:5, zone:'bottom', speed:.55, rests:true, hop:true, cond:['rocks'], tags:['台灣特有','溪流','底層','新夥伴'], traits:['俗名苦甘仔、狗甘仔，眼前有兩條紅線斜斜連到吻端和上頜','腹鰭合併成一個小吸盤，喜歡停在石頭上，有石頭才安心','公魚第一背鰭的第一根鰭條特別長，繁殖時會守在石洞裡照顧卵'], morphs:['原生褐斑','苦甘藍點'], desc:'台灣特有種，普遍住在北部、東北部及西部溪流的中上游，是台灣最常見的吻鰕虎之一。名字來自日月潭的舊名 Lake Candidius，不過牠其實不住在湖裡，只住在附近的溪流。頭大、唇厚，尾鰭基部有一塊明顯的斑，尾鰭外緣帶著黃色。'}
 });
-/* Muse's pick (2026-12-18): Candidia barbata, Taiwan-endemic dace with a blue-black band */
+/* Muse's picks: Candidia barbata (2026-12-18) and Onychostoma alticorpus (2026-12-19), Taiwan endemics */
 Object.assign(SPECIES, {
+  alticorpus:{name:'高身鯝魚', kind:'fish', expansion:true, draw:'alticorpus', price:460, len:78, interval:60, value:7, zone:'low', speed:.95, school:true, cond:['flow'], algae:.35, tags:['台灣特有','溪流','刮藻','新夥伴'], traits:['又名高身鏟頜魚、霞鮸，背部高高隆起，最高處就在背鰭前方','下頜前緣平直、帶著角質邊，像一把小鏟子，專門刮石頭上的藻','成魚側線下方泛粉紅到淡橘紅，吻部前方有一條白色縱帶；喜歡水流湍急、有巨石的河段'], morphs:['原生青綠','霞鮸粉'], desc:'台灣特有種，住在南部與東部的溪流——曾文溪、高屏溪、卑南溪、秀姑巒溪都有牠。身體高而側扁，頭小而短圓，口在下方；平常在湍急的水流裡貼著巨石，用鏟子般的下頜刮食附著藻，也吃水生昆蟲。成魚背側暗灰綠、腹側粉紅，胸鰭腹鰭臀鰭的鰭膜也帶著粉色。'},
   barbata:{name:'台灣鬚鱲', kind:'fish', expansion:true, draw:'barbata', price:280, len:62, interval:50, value:5, zone:'mid', speed:1.15, school:true, cond:['flow'], tags:['台灣特有','溪流','群游','善跳','新夥伴'], traits:['俗名一枝花、憨仔魚，體側有一條明顯的藍黑色縱帶，從鰓蓋一路到尾巴','嘴角藏著一對細小的紅色觸鬚，不仔細看還找不到','成熟公魚吻部長滿追星，下巴、肚子和胸鰭腹鰭都染成鮮紅色；貪吃又善跳，缸蓋要蓋好'], morphs:['原生縱紋','一枝花'], desc:'台灣特有種，普遍住在西部各河川的中上游和支流，喜歡低溫清澈的水，常在潭頭、潭尾和潭邊淺灘活動。身體修長側扁，側線從鰓蓋上緣往腹側彎成一道弧；雜食又貪吃，吃太好時會變得圓滾滾的。模式產地是日月潭，和明潭吻鰕虎是同鄉。'}
 });
 const EXPANSION_SPECIES = Object.keys(SPECIES).filter(k => SPECIES[k].expansion);
@@ -1006,7 +1076,8 @@ Object.assign(GENE_TXT, {
   formosania:'cloud:雲斑:D:maze, gold:鹿仔金:R:xanth, hardy:強健:D:hardy',
   spinibarbus:'swift:疾游:D:swift, gold:捲仔金:R:xanth, strong:強壯:D:strong',
   candidianus:'blue:藍點:D:blue, hardy:強健:D:hardy, swift:急流:D:swift',
-  barbata:'red:一枝花:D:red, swift:疾游:D:swift, hardy:強健:D:hardy'
+  barbata:'red:一枝花:D:red, swift:疾游:D:swift, hardy:強健:D:hardy',
+  alticorpus:'pink:霞鮸粉:D:pink, strong:強壯:D:strong, hardy:強健:D:hardy'
 });
 const DOM_LABEL = {D:'顯性', R:'隱性', I:'不完全顯性'};
 const GENES = {};
@@ -1097,7 +1168,7 @@ Object.assign(NPCS, {
     lines:['最好看的照片，是魚兒自在游泳的樣子。','先把水養清，再等魚群排好隊，快門不用急。','同一個魚缸，白天和夜晚可以拍出完全不同的故事。']},
   heteacher:{name:'何老師', role:'水草生態老師', items:['seedshrimp','asellus','fert'], coat:'#60966c', acc:'glasses', hair:'#62605b', skin:'#ebc09e',
     lines:['小小的蝦蟲，也在幫魚缸做大大的事。','水草、底棲生物和乾淨的水，缺一個都不行。','我們來做一個迷你生態教室，讓孩子看見水底的鄰居。']},
-  amu:{name:'阿沐', role:'溪流領航員', items:['hillstream','formosania','spinibarbus','candidianus','barbata','pygmycory','vitamin'], coat:'#b7824d', acc:'hat', hair:'#292725', skin:'#d9a782',
+  amu:{name:'阿沐', role:'溪流領航員', items:['hillstream','formosania','spinibarbus','candidianus','barbata','alticorpus','pygmycory','vitamin'], coat:'#b7824d', acc:'hat', hair:'#292725', skin:'#d9a782',
     lines:['出發前先確認魚吃飽了，旅途才有精神。','每次平安回來，都值得寫進探險日記。','這些魚是人工繁殖的，觀察野外生物就讓牠留在原地。']},
 });
 const NPC_KEYS = Object.keys(NPCS), ALIEN_NPCS = NPC_KEYS.filter(k => NPCS[k].alien);
@@ -1205,7 +1276,7 @@ function expeditionSites(R){
     gaoping:{name:'高屏溪・斜張橋',type:'大河匯流',mark:'gaoping',lat:R.home.lat-.21,lon:R.home.lon-.04,danger:.08,sick:.06,fc:.5,dc:.3,coinK:1.35,friends:[['opsari',4],['kuhua',3],['spinibarbus',2],['barbata',3],['mittencrab',2],['goldclam',2]],decos:['bridge','pebbles'],desc:'全長171公里、流域面積全台最大的河。荖濃溪與旗山溪都發源於玉山，隔著山平行南流，在嶺口匯流後才叫高屏溪；寬闊的礫石河床上水道分分合合，下游立著183.5公尺高、A字單塔的高屏溪斜張橋，紅色鋼纜像扇骨一樣展開。地圖位置為示意，方向朝南。',tales:['從斜張橋底下游過去，紅色的鋼纜在頭頂像一把打開的扇子。','河床好寬，水道分成好幾股又合起來，繞了好久才找到路。','在礫石灘邊遇到一隻毛蟹，螯上毛茸茸的。','抬頭看到遠遠的山，聽說這條河是從玉山來的。','在礫石灘邊看到一條捲仔躍出水面，橙紅色的胸鰭在太陽下閃了一下。','支流潭邊有一群一枝花，藍黑色的縱帶整齊地排成一列，公魚的紅肚子像一排小燈籠。'],death:'汛期的水勢太猛，被沖向出海口，沒有游回來'},
     zengwen:{name:'曾文溪・黑面琵鷺',type:'河口濕地',mark:'zengwen',lat:R.home.lat-.18,lon:R.home.lon-.13,danger:.07,sick:.05,fc:.5,dc:.3,coinK:1.3,friends:[['fiddler',5],['mudskipper',4],['spinibarbus',2],['glasseel',1]],decos:['shells','pebbles'],desc:'全長138.5公里、台灣第四長的河，發源於阿里山，上游有全台庫容最大的曾文水庫。以前常改道，被居民戲稱「青瞑蛇」；河口在台南七股一帶，冬天有黑面琵鷺來過冬，站在淺水裡左右擺動湯匙般的長嘴覓食。地圖位置為示意，方向朝西南。',tales:['看到一隻黑面琵鷺站在淺水裡，湯匙嘴左右掃來掃去，掃到小魚就吞下去。','退潮的泥灘上，招潮蟹一隻隻舉著大螯揮手。','聽說這條河以前愛改道，居民叫牠「青瞑蛇」，現在河道安分多了。','遠遠的上游有一座好大的水庫，是全台灣最大的。','在河口的淺灘邊，看到一條捲仔躍出水面。'],death:'退潮時在河口泥灘迷了路，沒有游回來'},
     lanyang:{name:'蘭陽溪・龜山島望',type:'沖積平原大河',mark:'lanyang',lat:R.home.lat+.19,lon:R.home.lon+.17,danger:.08,sick:.04,fc:.5,dc:.3,coinK:1.35,friends:[['sicyo',4],['mittencrab',3],['candidianus',3],['shibin',2],['glasseel',1]],decos:['shells','pebbles'],desc:'主流全長73公里，發源於南湖北山、思源埡口附近——埡口另一邊就是大甲溪。河水把蘭陽平原切成溪北與溪南，河口有206公頃的水鳥保護區，遠遠望得見龜山島。地圖位置為示意，方向朝東北。',tales:['站在河口往海上看，龜山島像一隻大烏龜趴在水面上，頭朝著東邊。','聽說宜蘭人分溪北和溪南，就是以這條河為界，兩邊的雨都不太一樣。','河口的沙洲上站滿水鳥，退潮時一起低頭找吃的。','在溪邊遇到一隻毛蟹，螯上毛茸茸的，秋天要順著河去海邊。','上游的思源埡口翻過去就是大甲溪，兩條河在山頂上背對背出發。'],death:'在河口沙洲漲潮時迷了路，沒有游回來'},
-    beinan:{name:'卑南溪・利吉惡地',type:'縱谷大河',mark:'beinan',lat:R.home.lat-.17,lon:R.home.lon+.19,danger:.08,sick:.04,fc:.5,dc:.3,coinK:1.35,friends:[['shibin',3],['barbata',3],['spinibarbus',2],['candidianus',2],['sicyo',2]],decos:['pebbles','rock'],desc:'全長84.35公里，發源於中央山脈卑南主峰東側，經新武呂溪出谷後在池上被海岸山脈擋住，折向南沿花東縱谷流經關山、鹿野，收納鹿野溪，再經利吉惡地，在台東市北郊注入太平洋。它是灌溉台東平原的主要河川，支流新武呂溪還有魚類保護區。地圖位置為示意，方向朝東南。',tales:['利吉惡地的灰色山丘光禿禿的，一條條雨水沖出的溝紋像月球表面。','池上和關山一帶的稻田整整齊齊，風吹過去整片變成綠色的浪。','鹿野高台那邊有熱氣球慢慢升起來，影子落在縱谷的田野上。','上游新武呂溪是魚類保護區，水清得像玻璃，石賓成群停在石頭邊。','在支流的潭邊遇到一群一枝花，藍黑色的縱帶排成一列，公魚的紅肚子好醒目。'],death:'颱風天縱谷的溪水暴漲，被沖向出海口，沒有游回來'},
+    beinan:{name:'卑南溪・利吉惡地',type:'縱谷大河',mark:'beinan',lat:R.home.lat-.17,lon:R.home.lon+.19,danger:.08,sick:.04,fc:.5,dc:.3,coinK:1.35,friends:[['shibin',3],['barbata',3],['spinibarbus',2],['candidianus',2],['sicyo',2],['alticorpus',2]],decos:['pebbles','rock'],desc:'全長84.35公里，發源於中央山脈卑南主峰東側，經新武呂溪出谷後在池上被海岸山脈擋住，折向南沿花東縱谷流經關山、鹿野，收納鹿野溪，再經利吉惡地，在台東市北郊注入太平洋。它是灌溉台東平原的主要河川，支流新武呂溪還有魚類保護區。地圖位置為示意，方向朝東南。',tales:['利吉惡地的灰色山丘光禿禿的，一條條雨水沖出的溝紋像月球表面。','池上和關山一帶的稻田整整齊齊，風吹過去整片變成綠色的浪。','鹿野高台那邊有熱氣球慢慢升起來，影子落在縱谷的田野上。','上游新武呂溪是魚類保護區，水清得像玻璃，石賓成群停在石頭邊。','在支流的潭邊遇到一群一枝花，藍黑色的縱帶排成一列，公魚的紅肚子好醒目。','急流裡的巨石邊，一隻高身鯝魚用鏟子般的下頜慢慢刮著石頭上的藻，粉紅色的肚子在水裡一閃。'],death:'颱風天縱谷的溪水暴漲，被沖向出海口，沒有游回來'},
     moonabyss:{name:'沉月深淵',type:'幻想深海',lat:R.home.lat-.14,lon:R.home.lon-.19,danger:.12,sick:.035,fc:.48,dc:.55,coinK:1.8,friends:[['moonlantern',6],['abyssribbon',3],['crystalfin',1]],decos:['moonrelic','abysscrystal','pearlcompass'],desc:'虛構的深海秘境，月光在海底裂谷凝成晶體，沉沒文明的遺物散落其間。',tales:['跟著月燈魚穿過一片幽藍光海。','在沉沒石門旁發現古老符文。','一條銀色長影從晶體峽谷游過。'],death:'在深海裂谷迷失了方向'}};
 }
 function applyRegion(r){ const R = regionData(r); if (!R) { HOME = null; SITES = {}; GEO = null; return; }
@@ -1882,6 +1953,7 @@ PAL.formosania=[{b1:'#6b5636',b2:'#c8ab72',fin:'rgba(176,148,96,.8)',rim:'rgba(2
 PAL.spinibarbus=[{b1:'#50604a',b2:'#ccd1b2',fin:'rgba(122,132,108,.8)',tail:'rgba(148,142,104,.85)',pec:'rgba(233,122,58,.9)',scale:'rgba(42,50,38,.26)',spot:'rgba(34,40,28,.6)',barbel:'rgba(96,90,70,.95)',spine:'#39412f',eyeW:'#f6f3e2',iris:'#2a2418'},{b1:'#a8842f',b2:'#f2dd9e',fin:'rgba(196,158,78,.85)',tail:'rgba(206,164,84,.9)',pec:'rgba(238,128,52,.92)',scale:'rgba(120,88,28,.28)',spot:'rgba(105,74,22,.6)',barbel:'rgba(140,108,52,.95)',spine:'#7a5c1e',eyeW:'#fff6da',iris:'#33270e'}];
 PAL.candidianus=[{b1:'#6f5a38',b2:'#d9c49a',fin:'rgba(150,124,78,.75)',dorsal:'rgba(176,116,62,.78)',tail:'rgba(190,158,96,.85)',tailEdge:'#e8c33c',saddle:'rgba(70,52,30,.34)',blue:'rgba(84,150,190,.85)',dots:10,red:'rgba(214,64,44,.95)',lip:'#c99a68',disc:'rgba(226,204,160,.9)',pec:'rgba(214,170,96,.8)',scale:'rgba(80,62,36,.25)',spot:'rgba(48,36,20,.75)',eyeW:'#f6f0dc',iris:'#241a10'},{b1:'#5d5a3c',b2:'#d3c69c',fin:'rgba(146,130,80,.75)',dorsal:'rgba(196,96,52,.82)',tail:'rgba(188,156,92,.85)',tailEdge:'#f0c93e',saddle:'rgba(62,54,30,.34)',blue:'rgba(64,156,214,.95)',dots:26,red:'rgba(220,58,40,.95)',lip:'#c79a62',disc:'rgba(228,208,164,.9)',pec:'rgba(216,172,94,.8)',scale:'rgba(72,66,36,.25)',spot:'rgba(44,38,20,.75)',eyeW:'#f6f0dc',iris:'#20180e'}];
 PAL.barbata=[{b1:'#5c5a48',b2:'#e8e6d4',fin:'rgba(196,192,160,.7)',tail:'rgba(188,184,150,.8)',band:'rgba(24,38,66,.88)',bandEdge:'rgba(70,110,150,.5)',scale:'rgba(80,80,62,.28)',pec:'rgba(214,204,168,.75)',pelvic:'rgba(214,204,168,.7)',red:'rgba(214,64,44,.95)',belly:'rgba(255,255,255,0)',tub:'rgba(255,255,255,0)',eyeW:'#f4f0dc',iris:'#1c1a14'},{b1:'#4e5548',b2:'#f2ddc4',fin:'rgba(210,170,130,.75)',tail:'rgba(200,168,128,.82)',band:'rgba(18,34,72,.92)',bandEdge:'rgba(80,130,180,.55)',scale:'rgba(70,74,58,.28)',pec:'rgba(232,74,48,.9)',pelvic:'rgba(232,74,48,.88)',red:'rgba(226,52,36,.98)',belly:'rgba(232,74,48,.42)',tub:'rgba(255,246,230,.95)',eyeW:'#f6f0dc',iris:'#1a140e'}];
+PAL.alticorpus=[{b1:'#46523e',b2:'#e9e4d2',fin:'rgba(120,126,104,.8)',tail:'rgba(104,112,92,.85)',back:'rgba(62,74,56,.92)',pink:'rgba(238,150,140,.5)',pec:'rgba(240,160,150,.8)',scale:'rgba(52,60,44,.3)',snout:'rgba(250,248,238,.9)',mouth:'rgba(70,58,44,.85)',eyeW:'#f4f0dc',iris:'#1c1a14'},{b1:'#3e4c3c',b2:'#f6d9c8',fin:'rgba(150,130,110,.82)',tail:'rgba(116,116,96,.88)',back:'rgba(54,66,50,.95)',pink:'rgba(240,120,110,.72)',pec:'rgba(244,140,128,.9)',scale:'rgba(46,56,42,.3)',snout:'rgba(252,250,242,.95)',mouth:'rgba(64,50,40,.9)',eyeW:'#f6f0dc',iris:'#181410'}];
 function palette(sp, seed, m){
   const R = rng(seed), list = PAL[sp];
   let patches = null;
@@ -3678,6 +3750,56 @@ const NEWTPL = {
     /* red-black upper iris segment */
     c.strokeStyle = P.red; c.lineWidth = Math.max(.6, L * .012);
     c.beginPath(); c.arc(L * .34, -H * .18, L * .035, -2.5, -.6); c.stroke(); },
+  alticorpus(c, P, L, ph, amp){ const w = Math.sin(ph) * amp, w2 = Math.sin(ph - 1.1) * amp, H = L * .4, b = -L * .34;
+    /* forked tail, plain grey-green like the real fish */
+    forkTail(c, b, L, w, L * .17, H * .5, P.tail);
+    c.save(); c.translate(b, 0); c.rotate(w * .35);
+    c.strokeStyle = P.scale; c.lineWidth = Math.max(.4, L * .006);
+    for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(0, i * L * .008); c.lineTo(-L * .165, i * H * .24); c.stroke(); }
+    c.restore();
+    /* dorsal fin set forward, right behind the high point of the back; no spine */
+    fin(c, [L * .17, -H * .46, L * .1, -H * 1.02 + w2 * L * .02, -L * .05, -H * .42, L * .04, -H * .5], P.fin);
+    /* short-based anal fin, pink membrane */
+    fin(c, [-L * .16, H * .34, -L * .24, H * .78, -L * .3, H * .26, -L * .24, H * .3], P.pec);
+    /* pelvic fin, pink */
+    fin(c, [L * .06, H * .46, -L * .01, H * .88, -L * .1, H * .44, -L * .02, H * .46], P.pec);
+    /* deep, high-backed body: the highest point sits just before the dorsal fin */
+    fillBody(c, L, H, .1, P); c.save(); c.clip();
+    /* dark grey-green back, fading at the lateral line */
+    c.fillStyle = P.back; c.beginPath();
+    c.moveTo(L * .42, -H * .52); c.lineTo(b - L * .01, -H * .52); c.lineTo(b - L * .01, -H * .02);
+    c.quadraticCurveTo(-L * .02, H * .14, L * .32, -H * .06);
+    c.quadraticCurveTo(L * .44, -H * .24, L * .42, -H * .52); c.fill();
+    /* pink-to-orange wash below the lateral line (stronger in the 霞鮸粉 morph) */
+    c.fillStyle = P.pink; c.beginPath();
+    c.moveTo(L * .34, H * .08); c.quadraticCurveTo(-L * .02, H * .3, b + L * .01, H * .04);
+    c.lineTo(b + L * .01, H * .52); c.lineTo(L * .3, H * .52);
+    c.quadraticCurveTo(L * .38, H * .3, L * .34, H * .08); c.fill();
+    /* medium scales */
+    c.strokeStyle = P.scale; c.lineWidth = Math.max(.4, L * .006);
+    for (let r = 0; r < 4; r++) { const y = H * (-.36 + r * .24);
+      for (let i = 0; i < 8; i++) { c.beginPath(); c.arc(L * (.24 - i * .068 - (r % 2) * .034), y, L * .042, -1.15, 1.15); c.stroke(); } }
+    /* complete lateral line, gently arched */
+    c.strokeStyle = P.scale; c.lineWidth = Math.max(.5, L * .008);
+    c.beginPath(); c.moveTo(L * .3, -H * .1); c.quadraticCurveTo(-L * .02, H * .16, b + L * .015, 0); c.stroke();
+    sheen(c, L, H); c.restore();
+    /* gill curve */
+    c.strokeStyle = P.scale; c.lineWidth = Math.max(.6, L * .01);
+    c.beginPath(); c.moveTo(L * .3, -H * .4); c.quadraticCurveTo(L * .22, 0, L * .3, H * .42); c.stroke();
+    /* pectoral fin, pink membrane */
+    c.save(); c.translate(L * .2, H * .18); c.rotate(.55 + Math.sin(ph * 1.6) * .3);
+    c.fillStyle = P.pec; c.beginPath(); c.ellipse(-L * .07 * PK, 0, L * .095 * PK, L * .034 * PK, 0, 0, TAU); c.fill();
+    c.strokeStyle = P.scale; c.lineWidth = Math.max(.4, L * .006);
+    for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(0, 0); c.lineTo(-L * .15 * PK, i * L * .016 * PK); c.stroke(); }
+    c.restore();
+    /* white longitudinal band on the front of the snout */
+    c.strokeStyle = P.snout; c.lineWidth = Math.max(.8, L * .016); c.lineCap = 'round';
+    c.beginPath(); c.moveTo(L * .485, -H * .02); c.quadraticCurveTo(L * .44, -H * .14, L * .395, -H * .2); c.stroke();
+    /* inferior mouth: the straight, shovel-like lower jaw it scrapes algae with */
+    c.strokeStyle = P.mouth; c.lineWidth = Math.max(.7, L * .012);
+    c.beginPath(); c.moveTo(L * .478, H * .15); c.lineTo(L * .405, H * .21); c.stroke();
+    /* small eye, wide-set */
+    eye(c, L * .35, -H * .16, L * .03, P); },
   flounder(c, P, L, ph){ const H = L * .24, und = ph * 1.6;
     c.fillStyle = P.fin; c.beginPath(); c.moveTo(-L * .38, 0); c.lineTo(-L * .55, -H * .5); c.quadraticCurveTo(-L * .6, 0, -L * .55, H * .5); c.closePath(); c.fill();
     c.beginPath(); for (let i = 0; i <= 44; i++) { const a = i / 44 * TAU, rr = 1 + .07 * Math.sin(a * 11 + und); const x = Math.cos(a) * L * .45 * rr, y = Math.sin(a) * H * .72 * rr; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.fill();
@@ -5553,7 +5675,7 @@ const EXT = {guppy:[1.5,.75,.18], neon:[1.12,.45,.05], zebra:[1.25,.55,.08], pla
   bamboo:[1.5,.75,-.2,.13], assassin:[1.1,.9,-.1,.38], clam:[1.1,.6,0,.12], pestsnail:[1.1,.85,-.1,.38], nymph:[1.3,.6,0,.05],
   cavefish:[1.12,.55,.05], bichir:[1.15,.45,.05], archer:[1.12,.8,.05], tigerfish:[1.12,.95,.05], eel:[1.12,.4,0], piranha:[1.12,.8,.05], prawn:[1.8,.75,-.35,.13], feeder:[1.12,.55,.05],
   ghost:[1.5,.75,-.2,.13], cherry:[1.5,.75,-.2,.13], amano:[1.5,.75,-.2,.13], crystal:[1.5,.75,-.2,.13], apple:[1.1,.85,-.1,.38], nerite:[1.1,.8,-.1,.35], horned:[1.1,.9,-.1,.38], moonjelly:[.75,1.15,0,-.22], paradise:[1.2,1.1,.06,-.1], bitterling:[1.12,.85,.05], sawacrab:[1.3,.7,0,.15], loong:[1.22,.5,.05,-.02]};
-Object.assign(EXT, {sakuratetra:EXT.neon, lavendertetra:EXT.neon, formosania:[1.18,.85,.02], spinibarbus:[1.24,.72,.02], candidianus:[1.22,.82,.02,-.04], barbata:[1.26,.78,.02]});
+Object.assign(EXT, {sakuratetra:EXT.neon, lavendertetra:EXT.neon, formosania:[1.18,.85,.02], spinibarbus:[1.24,.72,.02], candidianus:[1.22,.82,.02,-.04], barbata:[1.26,.78,.02], alticorpus:[1.24,.95,.04]});
 Object.assign(EXT,{blacktipshark:[1.2,.65,.03,0],tigershark:[1.2,.65,.03,0],blueshark:[1.2,.65,.03,0],whiteshark:[1.2,.68,.03,0],hammerhead:[1.2,.68,.03,0],goblinshark:[1.35,.65,-.03,0],octopus:[1.5,1.25,0,-.1],remora:[1.15,.4,.03,0]});
 Object.assign(EXT, {moonlantern:EXT.neon, abyssribbon:EXT.eel, crystalfin:EXT.diamondtetra});
 
@@ -7812,6 +7934,13 @@ STORY.amu5 = {npc:'amu', fac:'cons', after:'amu4', title:'埡口另一邊的河'
     {label:'畫龜山島望海', cost:0, rep:{cons:10}, after:'阿沐在卡片上畫了扇形的平原、彎彎的河，還有海上一隻趴著的大烏龜。旁邊寫：「埡口另一邊的河，走到海，就看見龜了。」'},
     {label:'邀小安去礁溪泡湯（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小安回來時臉紅紅的，頭髮還濕濕的，手裡抱著一顆柚子：「水豚借我的！牠說冬天泡湯頭上要放這個，才算完整。」阿沐笑著把柚子畫進明信片的角落。'}],
    rw:{coins:300}, endText:'後來明信片架上的六張卡片排得整整齊齊，繩子的最尾端，又夾上了一張新的空白卡片。阿沐說：「台灣的河還沒走完。下一條，慢慢來，我們還有時間。」'}]};
+STORY.amu6 = {npc:'amu', fac:'cons', after:'amu5', title:'縱谷裡的河', doneText:'第七張明信片上，稻田旁邊站著一隻白鷺', ch:[
+  {name:'被山擋住的河', say:'「明信片架尾端那張空白卡片，這次我們往東南走——卑南溪。全長84.35公里，從中央山脈卑南主峰東側下來，經新武呂溪出谷，本來想往東入海，卻在池上被海岸山脈擋住，只好折向南，沿著花東縱谷經過關山、鹿野，再繞過利吉惡地，在台東入海。上游的新武呂溪是魚類保護區，水清得像玻璃。派夥伴去利吉惡地那一段看看，平安回來就好。」', goal:'派魚去「卑南溪・利吉惡地」探險並平安回來', type:'check', prog:() => [riverDone('beinan') ? 1 : 0, 1], rw:{coins:300, rep:{cons:10}}, after:'夥伴回來時，身上沾著惡地的灰色細土。阿沐在日記裡畫了一條先往東、又折向南的河：「被山擋住不是走錯路，縱谷的稻田，都是它改道以後慢慢養大的。」'},
+  {name:'稻田裡的白鷺', say:'「池上和關山的稻田整整齊齊，風吹過去整片變成綠色的浪，田裡常站著白鷺，一動也不動地等小魚。你缸裡那座木雕白鷺，站在水邊的樣子就跟田裡的一模一樣。把牠擺好吧，讓縱谷的風也吹進缸裡。」', goal:'魚缸裡擺著「木雕白鷺」（造景商店有賣）', type:'check', prog:() => [state.deco.some(dc => dc.k === 'heronfloat') ? 1 : 0, 1], rw:{coins:250, rep:{cons:5}}, after:'木雕白鷺站在缸裡，幾隻小魚在牠腳邊繞來繞去，一點也不怕。阿沐笑著說：「真的白鷺站著是為了吃飯，木頭的站著，是為了讓大家安心。」'},
+  {name:'第七張明信片', say:'「河走完了，白鷺也站好了。空白的卡片還夾在明信片架上——淡水河、濁水溪、秀姑巒溪、高屏溪、曾文溪、蘭陽溪，現在要多一條卑南溪了。這一張，你想怎麼畫呢？」', goal:'做出選擇', type:'choice', choices:[
+    {label:'畫稻田與白鷺', cost:0, rep:{cons:10}, after:'阿沐在卡片上畫了整齊的稻田格、灰色惡地的溝紋，還有田邊一隻小小的白鷺。旁邊寫：「被山擋住的河，養大了整片縱谷。」'},
+    {label:'邀小澄去鹿野看熱氣球（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小澄從鹿野高台回來，相機裡全是慢慢升起來的熱氣球，影子落在縱谷的田野上。她說：「河在下面彎來彎去，從天上看，像一條慢慢走的路。」阿沐把一顆小小的熱氣球畫進明信片的角落。'}],
+   rw:{coins:300}, endText:'後來明信片架上的七張卡片排得整整齊齊，繩子的最尾端，又夾上了一張新的空白卡片。阿沐說：「台灣的河還沒走完。下一條，慢慢來，我們還有時間。」'}]};
 const storyLocked = k => !!STORY[k].fac && repOf(STORY[k].fac) <= -30;
 function storyRewardBlock(k, outgoing){ const Q = STORY[k], s = storyState(k); if (s.done || !Q.unlock || s.ch !== Q.ch.length - 1) return '';
   const [sp, n] = Q.unlock, S = SPECIES[sp], sameKind = outgoing && SPECIES[outgoing.sp].kind === S.kind ? 1 : 0;
@@ -8831,7 +8960,7 @@ Object.assign(TEMP, {pencil:[24,29], badis:[20,28], kuhli:[24,30], anabas:[22,33
 Object.assign(TEMP, {ayu:[10,26], backswim:[16,33], mittencrab:[8,28], glasseel:[8,28], japeel:[8,30]});
 Object.assign(TEMP, {celestialdanio:[20,26], kubotai:[22,28], espei:[23,28], silvertip:[22,28], blackneon:[22,28], serpae:[22,28], threadfin:[24,29], forktail:[24,29],
   honeygourami:[23,29], pygmycory:[22,27], peacockgoby:[22,28], hillstream:[20,26], vampirefan:[23,29], pompomcrab:[22,28], malaysiansnail:[18,30], spixisnail:[20,28], seedshrimp:[15,28], asellus:[12,25]});
-Object.assign(TEMP, {sakuratetra:[20,27], lavendertetra:[21,28], formosania:[15,26], spinibarbus:[16,29], candidianus:[14,28], barbata:[12,27]});
+Object.assign(TEMP, {sakuratetra:[20,27], lavendertetra:[21,28], formosania:[15,26], spinibarbus:[16,29], candidianus:[14,28], barbata:[12,27], alticorpus:[14,28]});
 function tempRange(k){ const S = SPECIES[k]; if (!S || S.alien || S.myth || S.pest || k === 'feeder') return null; if (TEMP[k]) return TEMP[k]; if (S.kind === 'inv') return [15, 30];
   if (S.wild || (S.tags || []).some(t => t.includes('原生'))) return [12, 31]; return [22, 30]; }
 function ambientTemp(now){ const d = new Date(now), lat = HOME ? HOME.lat : 24, al = Math.abs(lat), doy = (d - new Date(d.getFullYear(), 0, 1)) / 864e5;
@@ -10292,6 +10421,62 @@ function renderAfterShop(v){ const list = npcAfter(v.npc), N = NPCS[v.npc]; if (
       const btn = mk('button', 'buy'); if (got >= 1) { btn.textContent = '賣完了'; btn.disabled = true; } else if (state.deco.length >= MAXDECO) { btn.textContent = '放不下了'; btn.disabled = true; } else { btn.innerHTML = coinSvg + D.price.toLocaleString('zh-TW'); btn.disabled = state.coins < D.price; btn.setAttribute('aria-label', '用 ' + D.price + ' 金幣跟' + N.name + '買' + D.name); }
       btn.addEventListener('click', () => buyNpcItem(k)); row.append(cnv, info, btn); sheetBody.appendChild(row); continue; }
     if (SPECIES[k]) npcSpeciesRow(v, k); } }
+
+/* Goods grid + detail pane (reference-shop structure): cells carry icon,
+   owned badge and price; tapping a cell fills the sticky detail pane and
+   moves that row's real buy button into it, so prices/logic stay untouched. */
+let shopSel = '';
+function shopGridify(){
+  const rows = [...sheetBody.querySelectorAll(':scope > .item, :scope > .pack')];
+  if (!rows.length) return;
+  const detail = mk('div', 'shopdetail');
+  detail.innerHTML = '<div class="dthumb"></div><div class="dinfo"></div>';
+  const wallet = sheetBody.querySelector(':scope > .wallet');
+  if (wallet && wallet.nextSibling) sheetBody.insertBefore(detail, wallet.nextSibling); else sheetBody.prepend(detail);
+  let grid = null, idx = 0;
+  for (const el of [...sheetBody.children]) {
+    if (el.classList && (el.classList.contains('item') || el.classList.contains('pack'))) {
+      if (!grid) { grid = mk('div', 'shopgrid'); sheetBody.insertBefore(grid, el); }
+      grid.appendChild(el);
+    } else if (el !== detail) grid = null;
+  }
+  const dthumb = detail.querySelector('.dthumb'), dinfo = detail.querySelector('.dinfo');
+  let cur = null;
+  const select = row => {
+    if (cur && cur !== row) { const b = detail.querySelector('.buy'); if (b) cur.appendChild(b); cur.classList.remove('sel'); }
+    cur = row; row.classList.add('sel'); shopSel = row.dataset.gname || '';
+    const src = row.querySelector('canvas'), big = document.createElement('canvas');
+    big.width = src.width * 2; big.height = src.height * 2;
+    if (src.width === src.height) big.className = 'sq';
+    big.getContext('2d').drawImage(src, 0, 0, big.width, big.height);
+    dthumb.replaceChildren(big);
+    const badge = row.querySelector('.ownbadge');
+    if (badge) dthumb.appendChild(badge.cloneNode(true));
+    const info = row.querySelector('.cinfo').cloneNode(true); info.classList.remove('cinfo');
+    const dbuy = mk('div', 'dbuy');
+    if (badge) dbuy.appendChild(mk('span', 'downed', '持有：' + badge.textContent.replace('×', '')));
+    const btn = row.querySelector('.buy'); if (btn) dbuy.appendChild(btn);
+    info.appendChild(dbuy); dinfo.replaceChildren(info);
+  };
+  for (const row of rows) {
+    row.classList.add('cell'); row.setAttribute('role', 'button'); row.tabIndex = 0;
+    row.style.setProperty('--d', Math.min(idx, 24) * 28 + 'ms'); idx++;
+    const info = row.children[1]; info.classList.add('cinfo');
+    const h3 = info.querySelector('h3');
+    const name = h3 && h3.firstChild ? h3.firstChild.textContent.trim() : '';
+    row.dataset.gname = name;
+    const btn = row.querySelector('.buy');
+    const price = mk('div', 'cprice');
+    if (btn && /\d/.test(btn.textContent)) price.innerHTML = coinSvg + btn.textContent.trim();
+    else { price.classList.add('dim'); price.textContent = btn ? btn.textContent.trim() : ''; }
+    row.append(mk('div', 'cname', name), price);
+    row.setAttribute('aria-label', name + (btn ? '・' + btn.textContent.trim() : ''));
+    row.addEventListener('click', e => { if (!e.target.closest('.buy')) select(row); });
+    row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(row); } });
+  }
+  select(rows.find(r => r.dataset.gname === shopSel) || rows[0]);
+  if (wallet) sheetBody.appendChild(wallet);
+}
 function renderShop(){
   $('#sheetTitle').textContent = '水族店';
   const visitor = currentVisitor(); if (shopTab === 'today' || (shopTab === 'visit' && !visitor)) shopTab = 'fish';
@@ -10307,8 +10492,8 @@ function renderShop(){
   if (shopTab === 'visit') { renderVisit(visitor); sheetBody.scrollTop = keep; return; }
   if (shopTab === 'trade') { renderTrade(); sheetBody.scrollTop = keep; return; }
   if (shopTab === 'gear') { renderGear(); sheetBody.scrollTop = keep; return; }
-  if (shopTab === 'plant') { renderPlantShop(); sheetBody.scrollTop = keep; return; }
-  if (shopTab === 'deco') { renderDecoShop(); sheetBody.scrollTop = keep; return; }
+  if (shopTab === 'plant') { renderPlantShop(); shopGridify(); sheetBody.scrollTop = keep; return; }
+  if (shopTab === 'deco') { renderDecoShop(); shopGridify(); sheetBody.scrollTop = keep; return; }
   if (shopTab === 'inv') { sheetBody.appendChild(feederRow(5, 30, '', () => buyFeeder(5, 30), false)); sheetBody.appendChild(itemRow('med1', 120, '現在有 ' + state.items.med + ' 瓶', buyMed, false)); }
   if (shopTab === 'pack') {
     for (const [k, pk] of Object.entries(PACKS)) {
@@ -10320,7 +10505,7 @@ function renderShop(){
       row.append(cnv, info, btn); sheetBody.appendChild(row);
     }
     const p = mk('p', 'foot'); p.textContent = '神秘魚種只能從禮包抽到：' + MYSTERY.map(k => SPECIES[k].name).join('、') + '。禮包裡的魚不受每日進貨限制。不管抽哪一種禮包，連續 ' + PITY + ' 次沒抽到神秘魚種，下一次一定會中。繁殖秘方會在下一窩寶寶自動使用。拉霸三連是傳說或神秘魚種、兩連是對應的獎勵，機率與保底和以前一樣。'; sheetBody.appendChild(p);
-    sheetBody.scrollTop = keep; return;
+    shopGridify(); sheetBody.scrollTop = keep; return;
   }
   rendered.stock = dailyStock().key;
   const kind = shopTab === 'fish' ? 'fish' : 'inv';
@@ -10358,7 +10543,7 @@ function renderShop(){
   }
   { const rot = shopTab === 'fish' ? ROT_FISH : ROT_INV;
     sheetBody.appendChild(mk('p', 'foot', '常駐款天天都有；另外 ' + rot.length + ' 種' + (shopTab === 'fish' ? '魚' : '小生物') + '每天輪流進貨，出現在上面的「今日輪賣」，其中一種打 8 折，午夜換一批。季節限定的夥伴也會出現在這裡。')); }
-  sheetBody.scrollTop = keep;
+  shopGridify(); sheetBody.scrollTop = keep;
 }
 function pickName(sp, pers, extraUsed){
   const S = SPECIES[sp] || {}, species = S.name || '小魚';
@@ -11192,7 +11377,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.18.8', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.19.3', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
