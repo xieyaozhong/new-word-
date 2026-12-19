@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.19.10">
+<meta name="application-version" content="2026.12.19.11">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -8209,6 +8209,13 @@ STORY.amu6 = {npc:'amu', fac:'cons', after:'amu5', title:'縱谷裡的河', done
     {label:'畫稻田與白鷺', cost:0, rep:{cons:10}, after:'阿沐在卡片上畫了整齊的稻田格、灰色惡地的溝紋，還有田邊一隻小小的白鷺。旁邊寫：「被山擋住的河，養大了整片縱谷。」'},
     {label:'邀小澄去鹿野看熱氣球（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小澄從鹿野高台回來，相機裡全是慢慢升起來的熱氣球，影子落在縱谷的田野上。她說：「河在下面彎來彎去，從天上看，像一條慢慢走的路。」阿沐把一顆小小的熱氣球畫進明信片的角落。'}],
    rw:{coins:300}, endText:'後來明信片架上的七張卡片排得整整齊齊，繩子的最尾端，又夾上了一張新的空白卡片。阿沐說：「台灣的河還沒走完。下一條，慢慢來，我們還有時間。」'}]};
+STORY.amu7 = {npc:'amu', fac:'cons', after:'amu6', title:'大理岩的書頁', doneText:'第八張明信片上，峽谷像一本翻開的書', ch:[
+  {name:'河把山翻開', say:'「明信片架尾端那張空白卡片，這次我們往東走一條短短的河——立霧溪。全長約55公里，從合歡山和奇萊北峰之間三千公尺以上的高山下來，從天祥到錦文橋，切出落差超過一千公尺的太魯閣大理岩峽谷。支流砂卡礑溪又叫『神秘谷』，水是藍綠色的，日本瓢鰭鰕虎貼著石頭，一點一點逆流往上爬。峽谷裡落石和急流都有，出發前吃飽，慢慢看，平安回來就好。」', goal:'派魚去「立霧溪・太魯閣峽谷」探險並平安回來', type:'check', prog:() => [riverDone('liwu') ? 1 : 0, 1], rw:{coins:300, rep:{cons:10}}, after:'夥伴回來時，鰭邊還沾著大理岩的灰白細粉。阿沐在日記裡畫了兩面高高的崖壁，中間夾著一條藍綠色的河：「岩紋一層一層的，像被河水翻開的書頁。河寫了幾百萬年，我們只讀到這一頁。」'},
+  {name:'峽谷裡的門', say:'「燕子口的峭壁上有好多小洞，燕子在峽谷裡飛來飛去；長春祠那邊，還有一道瀑布從山壁上垂下來。你缸裡那座潮蝕石門，青灰色的岩面帶著細細白紋，中間一個拱洞，像峽谷裡留給水走的門。把石門擺好吧，讓魚兒也從峽谷的門裡游進游出。」', goal:'魚缸裡擺著「潮蝕石門」（造景商店有賣）', type:'check', prog:() => [state.deco.some(dc => dc.k === 'tidearch') ? 1 : 0, 1], rw:{coins:250, rep:{cons:5}}, after:'一隻小魚從石門的拱洞裡慢慢穿過去，又從另一邊繞回來，好像在讀同一頁書。阿沐小聲說：「你看，門不用關。河走過去，故事就翻頁了。」'},
+  {name:'第八張明信片', say:'「河走完了，石門也站好了。空白的卡片還夾在明信片架上——淡水河、濁水溪、秀姑巒溪、高屏溪、曾文溪、蘭陽溪、卑南溪，現在要多一條立霧溪了。這一張，你想怎麼畫呢？」', goal:'做出選擇', type:'choice', choices:[
+    {label:'畫峽谷與藍綠色的河', cost:0, rep:{cons:10}, after:'阿沐在卡片上畫了兩面大理岩崖壁、崖邊的長春祠和一道小瀑布，河水藍綠藍綠的，清得看得見底下的石頭。旁邊寫：「河把山翻開，慢慢讀，也會讀到海。」'},
+    {label:'邀小安去砂卡礑溪走神秘谷（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小安沿著砂卡礑溪的步道走回來，鞋子沾著溪邊的細沙：「水好藍！石頭上有一群小魚，貼著石頭往上爬，爬得比我還認真。」阿沐笑著把一群小小的鰕虎畫進明信片的角落。'}],
+   rw:{coins:300}, endText:'後來明信片架上的八張卡片排得整整齊齊，繩子的最尾端，又夾上了一張新的空白卡片。阿沐說：「台灣的河還沒走完。下一條，慢慢來，我們還有時間。」'}]};
 const storyLocked = k => !!STORY[k].fac && repOf(STORY[k].fac) <= -30;
 function storyRewardBlock(k, outgoing){ const Q = STORY[k], s = storyState(k); if (s.done || !Q.unlock || s.ch !== Q.ch.length - 1) return '';
   const [sp, n] = Q.unlock, S = SPECIES[sp], sameKind = outgoing && SPECIES[outgoing.sp].kind === S.kind ? 1 : 0;
@@ -12022,7 +12029,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.19.10', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.19.11', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
