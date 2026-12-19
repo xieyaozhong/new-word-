@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.19.11">
+<meta name="application-version" content="2026.12.19.12">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1118,6 +1118,10 @@ Object.assign(SPECIES, {
   alticorpus:{name:'高身鯝魚', kind:'fish', expansion:true, draw:'alticorpus', price:460, len:78, interval:60, value:7, zone:'low', speed:.95, school:true, cond:['flow'], algae:.35, tags:['台灣特有','溪流','刮藻','新夥伴'], traits:['又名高身鏟頜魚、霞鮸，背部高高隆起，最高處就在背鰭前方','下頜前緣平直、帶著角質邊，像一把小鏟子，專門刮石頭上的藻','成魚側線下方泛粉紅到淡橘紅，吻部前方有一條白色縱帶；喜歡水流湍急、有巨石的河段'], morphs:['原生青綠','霞鮸粉'], desc:'台灣特有種，住在南部與東部的溪流——曾文溪、高屏溪、卑南溪、秀姑巒溪都有牠。身體高而側扁，頭小而短圓，口在下方；平常在湍急的水流裡貼著巨石，用鏟子般的下頜刮食附著藻，也吃水生昆蟲。成魚背側暗灰綠、腹側粉紅，胸鰭腹鰭臀鰭的鰭膜也帶著粉色。'},
   barbata:{name:'台灣鬚鱲', kind:'fish', expansion:true, draw:'barbata', price:280, len:62, interval:50, value:5, zone:'mid', speed:1.15, school:true, cond:['flow'], tags:['台灣特有','溪流','群游','善跳','新夥伴'], traits:['俗名一枝花、憨仔魚，體側有一條明顯的藍黑色縱帶，從鰓蓋一路到尾巴','嘴角藏著一對細小的紅色觸鬚，不仔細看還找不到','成熟公魚吻部長滿追星，下巴、肚子和胸鰭腹鰭都染成鮮紅色；貪吃又善跳，缸蓋要蓋好'], morphs:['原生縱紋','一枝花'], desc:'台灣特有種，普遍住在西部各河川的中上游和支流，喜歡低溫清澈的水，常在潭頭、潭尾和潭邊淺灘活動。身體修長側扁，側線從鰓蓋上緣往腹側彎成一道弧；雜食又貪吃，吃太好時會變得圓滾滾的。模式產地是日月潭，和明潭吻鰕虎是同鄉。'}
 });
+/* Muse's pick (2026-12-19 evening): Aphyocypris kikuchii, eastern-Taiwan endemic minnow */
+Object.assign(SPECIES, {
+  kikuchii:{name:'菊池氏細鯽', kind:'fish', expansion:true, draw:'kikuchii', price:240, len:54, interval:50, value:4, zone:'top', speed:1.1, school:true, cond:['hide'], tags:['台灣特有','群游','善跳','新夥伴'], traits:['俗名散魚仔、瘦魚，成魚體側有一條灰藍色縱線，從眼後一路到尾鰭基部','口朝上、下頜略突出，專門撿掉落水面的昆蟲，也吃藻；沒有觸鬚','性活潑又善跳躍，缸蓋要蓋好；喜歡水流緩、水草茂盛的水域，有躲藏處才安心'], morphs:['原生黃綠','藍線'], desc:'台灣特有種，分布在東部——宜蘭東澳溪以南到屏東港口溪，立霧溪、花蓮溪、秀姑巒溪、卑南溪都有牠。身體細長側扁，背部微黃綠、腹部灰白，各鰭微黃帶白；側線不完整，只延伸到腹鰭基部上方。喜歡緩流的河渠、池沼和稻田水圳，尤其愛水草繁生的地方，成群在近水面活動。'}
+});
 const EXPANSION_SPECIES = Object.keys(SPECIES).filter(k => SPECIES[k].expansion);
 Object.assign(GENE_TXT, {
   celestialdanio:'galaxy:密星:D:galaxy, red:火鰭:R:red', kubotai:'green:翠綠:R:green, swift:疾游:D:swift', espei:'gold:金鑽:R:xanth, long:長鰭:R:longfin',
@@ -1143,7 +1147,8 @@ Object.assign(GENE_TXT, {
   spinibarbus:'swift:疾游:D:swift, gold:捲仔金:R:xanth, strong:強壯:D:strong',
   candidianus:'blue:藍點:D:blue, hardy:強健:D:hardy, swift:急流:D:swift',
   barbata:'red:一枝花:D:red, swift:疾游:D:swift, hardy:強健:D:hardy',
-  alticorpus:'pink:霞鮸粉:D:pink, strong:強壯:D:strong, hardy:強健:D:hardy'
+  alticorpus:'pink:霞鮸粉:D:pink, strong:強壯:D:strong, hardy:強健:D:hardy',
+  kikuchii:'blue:藍線:D:blue, swift:疾游:D:swift, hardy:強健:D:hardy'
 });
 const DOM_LABEL = {D:'顯性', R:'隱性', I:'不完全顯性'};
 const GENES = {};
@@ -1234,7 +1239,7 @@ Object.assign(NPCS, {
     lines:['最好看的照片，是魚兒自在游泳的樣子。','先把水養清，再等魚群排好隊，快門不用急。','同一個魚缸，白天和夜晚可以拍出完全不同的故事。']},
   heteacher:{name:'何老師', role:'水草生態老師', items:['seedshrimp','asellus','fert'], coat:'#60966c', acc:'glasses', hair:'#62605b', skin:'#ebc09e',
     lines:['小小的蝦蟲，也在幫魚缸做大大的事。','水草、底棲生物和乾淨的水，缺一個都不行。','我們來做一個迷你生態教室，讓孩子看見水底的鄰居。']},
-  amu:{name:'阿沐', role:'溪流領航員', items:['hillstream','formosania','spinibarbus','candidianus','barbata','alticorpus','pygmycory','vitamin'], coat:'#b7824d', acc:'hat', hair:'#292725', skin:'#d9a782',
+  amu:{name:'阿沐', role:'溪流領航員', items:['hillstream','formosania','spinibarbus','candidianus','barbata','alticorpus','kikuchii','pygmycory','vitamin'], coat:'#b7824d', acc:'hat', hair:'#292725', skin:'#d9a782',
     lines:['出發前先確認魚吃飽了，旅途才有精神。','每次平安回來，都值得寫進探險日記。','這些魚是人工繁殖的，觀察野外生物就讓牠留在原地。']},
 });
 const NPC_KEYS = Object.keys(NPCS), ALIEN_NPCS = NPC_KEYS.filter(k => NPCS[k].alien);
@@ -1343,7 +1348,7 @@ function expeditionSites(R){
     zengwen:{name:'曾文溪・黑面琵鷺',type:'河口濕地',mark:'zengwen',lat:R.home.lat-.18,lon:R.home.lon-.13,danger:.07,sick:.05,fc:.5,dc:.3,coinK:1.3,friends:[['fiddler',5],['mudskipper',4],['spinibarbus',2],['glasseel',1]],decos:['shells','pebbles'],desc:'全長138.5公里、台灣第四長的河，發源於阿里山，上游有全台庫容最大的曾文水庫。以前常改道，被居民戲稱「青瞑蛇」；河口在台南七股一帶，冬天有黑面琵鷺來過冬，站在淺水裡左右擺動湯匙般的長嘴覓食。地圖位置為示意，方向朝西南。',tales:['看到一隻黑面琵鷺站在淺水裡，湯匙嘴左右掃來掃去，掃到小魚就吞下去。','退潮的泥灘上，招潮蟹一隻隻舉著大螯揮手。','聽說這條河以前愛改道，居民叫牠「青瞑蛇」，現在河道安分多了。','遠遠的上游有一座好大的水庫，是全台灣最大的。','在河口的淺灘邊，看到一條捲仔躍出水面。'],death:'退潮時在河口泥灘迷了路，沒有游回來'},
     lanyang:{name:'蘭陽溪・龜山島望',type:'沖積平原大河',mark:'lanyang',lat:R.home.lat+.19,lon:R.home.lon+.17,danger:.08,sick:.04,fc:.5,dc:.3,coinK:1.35,friends:[['sicyo',4],['mittencrab',3],['candidianus',3],['shibin',2],['glasseel',1]],decos:['shells','pebbles'],desc:'主流全長73公里，發源於南湖北山、思源埡口附近——埡口另一邊就是大甲溪。河水把蘭陽平原切成溪北與溪南，河口有206公頃的水鳥保護區，遠遠望得見龜山島。地圖位置為示意，方向朝東北。',tales:['站在河口往海上看，龜山島像一隻大烏龜趴在水面上，頭朝著東邊。','聽說宜蘭人分溪北和溪南，就是以這條河為界，兩邊的雨都不太一樣。','河口的沙洲上站滿水鳥，退潮時一起低頭找吃的。','在溪邊遇到一隻毛蟹，螯上毛茸茸的，秋天要順著河去海邊。','上游的思源埡口翻過去就是大甲溪，兩條河在山頂上背對背出發。'],death:'在河口沙洲漲潮時迷了路，沒有游回來'},
     beinan:{name:'卑南溪・利吉惡地',type:'縱谷大河',mark:'beinan',lat:R.home.lat-.17,lon:R.home.lon+.19,danger:.08,sick:.04,fc:.5,dc:.3,coinK:1.35,friends:[['shibin',3],['barbata',3],['spinibarbus',2],['candidianus',2],['sicyo',2],['alticorpus',2]],decos:['pebbles','rock'],desc:'全長84.35公里，發源於中央山脈卑南主峰東側，經新武呂溪出谷後在池上被海岸山脈擋住，折向南沿花東縱谷流經關山、鹿野，收納鹿野溪，再經利吉惡地，在台東市北郊注入太平洋。它是灌溉台東平原的主要河川，支流新武呂溪還有魚類保護區。地圖位置為示意，方向朝東南。',tales:['利吉惡地的灰色山丘光禿禿的，一條條雨水沖出的溝紋像月球表面。','池上和關山一帶的稻田整整齊齊，風吹過去整片變成綠色的浪。','鹿野高台那邊有熱氣球慢慢升起來，影子落在縱谷的田野上。','上游新武呂溪是魚類保護區，水清得像玻璃，石賓成群停在石頭邊。','在支流的潭邊遇到一群一枝花，藍黑色的縱帶排成一列，公魚的紅肚子好醒目。','急流裡的巨石邊，一隻高身鯝魚用鏟子般的下頜慢慢刮著石頭上的藻，粉紅色的肚子在水裡一閃。'],death:'颱風天縱谷的溪水暴漲，被沖向出海口，沒有游回來'},
-    liwu:{name:'立霧溪・太魯閣峽谷',type:'大理岩峽谷',mark:'liwu',lat:R.home.lat+.07,lon:R.home.lon+.20,danger:.09,sick:.03,fc:.5,dc:.3,coinK:1.4,friends:[['sicyo',4],['kuhua',2],['amano',2],['marbled',1]],decos:['rock','pebbles'],desc:'全長約55公里，發源於中央山脈合歡山與奇萊北峰之間、海拔3000公尺以上的高山，從天祥到錦文橋切出落差超過一千公尺的太魯閣大理岩峽谷。支流砂卡礑溪又叫「神秘谷」，水色藍綠、洄游生物豐富；主流經太魯閣大橋後注入太平洋，河口一帶古時候還曾經產砂金。地圖位置為示意，方向朝東。',tales:['峽谷兩邊的大理岩壁好高，岩紋一層一層的，像被河水翻開的書頁。','在砂卡礑溪的淺瀨邊，看到一群日本瓢鰭鰕虎貼著石頭，一點一點逆流往上爬。','長春祠那邊有一道瀑布從山壁上垂下來，水花落在溪裡好涼。','燕子口的峭壁上有好多小洞，燕子在峽谷裡飛來飛去。','聽說這條河的河口以前有砂金，幾百年前就有人來這裡找金子。','溪水藍綠藍綠的，清得看得見底下的石頭和自己的影子。'],death:'峽谷裡落石和急流一起來，被沖向出海口，沒有游回來'},
+    liwu:{name:'立霧溪・太魯閣峽谷',type:'大理岩峽谷',mark:'liwu',lat:R.home.lat+.07,lon:R.home.lon+.20,danger:.09,sick:.03,fc:.5,dc:.3,coinK:1.4,friends:[['sicyo',4],['kuhua',2],['amano',2],['kikuchii',2],['marbled',1]],decos:['rock','pebbles'],desc:'全長約55公里，發源於中央山脈合歡山與奇萊北峰之間、海拔3000公尺以上的高山，從天祥到錦文橋切出落差超過一千公尺的太魯閣大理岩峽谷。支流砂卡礑溪又叫「神秘谷」，水色藍綠、洄游生物豐富；主流經太魯閣大橋後注入太平洋，河口一帶古時候還曾經產砂金。地圖位置為示意，方向朝東。',tales:['峽谷兩邊的大理岩壁好高，岩紋一層一層的，像被河水翻開的書頁。','在砂卡礑溪的淺瀨邊，看到一群日本瓢鰭鰕虎貼著石頭，一點一點逆流往上爬。','長春祠那邊有一道瀑布從山壁上垂下來，水花落在溪裡好涼。','燕子口的峭壁上有好多小洞，燕子在峽谷裡飛來飛去。','聽說這條河的河口以前有砂金，幾百年前就有人來這裡找金子。','溪水藍綠藍綠的，清得看得見底下的石頭和自己的影子。','在支流緩水的水草邊，遇到一群菊池氏細鯽貼著水面，灰藍色的縱線一閃一閃，正撿著掉下來的蟲子。'],death:'峽谷裡落石和急流一起來，被沖向出海口，沒有游回來'},
     moonabyss:{name:'沉月深淵',type:'幻想深海',lat:R.home.lat-.14,lon:R.home.lon-.19,danger:.12,sick:.035,fc:.48,dc:.55,coinK:1.8,friends:[['moonlantern',6],['abyssribbon',3],['crystalfin',1]],decos:['moonrelic','abysscrystal','pearlcompass'],desc:'虛構的深海秘境，月光在海底裂谷凝成晶體，沉沒文明的遺物散落其間。',tales:['跟著月燈魚穿過一片幽藍光海。','在沉沒石門旁發現古老符文。','一條銀色長影從晶體峽谷游過。'],death:'在深海裂谷迷失了方向'}};
 }
 function applyRegion(r){ const R = regionData(r); if (!R) { HOME = null; SITES = {}; GEO = null; return; }
@@ -2022,6 +2027,7 @@ PAL.spinibarbus=[{b1:'#50604a',b2:'#ccd1b2',fin:'rgba(122,132,108,.8)',tail:'rgb
 PAL.candidianus=[{b1:'#6f5a38',b2:'#d9c49a',fin:'rgba(150,124,78,.75)',dorsal:'rgba(176,116,62,.78)',tail:'rgba(190,158,96,.85)',tailEdge:'#e8c33c',saddle:'rgba(70,52,30,.34)',blue:'rgba(84,150,190,.85)',dots:10,red:'rgba(214,64,44,.95)',lip:'#c99a68',disc:'rgba(226,204,160,.9)',pec:'rgba(214,170,96,.8)',scale:'rgba(80,62,36,.25)',spot:'rgba(48,36,20,.75)',eyeW:'#f6f0dc',iris:'#241a10'},{b1:'#5d5a3c',b2:'#d3c69c',fin:'rgba(146,130,80,.75)',dorsal:'rgba(196,96,52,.82)',tail:'rgba(188,156,92,.85)',tailEdge:'#f0c93e',saddle:'rgba(62,54,30,.34)',blue:'rgba(64,156,214,.95)',dots:26,red:'rgba(220,58,40,.95)',lip:'#c79a62',disc:'rgba(228,208,164,.9)',pec:'rgba(216,172,94,.8)',scale:'rgba(72,66,36,.25)',spot:'rgba(44,38,20,.75)',eyeW:'#f6f0dc',iris:'#20180e'}];
 PAL.barbata=[{b1:'#5c5a48',b2:'#e8e6d4',fin:'rgba(196,192,160,.7)',tail:'rgba(188,184,150,.8)',band:'rgba(24,38,66,.88)',bandEdge:'rgba(70,110,150,.5)',scale:'rgba(80,80,62,.28)',pec:'rgba(214,204,168,.75)',pelvic:'rgba(214,204,168,.7)',red:'rgba(214,64,44,.95)',belly:'rgba(255,255,255,0)',tub:'rgba(255,255,255,0)',eyeW:'#f4f0dc',iris:'#1c1a14'},{b1:'#4e5548',b2:'#f2ddc4',fin:'rgba(210,170,130,.75)',tail:'rgba(200,168,128,.82)',band:'rgba(18,34,72,.92)',bandEdge:'rgba(80,130,180,.55)',scale:'rgba(70,74,58,.28)',pec:'rgba(232,74,48,.9)',pelvic:'rgba(232,74,48,.88)',red:'rgba(226,52,36,.98)',belly:'rgba(232,74,48,.42)',tub:'rgba(255,246,230,.95)',eyeW:'#f6f0dc',iris:'#1a140e'}];
 PAL.alticorpus=[{b1:'#46523e',b2:'#e9e4d2',fin:'rgba(120,126,104,.8)',tail:'rgba(104,112,92,.85)',back:'rgba(62,74,56,.92)',pink:'rgba(238,150,140,.5)',pec:'rgba(240,160,150,.8)',scale:'rgba(52,60,44,.3)',snout:'rgba(250,248,238,.9)',mouth:'rgba(70,58,44,.85)',eyeW:'#f4f0dc',iris:'#1c1a14'},{b1:'#3e4c3c',b2:'#f6d9c8',fin:'rgba(150,130,110,.82)',tail:'rgba(116,116,96,.88)',back:'rgba(54,66,50,.95)',pink:'rgba(240,120,110,.72)',pec:'rgba(244,140,128,.9)',scale:'rgba(46,56,42,.3)',snout:'rgba(252,250,242,.95)',mouth:'rgba(64,50,40,.9)',eyeW:'#f6f0dc',iris:'#181410'}];
+PAL.kikuchii=[{b1:'#8a9455',b2:'#f0ecd8',fin:'rgba(224,216,160,.65)',tail:'rgba(214,206,150,.75)',line:'rgba(92,116,140,.85)',gold:'rgba(216,190,110,.55)',scale:'rgba(96,104,66,.26)',pec:'rgba(228,220,170,.7)',mouth:'rgba(74,66,44,.85)',eyeW:'#f6f2dc',iris:'#1e1c12'},{b1:'#7d8f4c',b2:'#f4eeda',fin:'rgba(232,214,140,.7)',tail:'rgba(222,200,120,.8)',line:'rgba(52,96,168,.95)',gold:'rgba(230,196,96,.75)',scale:'rgba(88,98,58,.26)',pec:'rgba(236,220,150,.75)',mouth:'rgba(70,60,38,.9)',eyeW:'#f8f4dc',iris:'#1a180e'}];
 function palette(sp, seed, m){
   const R = rng(seed), list = PAL[sp];
   let patches = null;
@@ -4062,6 +4068,47 @@ const NEWTPL = {
     c.beginPath(); c.moveTo(L * .478, H * .15); c.lineTo(L * .405, H * .21); c.stroke();
     /* small eye, wide-set */
     eye(c, L * .35, -H * .16, L * .03, P); },
+  kikuchii(c, P, L, ph, amp){ const w = Math.sin(ph) * amp, w2 = Math.sin(ph - 1.1) * amp, H = L * .22, b = -L * .36;
+    /* forked tail, pale yellow-white like the real fish */
+    forkTail(c, b, L, w, L * .17, H * .58, P.tail);
+    c.save(); c.translate(b, 0); c.rotate(w * .35);
+    c.strokeStyle = P.scale; c.lineWidth = Math.max(.4, L * .006);
+    for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(0, i * L * .008); c.lineTo(-L * .155, i * H * .24); c.stroke(); }
+    c.restore();
+    /* small dorsal fin mid-back, anal fin behind it, both pale */
+    fin(c, [L * .02, -H * .42, -L * .04, -H * .95 + w2 * L * .02, -L * .18, -H * .36, -L * .09, -H * .42], P.fin);
+    fin(c, [-L * .16, H * .36, -L * .23, H * .82, -L * .32, H * .28, -L * .25, H * .32], P.fin);
+    fin(c, [-L * .02, H * .44, -L * .08, H * .8, -L * .16, H * .4, -L * .09, H * .42], P.fin);
+    /* slender, laterally flattened body */
+    fillBody(c, L, H, .0, P); c.save(); c.clip();
+    /* faint small scales */
+    c.strokeStyle = P.scale; c.lineWidth = Math.max(.4, L * .006);
+    for (let r = 0; r < 3; r++) { const y = H * (-.3 + r * .3);
+      for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(L * (.24 - i * .07 - (r % 2) * .035), y, L * .038, -1.15, 1.15); c.stroke(); } }
+    /* golden sheen just above the longitudinal line */
+    c.strokeStyle = P.gold; c.lineWidth = Math.max(.6, L * .01); c.lineCap = 'round';
+    c.beginPath(); c.moveTo(L * .3, -H * .2); c.quadraticCurveTo(-L * .05, -H * .12, b + L * .02, -H * .08); c.stroke();
+    /* the grey-blue longitudinal line, eye to tail base (strong blue in the 藍線 morph) */
+    c.strokeStyle = P.line; c.lineWidth = Math.max(.7, L * .013);
+    c.beginPath(); c.moveTo(L * .3, -H * .1); c.quadraticCurveTo(-L * .05, H * .06, b + L * .015, 0); c.stroke();
+    /* incomplete lateral line: a dotted row that stops above the pelvic fin */
+    c.fillStyle = P.scale;
+    for (let i = 0; i < 6; i++) dot(c, L * (.22 - i * .045), H * .22, L * .007);
+    sheen(c, L, H); c.restore();
+    /* gill curve */
+    c.strokeStyle = P.scale; c.lineWidth = Math.max(.6, L * .01);
+    c.beginPath(); c.moveTo(L * .26, -H * .42); c.quadraticCurveTo(L * .18, 0, L * .26, H * .44); c.stroke();
+    /* pectoral fin, pale yellow */
+    c.save(); c.translate(L * .18, H * .16); c.rotate(.55 + Math.sin(ph * 1.6) * .3);
+    c.fillStyle = P.pec; c.beginPath(); c.ellipse(-L * .055 * PK, 0, L * .075 * PK, L * .026 * PK, 0, 0, TAU); c.fill();
+    c.strokeStyle = P.scale; c.lineWidth = Math.max(.4, L * .006);
+    for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(0, 0); c.lineTo(-L * .12 * PK, i * L * .013 * PK); c.stroke(); }
+    c.restore();
+    /* upturned mouth, lower jaw slightly protruding; no barbels */
+    c.strokeStyle = P.mouth; c.lineWidth = Math.max(.7, L * .012); c.lineCap = 'round';
+    c.beginPath(); c.moveTo(L * .49, -H * .02); c.quadraticCurveTo(L * .465, H * .08, L * .44, H * .1); c.stroke();
+    c.beginPath(); c.moveTo(L * .488, H * .09); c.quadraticCurveTo(L * .475, H * .15, L * .46, H * .16); c.stroke();
+    eye(c, L * .35, -H * .18, L * .031, P); },
   flounder(c, P, L, ph){ const H = L * .24, und = ph * 1.6;
     c.fillStyle = P.fin; c.beginPath(); c.moveTo(-L * .38, 0); c.lineTo(-L * .55, -H * .5); c.quadraticCurveTo(-L * .6, 0, -L * .55, H * .5); c.closePath(); c.fill();
     c.beginPath(); for (let i = 0; i <= 44; i++) { const a = i / 44 * TAU, rr = 1 + .07 * Math.sin(a * 11 + und); const x = Math.cos(a) * L * .45 * rr, y = Math.sin(a) * H * .72 * rr; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.fill();
@@ -5937,7 +5984,7 @@ const EXT = {guppy:[1.5,.75,.18], neon:[1.12,.45,.05], zebra:[1.25,.55,.08], pla
   bamboo:[1.5,.75,-.2,.13], assassin:[1.1,.9,-.1,.38], clam:[1.1,.6,0,.12], pestsnail:[1.1,.85,-.1,.38], nymph:[1.3,.6,0,.05],
   cavefish:[1.12,.55,.05], bichir:[1.15,.45,.05], archer:[1.12,.8,.05], tigerfish:[1.12,.95,.05], eel:[1.12,.4,0], piranha:[1.12,.8,.05], prawn:[1.8,.75,-.35,.13], feeder:[1.12,.55,.05],
   ghost:[1.5,.75,-.2,.13], cherry:[1.5,.75,-.2,.13], amano:[1.5,.75,-.2,.13], crystal:[1.5,.75,-.2,.13], apple:[1.1,.85,-.1,.38], nerite:[1.1,.8,-.1,.35], horned:[1.1,.9,-.1,.38], moonjelly:[.75,1.15,0,-.22], paradise:[1.2,1.1,.06,-.1], bitterling:[1.12,.85,.05], sawacrab:[1.3,.7,0,.15], loong:[1.22,.5,.05,-.02]};
-Object.assign(EXT, {sakuratetra:EXT.neon, lavendertetra:EXT.neon, formosania:[1.18,.85,.02], spinibarbus:[1.24,.72,.02], candidianus:[1.22,.82,.02,-.04], barbata:[1.26,.78,.02], alticorpus:[1.24,.95,.04]});
+Object.assign(EXT, {sakuratetra:EXT.neon, lavendertetra:EXT.neon, formosania:[1.18,.85,.02], spinibarbus:[1.24,.72,.02], candidianus:[1.22,.82,.02,-.04], barbata:[1.26,.78,.02], alticorpus:[1.24,.95,.04], kikuchii:[1.26,.62,.03]});
 Object.assign(EXT,{blacktipshark:[1.2,.65,.03,0],tigershark:[1.2,.65,.03,0],blueshark:[1.2,.65,.03,0],whiteshark:[1.2,.68,.03,0],hammerhead:[1.2,.68,.03,0],goblinshark:[1.35,.65,-.03,0],octopus:[1.5,1.25,0,-.1],remora:[1.15,.4,.03,0]});
 Object.assign(EXT, {moonlantern:EXT.neon, abyssribbon:EXT.eel, crystalfin:EXT.diamondtetra});
 
@@ -9240,7 +9287,7 @@ Object.assign(TEMP, {pencil:[24,29], badis:[20,28], kuhli:[24,30], anabas:[22,33
 Object.assign(TEMP, {ayu:[10,26], backswim:[16,33], mittencrab:[8,28], glasseel:[8,28], japeel:[8,30]});
 Object.assign(TEMP, {celestialdanio:[20,26], kubotai:[22,28], espei:[23,28], silvertip:[22,28], blackneon:[22,28], serpae:[22,28], threadfin:[24,29], forktail:[24,29],
   honeygourami:[23,29], pygmycory:[22,27], peacockgoby:[22,28], hillstream:[20,26], vampirefan:[23,29], pompomcrab:[22,28], malaysiansnail:[18,30], spixisnail:[20,28], seedshrimp:[15,28], asellus:[12,25]});
-Object.assign(TEMP, {sakuratetra:[20,27], lavendertetra:[21,28], formosania:[15,26], spinibarbus:[16,29], candidianus:[14,28], barbata:[12,27], alticorpus:[14,28]});
+Object.assign(TEMP, {sakuratetra:[20,27], lavendertetra:[21,28], formosania:[15,26], spinibarbus:[16,29], candidianus:[14,28], barbata:[12,27], alticorpus:[14,28], kikuchii:[16,30]});
 function tempRange(k){ const S = SPECIES[k]; if (!S || S.alien || S.myth || S.pest || k === 'feeder') return null; if (TEMP[k]) return TEMP[k]; if (S.kind === 'inv') return [15, 30];
   if (S.wild || (S.tags || []).some(t => t.includes('原生'))) return [12, 31]; return [22, 30]; }
 function ambientTemp(now){ const d = new Date(now), lat = HOME ? HOME.lat : 24, al = Math.abs(lat), doy = (d - new Date(d.getFullYear(), 0, 1)) / 864e5;
@@ -12029,7 +12076,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.19.11', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.19.12', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
