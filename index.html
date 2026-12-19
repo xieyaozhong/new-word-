@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.19.5">
+<meta name="application-version" content="2026.12.19.6">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -619,6 +619,32 @@ body.mode-clean .mode-row,body.mode-edit .mode-row{display:flex}
   color:#fff3d0;box-shadow:inset 0 1px 0 rgba(255,238,194,.3),0 8px 24px rgba(4,1,18,.55)}
 .mcard,.gbox{background:linear-gradient(170deg,#2c1e63,#171233 60%)!important;border:1.5px solid var(--gold-dim)!important;
   box-shadow:inset 0 0 0 4px rgba(232,193,90,.1),0 18px 50px rgba(4,1,18,.65)}
+/* Motion quality pass: panel/tab entrances, press feedback, scroll feel.
+   Transform/opacity only, so it stays cheap on phones. */
+#sheet{transition:transform .36s cubic-bezier(.2,.9,.25,1.04),visibility 0s linear .36s}
+#sheet.on{transition:transform .36s cubic-bezier(.2,.9,.25,1.04),visibility 0s}
+.sheet-body{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(232,193,90,.45) transparent}
+.sheet-body::-webkit-scrollbar{width:4px}
+.sheet-body::-webkit-scrollbar-thumb{background:rgba(232,193,90,.4);border-radius:4px}
+.sheet-body.enter>*{animation:sheetIn .38s cubic-bezier(.2,.9,.3,1.08) both}
+.sheet-body.enter>*:nth-child(2){animation-delay:.04s}
+.sheet-body.enter>*:nth-child(3){animation-delay:.08s}
+.sheet-body.enter>*:nth-child(4){animation-delay:.12s}
+.sheet-body.enter>*:nth-child(5){animation-delay:.16s}
+.sheet-body.enter>*:nth-child(6){animation-delay:.2s}
+.sheet-body.enter>*:nth-child(7){animation-delay:.24s}
+.sheet-body.enter>*:nth-child(n+8){animation-delay:.28s}
+@keyframes sheetIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.tab{transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease}
+.tab:active{transform:scale(.93)}
+#sheet.arcane .x{transition:transform .12s ease,background .18s ease}
+#sheet.arcane .x:active{transform:scale(.92)}
+.frow,.dcell,.prow,.chipbtn{transition:transform .12s ease,background .18s ease,border-color .18s ease}
+.frow:active,.dcell:active,.prow:active{transform:scale(.975)}
+.chipbtn:active{transform:scale(.93)}
+.modal.on{animation:modalFade .22s ease both}
+@keyframes modalFade{from{opacity:0}to{opacity:1}}
+#toast{transition:opacity .25s ease,transform .38s cubic-bezier(.2,1.25,.35,1)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -7237,7 +7263,7 @@ function makeRunner(d, fresh){
   const fx0 = geneFx(d);
   const r = {d, sp, fx:fx0, pal:palWithGenes(palette(d.sp, d.seed, d.m), fx0), palR:null, palT:0, x:rand(40, Math.max(41, W - 40)), y:H * .4, vx:0, vy:0, face:Math.random() < .5 ? -1 : 1, turn:1, tilt:0, vface:1,
     phase:rand(TAU), amp:.5, tx:0, ty:0, wait:0, z:rand(.84, 1), coinT:sp.interval * rand(.3, 1), emoT:rand(3, 9), bubT:rand(4, 12),
-    off:{x:rand(-60, 60) * U, y:rand(-34, 34) * U}, hap:.7, hapT:0, eat:0, puff:0, puffK:0, preg:false};
+    off:{x:rand(-60, 60) * U, y:rand(-34, 34) * U}, hap:.7, hapT:0, eat:0, eatK:0, bank:0, swim:2.2, puff:0, puffK:0, preg:false};
   r.turn = r.face;
   pickTarget(r, false);
   if (fresh) r.y = surfaceY + 8 * U; else { r.x = r.tx; r.y = r.ty; pickTarget(r, false); }
@@ -7595,8 +7621,13 @@ function updateFish(r, dt, sleep){
   r.turn += (r.face - r.turn) * Math.min(1, dt * 5);
   const sv = Math.hypot(r.vx, r.vy);
   const tilt = inv || sp.flat ? 0 : sp.oblique && sv < 22 * U && !food && !chasing ? sp.oblique : clamp(Math.atan2(r.vy, Math.abs(r.vx) + 4 * U), -.45, .45); r.tilt += (tilt - r.tilt) * Math.min(1, dt * 4);
-  r.phase += dt * (inv ? (sp.snail ? .8 + sv / U * .3 : 1.5 + sv / U * .25) : (2.2 + sv / Math.max(L, 1) * 5)) * (sleep ? .6 : 1);
-  r.amp = clamp(.35 + sv / (40 * U), .35, 1.3);
+  const swimWant = (inv ? (sp.snail ? .8 + sv / U * .3 : 1.5 + sv / U * .25) : (2.2 + sv / Math.max(L, 1) * 5)) * (sleep ? .6 : 1);
+  r.swim = (r.swim == null ? swimWant : r.swim + (swimWant - r.swim) * Math.min(1, dt * 2.6));
+  r.phase += dt * r.swim;
+  const ampWant = clamp(.35 + sv / (40 * U), .35, 1.3);
+  r.amp += (ampWant - r.amp) * Math.min(1, dt * 3);
+  r.bank = (r.bank || 0) + (clamp((r.face - r.turn) * .14, -.16, .16) - (r.bank || 0)) * Math.min(1, dt * 6);
+  r.eatK = (r.eatK || 0) + ((r.eat > 0 ? 1 : 0) - (r.eatK || 0)) * Math.min(1, dt * 11);
   if ((nf || d.full > 0) && !d.ich) { r.coinT -= dt * (.25 + r.hap * .9) * (r.lit ? 2 : 1) * (sp.nightBoost ? (lightOn() ? .6 : 2) : sleep ? .5 : 1);
     if (r.coinT <= 0) { let v = coinValue(d); if ((sp.lucky && Math.random() < .15) || (r.fx && r.fx.lucky && Math.random() < .1)) { v *= 5; rt.fx.push({type:'text', x:r.x, y:r.y - L * .5, vx:0, vy:-20 * U, t:0, life:1.4, text:'招財！'}); }
       spawnCoin(r.x, r.y + L * .1 - (sp.snail ? L * .3 : 0), v); r.coinT = sp.interval * rand(.85, 1.15); } }
@@ -7616,7 +7647,7 @@ function drawRunner(r){
   if (r.stun > 0) ctx.translate(rand(-1.6, 1.6) * U, rand(-1.6, 1.6) * U);
   if (sp.topview) { if (Math.hypot(r.vx, r.vy) > 3 * U) r.ang = Math.atan2(r.vy, r.vx); ctx.rotate(r.ang == null ? -Math.PI / 2 : r.ang); }
   else if (sp.snail && sp.zone === 'glass') { const left = r.x < W / 2; ctx.rotate(left ? Math.PI / 2 : -Math.PI / 2); ctx.scale((left ? r.vface < 0 : r.vface > 0) ? -1 : 1, 1); }
-  else { const s = Math.sign(r.turn) || 1, sx = s * Math.max(.18, Math.abs(r.turn)); ctx.rotate(r.tilt * s); ctx.scale(sx * (r.eat > 0 ? 1.06 : 1), (r.preg ? 1.08 : 1) * (sp.upside ? -1 : 1)); }
+  else { const s = Math.sign(r.turn) || 1, sx = s * Math.max(.18, Math.abs(r.turn)); if (!reduced && sp.kind === 'fish' && !sp.flat && !sp.sessile) ctx.translate(0, Math.sin(r.phase) * r.amp * 1.15 * U); ctx.rotate((r.tilt + (r.bank || 0)) * s); const ek = r.eatK || 0; ctx.scale(sx * (1 + .06 * ek), (1 - .045 * ek) * (r.preg ? 1.08 : 1) * (sp.upside ? -1 : 1)); }
   const tier2 = r.d.rare && RARES[r.d.rare].tier === 2, aura = sp.alien && P.aura ? P.aura : tier2 ? RARES[r.d.rare].col : null;
   if (aura) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const a = .2 + Math.sin(rt.t * 2 + r.d.seed) * .08;
     ctx.fillStyle = rg(ctx, 0, 0, 0, 0, 0, L * .75, [[0,alpha(aura, a)],[1,alpha(aura, 0)]]); ctx.fillRect(-L, -L, L * 2, L * 2); ctx.restore(); }
@@ -10192,7 +10223,8 @@ function updateHud(dt){
 /* ---------- Sheets ---------- */
 let sheetKind = null, sheetArg = null, shopTab = 'fish', listTab = 'mine';
 const sheet = $('#sheet'), scrim = $('#scrim'), sheetBody = $('#sheetBody');
-function openSheet(kind, arg){ sheetKind = kind; sheetArg = arg; sheetBody.scrollTop = 0; sheet.classList.toggle('shop', kind === 'shop'); renderSheet(); sheet.classList.add('on'); scrim.classList.add('on'); sheet.setAttribute('aria-hidden', 'false'); if (kind === 'shop') shopWave(); }
+function openSheet(kind, arg){ sheetKind = kind; sheetArg = arg; sheetBody.scrollTop = 0; sheet.classList.toggle('shop', kind === 'shop'); renderSheet(); sheet.classList.add('on'); scrim.classList.add('on'); sheet.setAttribute('aria-hidden', 'false'); if (kind === 'shop') shopWave(); else sheetEnter(); }
+function sheetEnter(){ if (reduced) return; sheetBody.classList.remove('enter'); void sheetBody.offsetWidth; sheetBody.classList.add('enter'); clearTimeout(sheetEnter.t); sheetEnter.t = setTimeout(() => sheetBody.classList.remove('enter'), 800); }
 function shopWave(){ if (reduced) return; sheetBody.classList.remove('wave'); void sheetBody.offsetWidth; sheetBody.classList.add('wave'); clearTimeout(shopWave.t); shopWave.t = setTimeout(() => sheetBody.classList.remove('wave'), 1100); }
 /* Buy feedback: three chained ripple rings (a little wave) plus coin sparkles, spawned on body so the shop re-render cannot cut it short. */
 function shopFx(x, y){ if (reduced) return; const old = document.querySelectorAll('.shopfx'); if (old.length > 2) old[0].remove();
@@ -11593,7 +11625,7 @@ $('#photoDl').addEventListener('click', savePhoto);
 $('#photo').addEventListener('click', e => { if (e.target.id === 'photo') $('#photo').classList.remove('on'); });
 $('#lamp').addEventListener('click', () => { if (outageOn()) { toast('停電中，燈打不開。按住水面可以當手電筒'); return; } const on = !lightOn(); state.light = {on, until:nextBoundary()}; rt.hudT = 0; markDirty(); toast(on ? '開燈了，魚兒醒來囉' : '關燈了，魚兒準備睡覺'); });
 $('#sheetClose').addEventListener('click', closeSheet); scrim.addEventListener('click', closeSheet);
-$('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (!t) return; if (sheetKind === 'shop') shopTab = t.dataset.tab; else if (sheetKind === 'list') listTab = t.dataset.tab; else if (sheetKind === 'sea') { seaTab = t.dataset.tab; FB.msg = ''; } sheetBody.scrollTop = 0; renderSheet(); if (sheetKind === 'shop') shopWave(); });
+$('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (!t) return; if (sheetKind === 'shop') shopTab = t.dataset.tab; else if (sheetKind === 'list') listTab = t.dataset.tab; else if (sheetKind === 'sea') { seaTab = t.dataset.tab; FB.msg = ''; } sheetBody.scrollTop = 0; renderSheet(); if (sheetKind === 'shop') shopWave(); else sheetEnter(); });
 $('#mOk').addEventListener('click', () => { $('#modal').classList.remove('on'); bumpCoins(); setTimeout(nextCeleb, 250); });
 giftCv.addEventListener('click', revealGift);
 $('#gOk').addEventListener('click', closeGift);
@@ -11627,7 +11659,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.19.5', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.19.6', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
