@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.19.12">
+<meta name="application-version" content="2026.12.20.1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1926,7 +1926,7 @@ Object.assign(PAL, {
   clownkilli:[{b1:'#c8b89a',b2:'#fff4e0',fin:'rgba(240,110,60,.72)',tband:'rgba(25,20,15,.82)',tbx:[.22,.06,-.1,-.26],longfin:1,H:.24}],
   krib:[{b1:'#c8b070',b2:'#fff0c8',fin:'rgba(240,200,120,.75)',edge:'#e8a030',band:'rgba(40,30,20,.65)',cheek:'rgba(70,150,230,.5)',belly:'rgba(240,90,140,.7)'}],
   newt:[{b1:'#3e3327',b2:'#625240',gill:'none',fin:'rgba(70,58,45,.7)',belly:'#f06a2a',iris:'#d8a040'}],
-  firefly:[{b1:'#2a2220',b2:'#3e3430',edge:'rgba(240,190,170,.75)',leg:'rgba(60,50,45,.8)',lamp:'#e8f0b0'}],
+  firefly:[{b1:'#2a2220',b2:'#3e3430',edge:'rgba(242,214,150,.9)',leg:'rgba(60,50,45,.8)',lamp:'#e8f0b0'}],
   beetle:[{b1:'#1a1e16',b2:'#4a5236',rim:'#e8c040',leg:'rgba(60,55,30,.9)'}],
   softshell:[{shell:'#55643a',shell2:'#7c8c56',scute:'rgba(0,0,0,0)',skin:'#6a7450',stripe:'rgba(40,40,30,.35)',flat:1,snout:1}],
   garra:[{b1:'#5c605c',b2:'#d6d6ca',tail:'#80847c',tip:'#80847c',pec:'rgba(215,205,185,.5)',parr:'rgba(25,25,25,.26)'}],
@@ -3510,35 +3510,219 @@ function drawCrab(c, P, L, ph){
     c.fillStyle = 'rgba(255,255,255,.85)'; dot(c, s2 * L * .078, -L * .4, L * .013);
   }
 }
-function drawSwimmer(c, P, L, ph){ const row = Math.sin(ph * 2.4) * .5 + .5;
-  c.lineCap = 'round'; c.strokeStyle = P.leg;
-  for (const [k, sh] of [[1, 0], [.85, .5]]) { const a = .08 + ((row + sh) % 1) * .75, ex = -L * .04 - Math.cos(a) * L * .5 * k, ey = -L * .08 - Math.sin(a) * L * .16 * k;
-    c.lineWidth = Math.max(.7, L * .028); c.beginPath(); c.moveTo(-L * .02, -L * .07); c.quadraticCurveTo(-L * .12, -L * .13, ex, ey); c.stroke();
-    c.lineWidth = Math.max(.35, L * .009); for (let i = 3; i < 8; i++) { const q = i / 8, hx = lerp(-L * .07, ex, q), hy = lerp(-L * .11, ey, q); c.beginPath(); c.moveTo(hx, hy - L * .022); c.lineTo(hx, hy + L * .022); c.stroke(); } }
-  c.lineWidth = Math.max(.5, L * .018); for (const [x0, x1] of [[.1, .2], [.04, .1]]) { c.beginPath(); c.moveTo(L * x0, -L * .07); c.lineTo(L * x1, -L * .17); c.lineTo(L * (x1 + .04), -L * .15); c.stroke(); }
-  c.fillStyle = lg(c, 0, -L * .1, 0, L * .1, [[0,P.b1],[.55,P.b2],[1,P.b2]]); c.beginPath(); c.moveTo(L * .27, -L * .01); c.quadraticCurveTo(L * .2, -L * .11, -L * .04, -L * .1); c.quadraticCurveTo(-L * .26, -L * .08, -L * .3, L * .01); c.quadraticCurveTo(-L * .12, L * .12, L * .12, L * .08); c.quadraticCurveTo(L * .25, L * .05, L * .27, -L * .01); c.closePath(); c.fill();
-  c.fillStyle = P.air; c.beginPath(); c.ellipse(-L * .03, -L * .07, L * .2, L * .035, 0, 0, TAU); c.fill();
-  c.strokeStyle = 'rgba(40,30,20,.35)'; c.lineWidth = Math.max(.4, L * .01); c.beginPath(); c.moveTo(L * .12, L * .03); c.quadraticCurveTo(-L * .08, L * .06, -L * .26, L * .01); c.stroke();
-  c.fillStyle = P.eye; dot(c, L * .2, -L * .02, L * .05); c.fillStyle = 'rgba(255,255,255,.7)'; dot(c, L * .215, -L * .04, L * .016);
+function drawSwimmer(c, P, L, ph){
+  /* Backswimmer, belly-up: a keeled boat hull with the silvery air film
+     along the keel, huge red compound eyes wrapping the head, and two long
+     fringed oar legs that sweep back past the tail on each stroke. */
+  const row = Math.sin(ph * 2.4);
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  // far oar, then near oar: short femur, long fringed tibia sweeping astern
+  for (const [k, off, col] of [[.88, .9, alpha(P.leg, .45)], [1, 0, P.leg]]) {
+    const sw = Math.sin(ph * 2.4 + off);
+    const hx = -L * .02, hy = L * .02;
+    const kx = hx - L * .16 * k, ky = hy + L * (.06 + sw * .05) * k;
+    const fx = kx - L * (.42 + sw * .07) * k, fy = ky + L * (.02 - sw * .13) * k;
+    c.strokeStyle = col; c.lineWidth = Math.max(.7, L * .03);
+    c.beginPath(); c.moveTo(hx, hy); c.lineTo(kx, ky); c.stroke();
+    c.lineWidth = Math.max(.7, L * .028);
+    c.beginPath(); c.moveTo(kx, ky); c.lineTo(fx, fy); c.stroke();
+    // swimming fringe along the oar, spread widest on the power stroke
+    const spread = .5 + .5 * Math.max(0, sw);
+    c.lineWidth = Math.max(.35, L * .008);
+    for (let i = 1; i <= 7; i++) { const q = i / 7;
+      const x = lerp(kx, fx, q), y = lerp(ky, fy, q);
+      c.beginPath(); c.moveTo(x, y);
+      c.lineTo(x - L * .025 * spread, y + L * .04 * spread * k); c.stroke(); }
+  }
+  // keeled hull: deep convex keel on top, flatter wing-case line below
+  const hull = () => { c.beginPath();
+    c.moveTo(L * .3, -L * .02);
+    c.bezierCurveTo(L * .24, -L * .17, L * .02, -L * .21, -L * .18, -L * .16);
+    c.bezierCurveTo(-L * .34, -L * .11, -L * .44, -L * .04, -L * .46, L * .01);
+    c.bezierCurveTo(-L * .3, L * .1, L * .08, L * .13, L * .24, L * .08);
+    c.quadraticCurveTo(L * .31, L * .04, L * .3, -L * .02);
+    c.closePath(); };
+  hull();
+  c.fillStyle = lg(c, 0, -L * .21, 0, L * .13, [[0, P.b2], [.45, P.b2], [1, P.b1]]);
+  c.fill();
+  c.save(); hull(); c.clip();
+  // silvery air film hugging the keel
+  c.fillStyle = P.air;
+  c.beginPath(); c.ellipse(-L * .05, -L * .135, L * .25, L * .032, -.03, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.5)';
+  c.beginPath(); c.ellipse(-L * .09, -L * .152, L * .16, L * .013, -.03, 0, TAU); c.fill();
+  // wing-case seam and abdominal segments on the lower half
+  c.strokeStyle = 'rgba(60,52,34,.4)'; c.lineWidth = Math.max(.5, L * .011);
+  c.beginPath(); c.moveTo(L * .2, L * .045);
+  c.quadraticCurveTo(-L * .1, L * .085, -L * .42, L * .01); c.stroke();
+  for (let i = 0; i < 4; i++) { const x = L * (.08 - i * .12);
+    c.beginPath(); c.moveTo(x, L * .02);
+    c.quadraticCurveTo(x - L * .02, L * .07, x - L * .03, L * .105); c.stroke(); }
+  c.restore();
+  c.strokeStyle = 'rgba(50,44,28,.45)'; c.lineWidth = Math.max(.5, L * .013);
+  hull(); c.stroke();
+  // small front and mid legs tucked under the head, paddling gently
+  c.strokeStyle = P.leg; c.lineWidth = Math.max(.5, L * .018);
+  for (const [x0, o] of [[.22, 0], [.12, 1.6]]) {
+    const sw = Math.sin(ph * 2.4 + o) * L * .02;
+    c.beginPath(); c.moveTo(L * x0, L * .07);
+    c.lineTo(L * (x0 + .05) + sw, L * .15);
+    c.lineTo(L * (x0 + .1) + sw, L * .13); c.stroke(); }
+  // head with the great red compound eye wrapping its side
+  c.fillStyle = P.b1;
+  c.beginPath(); c.ellipse(L * .3, -L * .015, L * .085, L * .085, 0, 0, TAU); c.fill();
+  c.fillStyle = P.eye;
+  c.beginPath(); c.ellipse(L * .315, -L * .03, L * .062, L * .075, -.15, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(90,10,8,.55)';
+  c.beginPath(); c.ellipse(L * .34, -L * .015, L * .032, L * .045, -.15, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.75)'; dot(c, L * .3, -L * .075, L * .016);
+  // short rostrum tucked beneath the eye
+  c.strokeStyle = P.leg; c.lineWidth = Math.max(.5, L * .016);
+  c.beginPath(); c.moveTo(L * .36, L * .03); c.lineTo(L * .42, L * .07); c.stroke();
 }
-function drawLarva(c, P, L, ph){ const n = 10, H = L * .15;
-  for (let i = n - 1; i >= 0; i--) { const q = i / (n - 1), x = L * (.38 - q * .8), y = Math.sin(ph * .8 - q * 3) * L * .012, w = H * (1.05 - Math.abs(q - .35) * .75);
-    c.fillStyle = i % 2 ? P.b1 : P.b2; c.beginPath(); c.ellipse(x, y - w * .15, L * .055, w, 0, 0, TAU); c.fill(); c.fillStyle = P.edge; c.beginPath(); c.ellipse(x, y + w * .6, L * .045, w * .22, 0, 0, TAU); c.fill(); }
-  c.fillStyle = P.b1; dot(c, L * .45, H * .1, H * .5); c.fillStyle = P.edge; dot(c, L * .5, H * .05, H * .14);
-  c.strokeStyle = P.leg; c.lineWidth = Math.max(.6, L * .014); for (let k = 0; k < 3; k++) { const x = L * (.34 - k * .07), sw = Math.sin(ph * 2 + k) * L * .02; c.beginPath(); c.moveTo(x, H * .5); c.lineTo(x + sw - L * .02, H * 1.05); c.stroke(); }
-  const gl = typeof rt !== 'undefined' && rt.lightK < .6 ? (.6 - rt.lightK) / .6 : 0, pul = .55 + .45 * Math.sin(ph * .35);
-  c.fillStyle = gl > 0 ? 'rgba(215,255,140,' + (.6 + .4 * pul * gl).toFixed(3) + ')' : P.lamp; dot(c, -L * .4, H * .35, L * .032); dot(c, -L * .34, H * .4, L * .03); }
-function drawBeetle(c, P, L, ph){ const H = L * .3, st = Math.sin(ph * 2.2);
-  c.strokeStyle = P.leg; c.lineCap = 'round';
-  for (const o of [0, .5]) { c.save(); c.translate(-L * .05, H * .42); c.rotate(.85 + st * .55 + o * .35); c.lineWidth = Math.max(.8, L * .03); c.beginPath(); c.moveTo(0, 0); c.lineTo(-L * .3, 0); c.stroke();
-    c.lineWidth = Math.max(.4, L * .008); for (let k = 1; k < 6; k++) { c.beginPath(); c.moveTo(-L * .05 * k, 0); c.lineTo(-L * .05 * k - L * .02, L * .045); c.stroke(); } c.restore(); }
-  c.lineWidth = Math.max(.6, L * .018); for (const [x, o] of [[.24, 0], [.13, 1]]) { const sw = Math.sin(ph * 1.5 + o) * L * .02; c.beginPath(); c.moveTo(L * x, H * .35); c.lineTo(L * x + L * .05 + sw, H * .78); c.stroke(); }
-  c.fillStyle = lg(c, 0, -H, 0, H * .5, [[0,P.b2],[1,P.b1]]); c.beginPath(); c.moveTo(-L * .42, H * .1); c.quadraticCurveTo(-L * .38, -H * .95, L * .05, -H * .95); c.quadraticCurveTo(L * .36, -H * .9, L * .42, H * .05); c.quadraticCurveTo(0, H * .55, -L * .42, H * .1); c.closePath(); c.fill();
-  c.strokeStyle = P.rim; c.lineWidth = Math.max(.8, L * .028); c.beginPath(); c.moveTo(-L * .42, H * .1); c.quadraticCurveTo(0, H * .55, L * .42, H * .05); c.stroke();
-  c.strokeStyle = 'rgba(0,0,0,.4)'; c.lineWidth = Math.max(.5, L * .01); c.beginPath(); c.moveTo(L * .16, -H * .92); c.quadraticCurveTo(L * .2, -H * .2, L * .27, H * .22); c.stroke();
-  c.fillStyle = 'rgba(255,255,255,.26)'; c.beginPath(); c.ellipse(-L * .06, -H * .56, L * .18, H * .14, -.1, 0, TAU); c.fill();
-  c.fillStyle = P.b1; c.beginPath(); c.ellipse(L * .42, -H * .08, L * .08, H * .36, 0, 0, TAU); c.fill(); c.fillStyle = P.rim; dot(c, L * .45, -H * .22, L * .02);
-  c.fillStyle = 'rgba(232,246,255,.8)'; dot(c, -L * .45, H * .02, L * .06); c.fillStyle = 'rgba(255,255,255,.95)'; dot(c, -L * .47, -H * .04, L * .018); }
+function drawLarva(c, P, L, ph){
+  /* Yellow-margined firefly larva: a chain of flat dark plates each rimmed
+     in pale yellow, white gill tufts along the sides, three pairs of
+     thoracic legs, and the twin lamps glowing at the tail after dark. */
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  const n = 9, crawl = Math.sin(ph * 1.6);
+  const segX = i => L * (.3 - i * .075);
+  const segY = i => Math.sin(ph * 1.6 - i * .55) * L * .014 - L * .02;
+  const segW = i => L * (.105 - Math.abs(i - 3.2) * .0075);
+  // far-side gill tufts peeking below the plates
+  c.strokeStyle = 'rgba(245,248,240,.55)'; c.lineWidth = Math.max(.4, L * .009);
+  for (let i = 1; i < n - 1; i++) { const x = segX(i), y = segY(i) + segW(i) * .55;
+    for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(x, y);
+      c.quadraticCurveTo(x + k * L * .016, y + L * .032, x + k * L * .026 - L * .008, y + L * .05);
+      c.stroke(); } }
+  // thoracic legs, stepping in sequence
+  c.strokeStyle = P.leg; c.lineWidth = Math.max(.6, L * .02);
+  for (let k = 0; k < 3; k++) { const x = L * (.26 - k * .075);
+    const st = Math.sin(ph * 3.2 + k * 2.1) * L * .028;
+    c.beginPath(); c.moveTo(x, L * .045);
+    c.lineTo(x + L * .015 + st, L * .115);
+    c.lineTo(x - L * .02 + st * 1.4, L * .155); c.stroke(); }
+  // plated segments, tail first so each plate overlaps the one behind
+  for (let i = n - 1; i >= 0; i--) {
+    const x = segX(i), y = segY(i), w = segW(i);
+    c.fillStyle = i % 2 ? P.b2 : P.b1;
+    c.beginPath();
+    c.moveTo(x + L * .045, y - w * .62);
+    c.quadraticCurveTo(x + L * .055, y, x + L * .045, y + w * .62);
+    c.quadraticCurveTo(x - L * .01, y + w * .78, x - L * .05, y + w * .55);
+    c.quadraticCurveTo(x - L * .062, y, x - L * .05, y - w * .55);
+    c.quadraticCurveTo(x - L * .01, y - w * .78, x + L * .045, y - w * .62);
+    c.closePath(); c.fill();
+    // pale yellow margin along the plate's lower and rear rim
+    c.strokeStyle = P.edge; c.lineWidth = Math.max(.6, L * .011);
+    c.beginPath();
+    c.moveTo(x + L * .048, y + w * .3);
+    c.quadraticCurveTo(x + L * .02, y + w * .72, x - L * .045, y + w * .55);
+    c.quadraticCurveTo(x - L * .06, y + w * .1, x - L * .052, y - w * .4);
+    c.stroke();
+    // a soft sheen on the plate's crown
+    c.fillStyle = 'rgba(255,240,220,.14)';
+    c.beginPath(); c.ellipse(x - L * .005, y - w * .42, L * .032, w * .16, -.1, 0, TAU); c.fill();
+  }
+  // small retractile head with short antennae, nosing ahead
+  const hx = L * .4, hy = segY(0) + L * .01 + crawl * L * .006;
+  c.fillStyle = P.b2;
+  c.beginPath(); c.ellipse(hx, hy, L * .055, L * .045, .1, 0, TAU); c.fill();
+  c.strokeStyle = P.leg; c.lineWidth = Math.max(.45, L * .013);
+  for (const o of [-.5, .35]) { c.beginPath(); c.moveTo(hx + L * .04, hy + o * L * .03);
+    c.quadraticCurveTo(hx + L * .1, hy + o * L * .06, hx + L * .13, hy + o * L * .1); c.stroke(); }
+  c.fillStyle = '#141210'; dot(c, hx + L * .028, hy - L * .018, L * .013);
+  // twin tail lamps: a pale pair by day, green lanterns after dark
+  const gl = typeof rt !== 'undefined' && rt.lightK < .6 ? (.6 - rt.lightK) / .6 : 0;
+  const pul = .55 + .45 * Math.sin(ph * .9);
+  const tx = segX(n - 1) - L * .045, ty = segY(n - 1) + segW(n - 1) * .3;
+  if (gl > 0) { c.fillStyle = rg(c, tx, ty, 0, tx, ty, L * .16,
+      [[0, 'rgba(215,255,140,' + (.5 * pul * gl).toFixed(3) + ')'], [1, 'rgba(215,255,140,0)']]);
+    dot(c, tx, ty, L * .16); }
+  c.fillStyle = gl > 0 ? 'rgba(225,255,150,' + (.65 + .35 * pul * gl).toFixed(3) + ')' : P.lamp;
+  dot(c, tx + L * .012, ty - L * .02, L * .026);
+  dot(c, tx + L * .012, ty + L * .028, L * .024);
+}
+function drawBeetle(c, P, L, ph){
+  /* Diving beetle: a streamlined oval shell with grooved wing cases and a
+     yellow margin all round, fringed hind paddles rowing together, and the
+     silvery air bubble carried under the tail. */
+  const row = Math.sin(ph * 2.2);
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  // far hind paddle, then near: both sweep together like oars
+  for (const [k, col] of [[.86, alpha(P.leg, .45)], [1, P.leg]]) {
+    const hx = -L * .08, hy = L * .1;
+    const kx = hx - L * (.14 - row * .03) * k, ky = hy + L * (.12 + row * .04) * k;
+    const fx = kx - L * (.3 + row * .06) * k, fy = ky + L * (.05 - row * .1) * k;
+    c.strokeStyle = col; c.lineWidth = Math.max(.8, L * .038);
+    c.beginPath(); c.moveTo(hx, hy); c.lineTo(kx, ky); c.stroke();
+    c.lineWidth = Math.max(.7, L * .03);
+    c.beginPath(); c.moveTo(kx, ky); c.lineTo(fx, fy); c.stroke();
+    const spread = .45 + .55 * Math.max(0, row);
+    c.lineWidth = Math.max(.4, L * .009);
+    for (let i = 1; i <= 6; i++) { const q = i / 6;
+      const x = lerp(kx, fx, q), y = lerp(ky, fy, q);
+      c.beginPath(); c.moveTo(x, y);
+      c.lineTo(x - L * .03 * spread, y + L * .06 * spread * k); c.stroke(); }
+  }
+  // air bubble peeking from under the tail
+  c.fillStyle = 'rgba(225,242,255,.75)';
+  dot(c, -L * .45, L * .06, L * .052);
+  c.fillStyle = 'rgba(255,255,255,.9)'; dot(c, -L * .47, L * .03, L * .016);
+  // streamlined shell, widest just behind the middle
+  const shell = () => { c.beginPath();
+    c.moveTo(L * .34, -L * .03);
+    c.bezierCurveTo(L * .3, -L * .19, L * .08, -L * .26, -L * .14, -L * .24);
+    c.bezierCurveTo(-L * .36, -L * .21, -L * .48, -L * .08, -L * .47, L * .03);
+    c.bezierCurveTo(-L * .34, L * .15, L * .1, L * .18, L * .28, L * .1);
+    c.quadraticCurveTo(L * .36, L * .05, L * .34, -L * .03);
+    c.closePath(); };
+  shell();
+  c.fillStyle = lg(c, 0, -L * .26, 0, L * .18, [[0, P.b2], [.5, P.b1], [1, P.b1]]);
+  c.fill();
+  c.save(); shell(); c.clip();
+  // longitudinal grooves down the wing cases
+  c.strokeStyle = 'rgba(0,0,0,.55)'; c.lineWidth = Math.max(.5, L * .013);
+  for (let i = 0; i < 4; i++) { const y0 = -L * (.15 - i * .075);
+    c.beginPath(); c.moveTo(L * .16, y0);
+    c.bezierCurveTo(-L * .05, y0 - L * .03, -L * .3, y0 + L * .01, -L * .45, y0 + L * .09);
+    c.stroke(); }
+  // centre seam where the wing cases meet
+  c.strokeStyle = 'rgba(0,0,0,.55)'; c.lineWidth = Math.max(.6, L * .015);
+  c.beginPath(); c.moveTo(L * .17, -L * .16);
+  c.quadraticCurveTo(-L * .12, -L * .2, -L * .46, -L * .02); c.stroke();
+  // pronotum band behind the head
+  c.strokeStyle = 'rgba(0,0,0,.45)'; c.lineWidth = Math.max(.6, L * .016);
+  c.beginPath(); c.moveTo(L * .18, -L * .2);
+  c.quadraticCurveTo(L * .23, -L * .02, L * .19, L * .13); c.stroke();
+  // oily sheen along the crown
+  c.fillStyle = 'rgba(255,255,255,.2)';
+  c.beginPath(); c.ellipse(-L * .08, -L * .185, L * .2, L * .038, -.06, 0, TAU); c.fill();
+  c.restore();
+  // yellow margin tracing the whole shell rim
+  c.strokeStyle = P.rim; c.lineWidth = Math.max(.7, L * .013);
+  shell(); c.stroke();
+  // small front legs paddling by the head
+  c.strokeStyle = P.leg; c.lineWidth = Math.max(.55, L * .02);
+  for (const [x0, o] of [[.26, 0], [.16, 1.8]]) {
+    const sw = Math.sin(ph * 2.2 + o) * L * .022;
+    c.beginPath(); c.moveTo(L * x0, L * .1);
+    c.lineTo(L * (x0 + .04) + sw, L * .19);
+    c.lineTo(L * (x0 + .09) + sw, L * .17); c.stroke(); }
+  // head, eyes and thread antennae
+  c.fillStyle = P.b1;
+  c.beginPath(); c.ellipse(L * .38, -L * .01, L * .09, L * .085, 0, 0, TAU); c.fill();
+  c.strokeStyle = P.rim; c.lineWidth = Math.max(.5, L * .014);
+  c.beginPath(); c.ellipse(L * .38, -L * .01, L * .09, L * .085, 0, Math.PI * .6, Math.PI * 1.5); c.stroke();
+  c.fillStyle = '#0e0f0a';
+  c.beginPath(); c.ellipse(L * .4, -L * .035, L * .03, L * .04, -.2, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.7)'; dot(c, L * .392, -L * .058, L * .01);
+  c.strokeStyle = P.leg; c.lineWidth = Math.max(.45, L * .013);
+  for (const o of [-1, .4]) { const sw = Math.sin(ph * 1.8 + o) * L * .012;
+    c.beginPath(); c.moveTo(L * .43, -L * .03 + o * L * .02);
+    c.quadraticCurveTo(L * .52, -L * .07 + o * L * .035 + sw, L * .57, -L * .04 + o * L * .05 + sw);
+    c.stroke(); }
+}
 function drawTurtle(c, P, L, ph){
   /* Domed carapace with a marginal rim and scute seams; each species keeps
      its own silhouette — slider flat oval with the red ear patch, musk tall
@@ -3725,13 +3909,95 @@ function drawClam(c, P, L, ph){ const open = Math.max(0, Math.sin(ph * .25)) * .
   c.beginPath(); c.moveTo(-L * .46, 0); c.quadraticCurveTo(0, L * .045, L * .46, 0); c.stroke();
   c.restore(); }
 function drawNymph(c, P, L, ph){
-  c.strokeStyle = P.leg; c.lineWidth = Math.max(.6, L * .025); c.lineCap = 'round';
-  for (let i = 0; i < 3; i++) { const x = L * (.16 - i * .08), k = Math.sin(ph * 3 + i) * L * .03; c.beginPath(); c.moveTo(x, L * .02); c.lineTo(x + L * .06, L * .1 + k); c.lineTo(x + L * .02, L * .18); c.stroke(); c.beginPath(); c.moveTo(x, L * .02); c.lineTo(x - L * .06, L * .09 - k); c.lineTo(x - L * .1, L * .17); c.stroke(); }
-  for (let i = 5; i >= 0; i--) { c.fillStyle = i % 2 ? P.b1 : P.b2; c.beginPath(); c.ellipse(-L * .02 - i * L * .07, L * .01, L * .075 * (1 - i * .07), L * .06 * (1 - i * .06), 0, 0, TAU); c.fill(); }
-  c.fillStyle = P.b1; c.beginPath(); c.ellipse(L * .13, 0, L * .1, L * .07, 0, 0, TAU); c.fill();
-  c.fillStyle = P.pad; c.beginPath(); c.ellipse(L * .03, -L * .05, L * .13, L * .03, -.1, 0, TAU); c.fill();
-  c.fillStyle = P.b2; c.beginPath(); c.ellipse(L * .28, -L * .01, L * .08, L * .065, 0, 0, TAU); c.fill();
-  c.fillStyle = P.eye; dot(c, L * .31, -L * .04, L * .04); c.fillStyle = 'rgba(255,255,255,.5)'; dot(c, L * .32, -L * .05, L * .012); }
+  /* Dragonfly nymph: a stocky mottled abdomen tapering to three small
+     points, bulky thorax with two overlapping wing pads, a wide head
+     wrapped in compound eyes, and the folded labial mask under its chin. */
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  const breathe = Math.sin(ph * 1.3) * L * .006;
+  // six sprawling segmented legs, stepping slowly
+  c.strokeStyle = P.leg;
+  for (const [x0, dx, o, far] of [[.2, .1, 0, 0], [.1, .02, 2.1, 0], [0, -.1, 4.2, 0],
+                                  [.16, .08, 3.1, 1], [.06, 0, 5.2, 1], [-.04, -.12, 1.05, 1]]) {
+    const st = Math.sin(ph * 2 + o) * L * .02;
+    c.lineWidth = Math.max(.6, L * (far ? .02 : .026));
+    c.strokeStyle = far ? alpha(P.leg, .45) : P.leg;
+    c.beginPath(); c.moveTo(L * x0, L * .05);
+    c.lineTo(L * (x0 + dx * .4) + st, L * .15);
+    c.lineTo(L * (x0 + dx) + st * 1.5, L * .24); c.stroke();
+    c.lineWidth = Math.max(.4, L * .012);
+    c.beginPath(); c.moveTo(L * (x0 + dx) + st * 1.5, L * .24);
+    c.lineTo(L * (x0 + dx + .035) + st * 1.5, L * .265); c.stroke(); }
+  // tapered segmented abdomen with little side spines
+  const n = 7;
+  for (let i = n - 1; i >= 0; i--) {
+    const q = i / (n - 1);
+    const x = L * (.02 - i * .062), w = L * (.115 - q * .055) + breathe * (1 - q);
+    c.fillStyle = i % 2 ? P.b2 : P.b1;
+    c.beginPath();
+    c.moveTo(x + L * .038, -w * .8);
+    c.quadraticCurveTo(x + L * .05, 0, x + L * .038, w * .8);
+    c.quadraticCurveTo(x - L * .01, w, x - L * .042, w * .72);
+    c.quadraticCurveTo(x - L * .055, 0, x - L * .042, -w * .72);
+    c.quadraticCurveTo(x - L * .01, -w, x + L * .038, -w * .8);
+    c.closePath(); c.fill();
+    // mottled blotch and a pale dorsal stripe
+    c.fillStyle = 'rgba(40,32,16,.35)';
+    c.beginPath(); c.ellipse(x - L * .008, w * .3, L * .026, w * .3, .2, 0, TAU); c.fill();
+    c.fillStyle = 'rgba(240,232,200,.28)';
+    c.beginPath(); c.ellipse(x, -w * .72, L * .03, w * .14, -.05, 0, TAU); c.fill();
+    if (i > 1) { c.fillStyle = P.b1;
+      c.beginPath(); c.moveTo(x - L * .03, w * .62);
+      c.lineTo(x - L * .075, w * .95); c.lineTo(x - L * .012, w * .85);
+      c.closePath(); c.fill(); }
+  }
+  // three small points at the tail tip
+  c.fillStyle = P.b1;
+  for (const o of [-.5, 0, .5]) { c.beginPath();
+    c.moveTo(-L * .42, o * L * .045);
+    c.lineTo(-L * .5, o * L * .085);
+    c.lineTo(-L * .415, o * L * .045 + L * .028);
+    c.closePath(); c.fill(); }
+  // bulky thorax
+  c.fillStyle = lg(c, 0, -L * .16, 0, L * .14, [[0, P.b2], [1, P.b1]]);
+  c.beginPath(); c.ellipse(L * .1, -L * .01, L * .13, L * .135, -.08, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(40,32,16,.3)';
+  c.beginPath(); c.ellipse(L * .06, L * .05, L * .07, L * .05, .2, 0, TAU); c.fill();
+  // two overlapping wing pads lying back over the abdomen
+  for (const [dx, dy, col] of [[-.015, -.028, alpha(P.pad, .65)], [.01, 0, P.pad]]) {
+    c.fillStyle = col;
+    c.beginPath();
+    c.moveTo(L * (.17 + dx), -L * .1 + dy);
+    c.bezierCurveTo(L * (.05 + dx), -L * .17 + dy, -L * (.14 - dx), -L * .15 + dy, -L * (.2 - dx), -L * .07 + dy);
+    c.bezierCurveTo(-L * (.1 - dx), -L * .045 + dy, L * (.08 + dx), -L * .04 + dy, L * (.17 + dx), -L * .1 + dy);
+    c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(38,30,14,.75)'; c.lineWidth = Math.max(.6, L * .014);
+    c.beginPath(); c.moveTo(L * (.15 + dx), -L * .095 + dy);
+    c.quadraticCurveTo(-L * .02, -L * .115 + dy, -L * (.18 - dx), -L * .07 + dy); c.stroke(); }
+  // wide head wrapped in compound eyes
+  c.fillStyle = P.b1;
+  c.beginPath(); c.ellipse(L * .27, -L * .03, L * .1, L * .095, 0, 0, TAU); c.fill();
+  c.fillStyle = P.eye;
+  c.beginPath(); c.ellipse(L * .3, -L * .055, L * .068, L * .07, -.15, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(120,130,80,.5)';
+  c.beginPath(); c.ellipse(L * .315, -L * .075, L * .04, L * .038, -.15, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.7)'; dot(c, L * .285, -L * .1, L * .014);
+  // folded labial mask under the chin, ready to shoot out
+  c.fillStyle = P.b2;
+  c.beginPath();
+  c.moveTo(L * .2, L * .045); c.lineTo(L * .35, L * .05);
+  c.quadraticCurveTo(L * .38, L * .085, L * .34, L * .1);
+  c.lineTo(L * .21, L * .095);
+  c.quadraticCurveTo(L * .18, L * .07, L * .2, L * .045);
+  c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(50,42,20,.55)'; c.lineWidth = Math.max(.5, L * .011);
+  c.beginPath(); c.moveTo(L * .22, L * .072); c.lineTo(L * .35, L * .075); c.stroke();
+  // short bristle antennae
+  c.strokeStyle = P.leg; c.lineWidth = Math.max(.45, L * .013);
+  for (const o of [-.6, .3]) { const sw = Math.sin(ph * 1.7 + o * 3) * L * .01;
+    c.beginPath(); c.moveTo(L * .35, -L * .06 + o * L * .03);
+    c.quadraticCurveTo(L * .43, -L * .1 + o * L * .04 + sw, L * .47, -L * .08 + o * L * .06 + sw);
+    c.stroke(); }
+}
 function drawLed(c, P, L, ph){ c.fillStyle = alpha(P.led, .35 + .25 * Math.sin(ph * 3)); dot(c, L * .3, -L * .08, L * .07); c.fillStyle = P.led; dot(c, L * .3, -L * .08, L * .03); }
 function drawFrog(c, P, L, ph){
   const k = (Math.sin(ph * 1.4) + 1) / 2;
@@ -12076,7 +12342,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.19.12', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.20.1', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
