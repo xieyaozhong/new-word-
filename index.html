@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.20.5">
+<meta name="application-version" content="2026.12.20.6">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4008,19 +4008,93 @@ function drawNymph(c, P, L, ph){
 }
 function drawLed(c, P, L, ph){ c.fillStyle = alpha(P.led, .35 + .25 * Math.sin(ph * 3)); dot(c, L * .3, -L * .08, L * .07); c.fillStyle = P.led; dot(c, L * .3, -L * .08, L * .03); }
 function drawFrog(c, P, L, ph){
-  const k = (Math.sin(ph * 1.4) + 1) / 2;
-  const leg = (col, off) => { c.strokeStyle = col; c.fillStyle = col; c.lineWidth = L * .065; c.lineCap = 'round'; c.lineJoin = 'round';
-    const hx = -L * .18, hy = L * .04 + off, kx = hx - L * (.1 + .12 * k), ky = hy + L * (.12 - .06 * k), fx = kx - L * (.05 + .2 * k), fy = ky - L * (.1 - .08 * k);
-    c.beginPath(); c.moveTo(hx, hy); c.lineTo(kx, ky); c.lineTo(fx, fy); c.stroke();
-    c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx - L * .11, fy - L * .06); c.lineTo(fx - L * .09, fy + L * .06); c.closePath(); c.fill(); };
-  leg(P.b1dark, -L * .03);
-  c.fillStyle = lg(c, 0, -L * .14, 0, L * .14, [[0,P.b1],[1,P.b2]]);
-  c.beginPath(); c.ellipse(0, 0, L * .26, L * .14, 0, 0, TAU); c.fill();
-  c.beginPath(); c.ellipse(L * .24, -L * .01, L * .12, L * .095, 0, 0, TAU); c.fill();
-  c.save(); c.beginPath(); c.ellipse(0, 0, L * .26, L * .14, 0, 0, TAU); c.clip(); c.fillStyle = P.spot; for (const q of P.spots) dot(c, q[0] * L * .25, q[1] * L * .12, L * .022); c.restore();
-  leg(P.b1, L * .02);
-  c.strokeStyle = P.b1; c.lineWidth = L * .035; c.beginPath(); c.moveTo(L * .14, L * .08); c.lineTo(L * .22 + Math.sin(ph * 1.4) * L * .03, L * .17); c.stroke();
-  c.fillStyle = '#1a1a1a'; dot(c, L * .29, -L * .08, L * .025); c.fillStyle = 'rgba(255,255,255,.6)'; dot(c, L * .295, -L * .087, L * .008);
+  /* African dwarf frog: flattened mottled body with a pointed snout, tiny
+     eyes on top of the head, lateral-line stitches along the flank, slim
+     unwebbed front fingers, and big webbed hind feet tipped with claws.
+     The hind legs fold against the body, then kick straight back. */
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  const k = Math.pow((Math.sin(ph * 1.4) + 1) / 2, 1.5);
+  const hind = (col, dy, kk) => {
+    const hip = [-L * .12, L * .02 + dy];
+    const knee = [lerp(-L * .02, -L * .37, kk), lerp(L * .135, L * .005, kk) + dy];
+    const ank = [lerp(-L * .35, -L * .565, kk), lerp(L * .17, L * .03, kk) + dy];
+    // thick tapered thigh, slimmer shin
+    c.strokeStyle = col; c.lineWidth = L * .088;
+    c.beginPath(); c.moveTo(hip[0], hip[1]);
+    c.quadraticCurveTo((hip[0] + knee[0]) / 2, (hip[1] + knee[1]) / 2 - L * .035, knee[0], knee[1]); c.stroke();
+    c.lineWidth = L * .042;
+    c.beginPath(); c.moveTo(knee[0], knee[1]); c.lineTo(ank[0], ank[1]); c.stroke();
+    // webbed foot: a fan that opens on the kick, toes with dark claws
+    const base = Math.atan2(ank[1] - knee[1], ank[0] - knee[0]);
+    const spread = lerp(.5, .85, kk), fl = L * .165;
+    const toe = i => { const a = base + (i - 2) * spread / 2;
+      return [ank[0] + Math.cos(a) * fl * (1 - Math.abs(i - 2) * .13),
+              ank[1] + Math.sin(a) * fl * (1 - Math.abs(i - 2) * .13), a]; };
+    c.fillStyle = alpha(col, .8); c.beginPath(); c.moveTo(ank[0], ank[1]);
+    for (let i = 0; i <= 4; i++) { const t = toe(i); c.lineTo(t[0], t[1]); }
+    c.closePath(); c.fill();
+    c.strokeStyle = alpha(col, .95); c.lineWidth = Math.max(.5, L * .016);
+    for (let i = 0; i <= 4; i++) { const t = toe(i);
+      c.beginPath(); c.moveTo(ank[0], ank[1]); c.lineTo(t[0], t[1]); c.stroke();
+      if (i >= 1 && i <= 3) { c.strokeStyle = 'rgba(25,22,16,.9)'; c.lineWidth = Math.max(.5, L * .014);
+        c.beginPath(); c.moveTo(t[0], t[1]);
+        c.lineTo(t[0] + Math.cos(t[2]) * L * .028, t[1] + Math.sin(t[2]) * L * .028); c.stroke();
+        c.strokeStyle = alpha(col, .95); c.lineWidth = Math.max(.5, L * .016); } }
+  };
+  const arm = (col, dy, sway) => {
+    const sh = [L * .2, L * .07 + dy], el = [L * .24, L * .155 + dy];
+    const wr = [L * .325 + sway, L * .195 + dy];
+    c.strokeStyle = col; c.lineWidth = L * .04;
+    c.beginPath(); c.moveTo(sh[0], sh[1]); c.lineTo(el[0], el[1]); c.stroke();
+    c.lineWidth = L * .03;
+    c.beginPath(); c.moveTo(el[0], el[1]); c.lineTo(wr[0], wr[1]); c.stroke();
+    // four long unwebbed fingers
+    c.lineWidth = Math.max(.5, L * .015);
+    for (let i = 0; i < 4; i++) { const a = .15 + i * .38;
+      c.beginPath(); c.moveTo(wr[0], wr[1]);
+      c.quadraticCurveTo(wr[0] + Math.cos(a) * L * .045, wr[1] + Math.sin(a) * L * .045,
+                         wr[0] + Math.cos(a) * L * .085, wr[1] + Math.sin(a) * L * .085 + L * .012);
+      c.stroke(); }
+  };
+  hind(P.b1dark, -L * .045, Math.pow((Math.sin(ph * 1.4 + .7) + 1) / 2, 1.5));
+  arm(P.b1dark, -L * .04, Math.sin(ph * 1.4 + .7) * L * .02);
+  // body: pointed snout, flat back, rounded rump, pale belly
+  const body = () => { c.beginPath();
+    c.moveTo(L * .455, -L * .005);
+    c.quadraticCurveTo(L * .4, -L * .085, L * .28, -L * .115);
+    c.quadraticCurveTo(L * .02, -L * .175, -L * .18, -L * .135);
+    c.quadraticCurveTo(-L * .31, -L * .1, -L * .315, -L * .01);
+    c.quadraticCurveTo(-L * .31, L * .09, -L * .16, L * .12);
+    c.quadraticCurveTo(L * .1, L * .16, L * .32, L * .09);
+    c.quadraticCurveTo(L * .43, L * .045, L * .455, -L * .005);
+    c.closePath(); };
+  body(); c.fillStyle = lg(c, 0, -L * .15, 0, L * .15, [[0, P.b1], [.62, P.b1], [1, P.b2]]); c.fill();
+  c.save(); body(); c.clip();
+  // soft mottled blotches, not holes
+  if (P.spots) for (let i = 0; i < P.spots.length; i++) { const q = P.spots[i];
+    c.fillStyle = alpha(P.spot, .5);
+    c.beginPath(); c.ellipse(q[0] * L * .3, q[1] * L * .1 - L * .02, L * (.035 + (i % 3) * .014), L * .026, q[0] * 2, 0, TAU); c.fill(); }
+  // pale belly wash and a soft back highlight
+  c.fillStyle = 'rgba(245,242,225,.4)';
+  c.beginPath(); c.ellipse(L * .05, L * .13, L * .34, L * .07, 0, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.16)';
+  c.beginPath(); c.ellipse(-L * .02, -L * .115, L * .26, L * .035, -.04, 0, TAU); c.fill();
+  // lateral-line stitches
+  c.strokeStyle = 'rgba(240,238,215,.4)'; c.lineWidth = Math.max(.5, L * .009);
+  for (let i = 0; i < 8; i++) { const x = L * (.24 - i * .058);
+    c.beginPath(); c.moveTo(x, -L * .004); c.lineTo(x - L * .014, L * .014); c.stroke(); }
+  c.restore();
+  hind(P.b1, L * .012, k);
+  arm(P.b1, L * .008, Math.sin(ph * 1.4) * L * .02);
+  // mouth line, nostril, and the tiny eye on top of the head
+  c.strokeStyle = 'rgba(30,30,20,.5)'; c.lineWidth = Math.max(.5, L * .012);
+  c.beginPath(); c.moveTo(L * .45, L * .012);
+  c.quadraticCurveTo(L * .38, L * .038, L * .3, L * .032); c.stroke();
+  c.fillStyle = 'rgba(30,30,20,.55)'; dot(c, L * .415, -L * .038, L * .009);
+  c.fillStyle = P.b1; c.beginPath(); c.ellipse(L * .315, -L * .1, L * .042, L * .034, -.15, 0, TAU); c.fill();
+  c.fillStyle = '#8a6a28'; dot(c, L * .325, -L * .102, L * .026);
+  c.fillStyle = '#16140e'; dot(c, L * .33, -L * .102, L * .017);
+  c.fillStyle = 'rgba(255,255,255,.9)'; dot(c, L * .322, -L * .112, L * .007);
 }
 /* ---------- Expansion 46: drawing for new species, new gene effects, plant variants ---------- */
 const mixC = (a, b, t) => { const p = parseCol(a), q = parseCol(b); if (!p || !q) return t < .5 ? a : b; return colStr(lerp(p[0], q[0], t), lerp(p[1], q[1], t), lerp(p[2], q[2], t), lerp(p[3], q[3], t)); };
@@ -6199,24 +6273,113 @@ function drawFish(c, sp, P, L, ph, amp, ex){
     if (!P.noBarbel) { c.strokeStyle = P.b2; c.beginPath(); c.moveTo(L * .47, -H * .02); c.lineTo(L * .58, -H * .3 + w * L * .01); c.moveTo(L * .46, 0); c.lineTo(L * .57, -H * .14); c.stroke(); }
     pectoral(c, L, H, ph, P.fin); eye(c, L * .38, -H * .16, L * .035, P);
   } else if (tpl === 'axolotl') {
-    const H = L * .24;
-    const leg = (x, o) => { c.save(); c.translate(x, H * .3); c.rotate(.5 + Math.sin(ph * 1.2 + o) * .35); c.fillStyle = P.b1; c.fillRect(-L * .015, 0, L * .03, L * .1); dot(c, 0, L * .1, L * .025); c.restore(); };
-    leg(L * .14, Math.PI); leg(-L * .12, 0);
-    c.fillStyle = P.fin; c.beginPath(); c.moveTo(-L * .05, -H * .5); c.quadraticCurveTo(-L * .3, -H * .95 + w * L * .03, -L * .55, w * L * .06); c.quadraticCurveTo(-L * .3, H * .75 + w * L * .03, -L * .05, H * .42); c.closePath(); c.fill();
-    c.fillStyle = lg(c, 0, -H/2, 0, H/2, [[0,P.b1],[1,P.b2]]);
-    c.beginPath(); c.moveTo(-L * .05, -H * .3); c.quadraticCurveTo(-L * .3, -H * .25 + w * L * .02, -L * .5, w * L * .05); c.quadraticCurveTo(-L * .3, H * .25 + w * L * .02, -L * .05, H * .3); c.closePath(); c.fill();
-    c.beginPath(); c.ellipse(L * .08, 0, L * .22, H * .5, 0, 0, TAU); c.fill();
-    c.beginPath(); c.ellipse(L * .34, -H * .02, L * .15, H * .58, 0, 0, TAU); c.fill();
-    if (P.belly) { c.save(); c.beginPath(); c.ellipse(L * .08, 0, L * .22, H * .5, 0, 0, TAU); c.ellipse(L * .34, -H * .02, L * .15, H * .58, 0, 0, TAU); c.clip(); c.fillStyle = P.belly; c.fillRect(-L * .16, H * .14, L * .64, H * .5); c.restore();
-      c.fillStyle = 'rgba(20,15,10,.35)'; for (let i = 0; i < 6; i++) dot(c, L * (.24 - i * .07), -H * (.2 - (i % 2) * .08), L * .012); }
-    c.strokeStyle = P.gill; c.fillStyle = P.gill; c.lineWidth = Math.max(1, L * .022);
-    if (P.gill !== 'none') for (let i = 0; i < 3; i++) { const a = -2.25 + i * .42 + Math.sin(ph * .8 + i) * .08, x0 = L * .26, y0 = -H * .32, x1 = x0 + Math.cos(a) * L * .17, y1 = y0 + Math.sin(a) * L * .17;
-      c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
-      for (let k = 1; k <= 4; k++) { const t = k / 4.5, px = lerp(x0, x1, t), py = lerp(y0, y1, t), nx = Math.cos(a + 1.57) * L * .022, ny = Math.sin(a + 1.57) * L * .022; dot(c, px + nx, py + ny, L * .017); dot(c, px - nx, py - ny, L * .017); } }
-    leg(L * .2, 0); leg(-L * .06, Math.PI);
-    c.fillStyle = P.iris; dot(c, L * .41, -H * .12, L * .028);
-    c.strokeStyle = alpha(P.iris, .45); c.lineWidth = Math.max(.6, L * .01); c.beginPath(); c.arc(L * .4, H * .02, L * .07, .4, 1.3); c.stroke();
-  } else if (tpl === 'puffer') {
+    /* Axolotl and fire-belly newt share a body: broad flat head, smooth
+       trunk with costal grooves, little walking legs with toes, and a
+       fin-folded tail. The axolotl wears three feathery gill stalks;
+       the newt instead shows a curved orange belly with dark spots. */
+    const H = L * .24, newt = P.gill === 'none';
+    const sway = Math.sin(ph * 1.1);
+    const leg = (x, front, far) => {
+      const col = far ? alpha(P.b1, .55) : P.b1;
+      const step = Math.sin(ph * 1.6 + (front ? 0 : Math.PI) + (far ? Math.PI : 0)) * L * .022;
+      const hip = [x, H * .34], knee = [x + (front ? L * .045 : -L * .05) + step * .4, H * .72];
+      const foot = [knee[0] + (front ? L * .055 : L * .04) + step, H * .98];
+      c.strokeStyle = col; c.lineWidth = L * (front ? .04 : .048);
+      c.beginPath(); c.moveTo(hip[0], hip[1]); c.lineTo(knee[0], knee[1]); c.stroke();
+      c.lineWidth = L * .032;
+      c.beginPath(); c.moveTo(knee[0], knee[1]); c.lineTo(foot[0], foot[1]); c.stroke();
+      // toes: four on the front feet, five on the hind
+      c.lineWidth = Math.max(.5, L * .013);
+      const n = front ? 4 : 5;
+      for (let i = 0; i < n; i++) { const a = -.5 + i * (1.15 / (n - 1));
+        c.beginPath(); c.moveTo(foot[0], foot[1]);
+        c.lineTo(foot[0] + Math.cos(a) * L * .042, foot[1] + Math.sin(a) * L * .03 + L * .012);
+        c.stroke(); }
+    };
+    leg(L * .17, true, true); leg(-L * .16, false, true);
+    // tail fin fold, translucent, wavy edge, rounded tip
+    const tw = w * L * .05;
+    c.fillStyle = P.fin; c.beginPath();
+    c.moveTo(-L * .06, -H * .5);
+    c.quadraticCurveTo(-L * .3, -H * (newt ? .66 : .74) + tw * .4, -L * .48, -H * .34 + tw);
+    c.quadraticCurveTo(-L * .575, -H * .05 + tw, -L * .56, H * .26 + tw);
+    c.quadraticCurveTo(-L * .47, H * .66 + tw, -L * .28, H * .62 + tw * .4);
+    c.quadraticCurveTo(-L * .14, H * .58, -L * .06, H * .48);
+    c.closePath(); c.fill();
+    // one smooth body path: blunt snout, broad head, tapering trunk
+    const body = () => { c.beginPath();
+      c.moveTo(L * .485, -H * .06);
+      c.quadraticCurveTo(L * .49, -H * .46, L * .36, -H * .62);
+      c.quadraticCurveTo(L * .18, -H * .68, L * .02, -H * .56);
+      c.quadraticCurveTo(-L * .08, -H * .5, -L * .12, -H * .48);
+      c.quadraticCurveTo(-L * .34, -H * .34 + tw * .5, -L * .52, -H * .1 + tw);
+      c.quadraticCurveTo(-L * .545, H * .08 + tw, -L * .5, H * .24 + tw);
+      c.quadraticCurveTo(-L * .3, H * .44 + tw * .5, -L * .1, H * .52);
+      c.quadraticCurveTo(L * .16, H * .62, L * .34, H * .44);
+      c.quadraticCurveTo(L * .47, H * .3, L * .485, -H * .06);
+      c.closePath(); };
+    body(); c.fillStyle = lg(c, 0, -H * .62, 0, H * .62, [[0, P.b1], [.55, P.b1], [1, P.b2]]); c.fill();
+    c.save(); body(); c.clip();
+    if (newt) {
+      // curved orange belly hugging the body outline, with dark spots
+      c.fillStyle = P.belly; c.beginPath();
+      c.moveTo(L * .47, H * .02);
+      c.quadraticCurveTo(L * .28, H * .4, L * .02, H * .44);
+      c.quadraticCurveTo(-L * .28, H * .46, -L * .46, H * .26 + tw * .6);
+      c.lineTo(-L * .46, H * .75); c.lineTo(L * .47, H * .75);
+      c.closePath(); c.fill();
+      c.fillStyle = 'rgba(35,22,14,.75)';
+      for (let i = 0; i < 9; i++) dot(c, L * (.38 - i * .098), H * (.52 + ((i * 37) % 3) * .07), L * (.013 + (i % 3) * .004));
+      // rough warty skin on the back
+      c.fillStyle = 'rgba(0,0,0,.28)';
+      for (let i = 0; i < 14; i++) dot(c, L * (.3 - i * .055), -H * (.34 + (i % 3) * .1), L * .011);
+    } else {
+      // faint speckles and a soft cheek blush
+      c.fillStyle = alpha(P.gill, .16);
+      for (let i = 0; i < 12; i++) dot(c, L * (.3 - i * .062), -H * (.3 - (i % 3) * .16), L * .013);
+      c.fillStyle = alpha(P.gill, .2);
+      c.beginPath(); c.ellipse(L * .36, H * .16, L * .055, H * .17, 0, 0, TAU); c.fill();
+    }
+    // costal grooves along the flank
+    c.strokeStyle = 'rgba(0,0,0,.07)'; c.lineWidth = Math.max(.5, L * .01);
+    for (let i = 0; i < 6; i++) { const x = L * (.06 - i * .06);
+      c.beginPath(); c.moveTo(x, -H * .3);
+      c.quadraticCurveTo(x - L * .02, 0, x, H * .28); c.stroke(); }
+    c.fillStyle = 'rgba(255,255,255,.18)';
+    c.beginPath(); c.ellipse(L * .12, -H * .48, L * .24, H * .13, -.05, 0, TAU); c.fill();
+    c.restore();
+    leg(L * .23, true, false); leg(-L * .1, false, false);
+    if (!newt) {
+      // three feathery gill stalks fanning up and back from the head
+      for (let i = 0; i < 3; i++) {
+        const a0 = -2.62 + i * .52 + Math.sin(ph * .9 + i * 1.1) * .07;
+        const x0 = L * .26, y0 = -H * (.34 - i * .2), len = L * (.27 - i * .02);
+        const bend = .35 + sway * .05;
+        const pt = t => { const a = a0 + bend * t * t;
+          return [x0 + Math.cos(a) * len * t, y0 + Math.sin(a) * len * t, a]; };
+        // filaments first, longest mid-stalk, so the plume reads feathery
+        c.strokeStyle = alpha(P.gill, .8); c.lineWidth = Math.max(.5, L * .013);
+        for (let k2 = 1; k2 <= 11; k2++) { const t = k2 / 11.5, p = pt(t);
+          const fl = L * .068 * Math.sin(Math.PI * Math.min(1, t * 1.12));
+          for (const s2 of [-1, 1]) { const fa = p[2] + s2 * 1.15;
+            c.beginPath(); c.moveTo(p[0], p[1]);
+            c.quadraticCurveTo(p[0] + Math.cos(fa) * fl * .6, p[1] + Math.sin(fa) * fl * .6,
+                               p[0] + Math.cos(fa + s2 * .35) * fl, p[1] + Math.sin(fa + s2 * .35) * fl);
+            c.stroke(); } }
+        // tapered stalk over the filament roots
+        for (let k2 = 0; k2 < 6; k2++) { const p = pt(k2 / 6), q = pt((k2 + 1) / 6);
+          c.strokeStyle = P.gill; c.lineWidth = L * .03 * (1 - k2 / 6 * .72);
+          c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); }
+      }
+    }
+    // bead eye and the axolotl smile
+    c.fillStyle = P.iris; dot(c, L * .4, -H * .16, L * .027);
+    c.fillStyle = '#141210'; dot(c, L * .405, -H * .16, L * .016);
+    c.fillStyle = 'rgba(255,255,255,.92)'; dot(c, L * .393, -H * .2, L * .008);
+    c.strokeStyle = alpha(P.iris, .5); c.lineWidth = Math.max(.5, L * .011);
+    c.beginPath(); c.arc(L * .4, H * .02, L * .068, .35, 1.45); c.stroke();
+    c.fillStyle = 'rgba(0,0,0,.35)'; dot(c, L * .465, -H * .14, L * .008);
+} else if (tpl === 'puffer') {
     const pf = (ex && ex.puffK) || 0, R = L * .36 * (1 + pf * .35);
     c.save(); c.translate(-R * .95, 0); c.rotate(w * .4); c.fillStyle = P.fin; c.beginPath(); c.moveTo(0, -L * .05); c.quadraticCurveTo(-L * .12, -L * .12, -L * .16, -L * .08); c.quadraticCurveTo(-L * .14, 0, -L * .16, L * .08); c.quadraticCurveTo(-L * .12, L * .12, 0, L * .05); c.closePath(); c.fill(); c.restore();
     c.fillStyle = P.fin; c.beginPath(); c.moveTo(-R * .4, -R * .8); c.quadraticCurveTo(-R * .6, -R * 1.15 + w2 * L * .02, -R * .85, -R * .6); c.closePath(); c.fill();
@@ -12590,7 +12753,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.20.5', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.20.6', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
