@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.20.2">
+<meta name="application-version" content="2026.12.20.3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1584,6 +1584,7 @@ const DECOS = {
   riverpostcards:{name:'河川明信片架',price:640,comfort:16,w:152,h:108,desc:'木架上掛著四張手繪明信片：淡水河的紅樹林夕照、濁水溪的西螺大橋、秀姑巒溪的泛舟急流、高屏溪的斜張橋。魚兒偶爾會游近，一張一張慢慢看，像在挑下一趟旅行。'},
   lavenderwindow:{name:'薰衣草小窗',price:680,comfort:17,w:118,h:126,desc:'拱形木窗掛著薰衣草色的窗簾，窗外是月亮、星星和遠遠的山。夜裡窗邊會透出暖暖的光，魚兒偶爾會游近，停在窗前看一會兒外面，像在想下一趟旅行。'},
   capybaraonsen:{name:'礁溪溫泉水豚池',price:720,comfort:18,w:148,h:104,desc:'石頭圍成的小溫泉池，水面冒著白白的蒸氣，一隻水豚閉著眼睛泡在裡面，頭上還頂著一顆柚子。冬天魚兒偶爾會游近蒸氣邊，停下來暖一暖，像在礁溪過冬。'},
+  solsticetangyuan:{name:'冬至湯圓小桌',price:580,comfort:17,w:136,h:100,desc:'矮木桌上放著一大碗薑汁湯圓，紅的白的浮在熱湯裡，旁邊擱著湯匙和一小碟紅棗。蒸氣慢慢升起來，魚兒偶爾會游近碗邊，像在等冬至的第一口甜。'},
   catcourtyard:{name:'貓咪庭院',price:880,comfort:18,w:152,h:98,desc:'小長椅上睡著一隻橘貓，旁邊放著一杯還冒著熱氣的茶。魚兒偶爾會好奇地游近，看看貓醒了沒；牠睡一睡還會伸個懶腰、打個哈欠，再縮回去繼續睡。'},
   marimo: {name:'毬藻',   price:30,  comfort:6,  w:32,  h:30,  desc:'毛茸茸的綠色小球。'},
   rock:   {name:'青龍石', price:60,  comfort:6,  w:84,  h:52,  desc:'水草造景常用的灰色紋路石。'},
@@ -6678,6 +6679,119 @@ function drawDecoShape(c, dc, t){
       c.bezierCurveTo(-42 + Math.sin(t * .9 + 4) * 2.4, -40, -30 - Math.sin(t * .9 + 4) * 2.4, -48, -37 + Math.sin(t * .9 + 5) * 2.4, -58);
       c.stroke();
       break; }
+case 'solsticetangyuan': {
+      const night = rt.lightK < .5;
+      c.fillStyle = 'rgba(8,24,20,.2)'; c.beginPath(); c.ellipse(0, -1, 64, 5, 0, 0, TAU); c.fill();
+      if (night) { c.save(); c.globalCompositeOperation = 'lighter';
+        c.fillStyle = rg(c, -8, -58, 0, -8, -58, 82, [[0,'rgba(255,205,140,.30)'],[1,'rgba(255,205,140,0)']]);
+        c.fillRect(-88, -128, 176, 128); c.restore(); }
+      // low wooden table, lavender runner with a gold edge
+      c.fillStyle = '#6f4a2c';
+      for (const lx of [-52, 46]) { rr(c, lx, -30, 7, 30, 2.4); c.fill(); }
+      c.fillStyle = 'rgba(90,60,35,.85)'; rr(c, -52, -13, 105, 4, 2); c.fill();
+      c.fillStyle = lg(c, 0, -40, 0, -28, [[0,'#c49a68'],[.55,'#a87c4e'],[1,'#7a5330']]);
+      rr(c, -64, -39, 128, 10, 3.4); c.fill();
+      c.strokeStyle = 'rgba(70,45,25,.5)'; c.lineWidth = 1; rr(c, -64, -39, 128, 10, 3.4); c.stroke();
+      c.strokeStyle = 'rgba(122,83,48,.55)'; c.lineWidth = 1.1;
+      for (const gy of [-35.6, -32.4]) { c.beginPath(); c.moveTo(-60, gy); c.quadraticCurveTo(0, gy + 1.2, 60, gy); c.stroke(); }
+      c.fillStyle = lg(c, -44, -42, 34, -30, [[0,'#b7a3dd'],[1,'#8a73b8']]);
+      c.beginPath(); c.moveTo(-46, -41); c.lineTo(36, -41); c.lineTo(33, -30); c.quadraticCurveTo(-5, -27.4, -43, -30); c.closePath(); c.fill();
+      c.strokeStyle = '#e8c27b'; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(-43, -30.6); c.quadraticCurveTo(-5, -28, 33, -30.6); c.stroke();
+      // steam first, so it rises behind the spoon
+      c.lineCap = 'round';
+      for (const [sx, ph, wd] of [[-34, 0, 3.4], [-12, 2.1, 4.2], [10, 4.0, 3.2]]) {
+        const sw = Math.sin(t * 1.05 + ph);
+        c.strokeStyle = 'rgba(240,248,255,.30)'; c.lineWidth = wd + 2.2;
+        c.beginPath(); c.moveTo(sx, -66);
+        c.bezierCurveTo(sx - 6 + sw * 3, -76, sx + 6 - sw * 3, -84, sx - 2 + sw * 4, -95); c.stroke();
+        c.strokeStyle = 'rgba(250,253,255,.55)'; c.lineWidth = wd * .55;
+        c.beginPath(); c.moveTo(sx, -66);
+        c.bezierCurveTo(sx - 6 + sw * 3, -76, sx + 6 - sw * 3, -84, sx - 2 + sw * 4, -95); c.stroke(); }
+      // the big bowl: porcelain foot, belly, blue rim band
+      c.fillStyle = '#d9cfba'; c.beginPath(); c.ellipse(-12, -40, 17, 3.4, 0, 0, TAU); c.fill();
+      c.fillStyle = lg(c, -50, -66, 26, -38, [[0,'#fdfaf2'],[.6,'#f2ead8'],[1,'#d9cdb2']]);
+      c.beginPath(); c.moveTo(-50, -64);
+      c.bezierCurveTo(-48, -47, -32, -39, -12, -39);
+      c.bezierCurveTo(8, -39, 24, -47, 26, -64);
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(150,130,100,.45)'; c.lineWidth = 1.1;
+      c.beginPath(); c.moveTo(-50, -64); c.bezierCurveTo(-48, -47, -32, -39, -12, -39);
+      c.bezierCurveTo(8, -39, 24, -47, 26, -64); c.stroke();
+      // painted plum sprig on the belly
+      c.strokeStyle = '#8a5a44'; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(-30, -45); c.quadraticCurveTo(-18, -53, -4, -51); c.stroke();
+      for (const [fx, fy] of [[-26,-50],[-16,-53.4],[-6,-50.6]]) {
+        c.fillStyle = '#e87a8a';
+        for (let i = 0; i < 5; i++) { const a = i * TAU / 5 - .5;
+          c.beginPath(); c.ellipse(fx + Math.cos(a) * 2.5, fy + Math.sin(a) * 2.5, 2.2, 1.7, a, 0, TAU); c.fill(); }
+        c.fillStyle = '#f2c94c'; dot(c, fx, fy, 1.1); }
+      // ginger soup surface
+      c.fillStyle = lg(c, -50, -70, 26, -58, [[0,'#e8a85e'],[.55,'#d98f42'],[1,'#c47a34']]);
+      c.beginPath(); c.ellipse(-12, -64, 38, 7.4, 0, 0, TAU); c.fill();
+      c.strokeStyle = '#3a5a8a'; c.lineWidth = 2.6;
+      c.beginPath(); c.ellipse(-12, -64.4, 38.6, 7.8, 0, Math.PI * .04, Math.PI * .96); c.stroke();
+      c.strokeStyle = 'rgba(255,240,210,.75)'; c.lineWidth = 1.4;
+      c.beginPath(); c.ellipse(-12, -64.8, 30, 5.2, 0, Math.PI * 1.08, Math.PI * 1.62); c.stroke();
+      // red and white tangyuan bobbing in the soup, clipped to the surface
+      c.save(); c.beginPath(); c.ellipse(-12, -64, 37, 7.2, 0, 0, TAU); c.clip();
+      const balls = [[-39,-64.6,5.2,'#f6f0e2'],[-27,-63.2,5.8,'#f2a7b8'],[-15,-65,5.4,'#f6f0e2'],
+                     [-3,-63,6,'#f6f0e2'],[10,-64.8,5,'#f2a7b8'],[-33,-60.6,4.6,'#f2a7b8'],
+                     [-9,-60.2,4.8,'#f2a7b8'],[4,-60.6,4.5,'#f6f0e2'],[17,-61.4,4.2,'#f6f0e2']];
+      balls.forEach(([bx, by, br, tone], i) => {
+        const yy = by + Math.sin(t * 1.2 + i * 1.7 + (dc.seed % 3)) * .55;
+        c.fillStyle = tone; dot(c, bx, yy, br);
+        c.fillStyle = 'rgba(190,120,90,.28)'; c.beginPath(); c.ellipse(bx, yy + br * .62, br * .82, br * .34, 0, 0, TAU); c.fill();
+        c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.ellipse(bx - br * .34, yy - br * .38, br * .3, br * .2, -.5, 0, TAU); c.fill(); });
+      // ginger slices and red dates floating along the edge
+      for (const [gx, gy] of [[-45,-61.6],[18,-61.8]]) {
+        c.fillStyle = '#f2d492'; c.beginPath(); c.ellipse(gx, gy, 4.6, 2.2, .4, 0, TAU); c.fill();
+        c.strokeStyle = 'rgba(190,150,80,.7)'; c.lineWidth = .9;
+        c.beginPath(); c.ellipse(gx, gy, 2.8, 1.2, .4, 0, TAU); c.stroke(); }
+      for (const [dx, dy] of [[-20,-60.2],[16,-66.4]]) {
+        c.fillStyle = '#a83a2e'; c.beginPath(); c.ellipse(dx, dy, 3.6, 2.7, .3, 0, TAU); c.fill();
+        c.fillStyle = 'rgba(255,220,200,.7)'; c.beginPath(); c.ellipse(dx - 1.2, dy - 1, 1.4, .8, -.4, 0, TAU); c.fill(); }
+      c.restore();
+      // porcelain spoon resting across the rim, one white ball aboard
+      c.save(); c.translate(20, -62); c.rotate(-.30);
+      c.fillStyle = lg(c, 0, -6, 0, 6, [[0,'#fdfaf2'],[1,'#ddd2ba']]);
+      c.beginPath(); c.ellipse(0, 0, 11, 5.6, 0, 0, TAU); c.fill();
+      c.fillStyle = '#e8ddc8'; c.beginPath(); c.ellipse(-1, -.6, 8.4, 3.9, 0, 0, TAU); c.fill();
+      c.fillStyle = '#f6f0e2'; dot(c, -2, -3.4, 4.6);
+      c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.ellipse(-3.6, -5.2, 1.5, 1, -.5, 0, TAU); c.fill();
+      c.fillStyle = lg(c, 8, -3, 34, 3, [[0,'#f2ead8'],[1,'#d9cdb2']]);
+      c.beginPath(); c.moveTo(8, -2.6); c.lineTo(33, -1.6); c.quadraticCurveTo(36, 0, 33, 1.8); c.lineTo(8, 2.8); c.closePath(); c.fill();
+      c.strokeStyle = '#3a5a8a'; c.lineWidth = 1.3;
+      c.beginPath(); c.moveTo(14, -2.2); c.lineTo(15, 2.4); c.stroke();
+      c.restore();
+      // small side dish of red dates and a ginger knob
+      c.fillStyle = '#d9cfba'; c.beginPath(); c.ellipse(48, -39.4, 14, 2.8, 0, 0, TAU); c.fill();
+      c.fillStyle = lg(c, 34, -48, 62, -38, [[0,'#fdfaf2'],[1,'#ddd2ba']]);
+      c.beginPath(); c.moveTo(35, -46); c.quadraticCurveTo(38, -39, 48, -39); c.quadraticCurveTo(58, -39, 61, -46); c.closePath(); c.fill();
+      c.fillStyle = '#efe6d2'; c.beginPath(); c.ellipse(48, -46, 13, 3, 0, 0, TAU); c.fill();
+      for (const [dx, dy] of [[42,-47.4],[48,-48.6],[54,-47.2]]) {
+        c.fillStyle = '#a83a2e'; c.beginPath(); c.ellipse(dx, dy, 3.8, 2.9, .25, 0, TAU); c.fill();
+        c.fillStyle = 'rgba(255,220,200,.75)'; c.beginPath(); c.ellipse(dx - 1.3, dy - 1.1, 1.5, .85, -.4, 0, TAU); c.fill(); }
+      c.fillStyle = '#e8c88a';
+      c.beginPath(); c.ellipse(-56, -41.6, 5.4, 3.6, -.3, 0, TAU); c.fill();
+      c.beginPath(); c.ellipse(-51.4, -43.4, 3.8, 2.7, .4, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(180,140,80,.65)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(-59, -42.6); c.quadraticCurveTo(-55, -40.8, -51, -42); c.stroke();
+      // hanging wooden tag on a small post: winter solstice
+      c.fillStyle = '#6f4a2c'; rr(c, -60.5, -92, 4.6, 54, 2); c.fill();
+      c.fillStyle = '#c9543e'; dot(c, -58.2, -93.4, 3);
+      c.save(); c.translate(-58, -76); c.rotate(Math.sin(t * .7 + (dc.seed % 4)) * .045);
+      c.strokeStyle = 'rgba(90,64,40,.85)'; c.lineWidth = 1.3;
+      c.beginPath(); c.moveTo(0, -16); c.lineTo(0, -9); c.stroke();
+      c.fillStyle = lg(c, 0, -10, 0, 14, [[0,'#b8895a'],[1,'#8a5f38']]);
+      rr(c, -9, -10, 18, 25, 3); c.fill();
+      c.strokeStyle = 'rgba(70,45,25,.6)'; c.lineWidth = 1; rr(c, -9, -10, 18, 25, 3); c.stroke();
+      c.save(); if (dc.flip) c.scale(-1, 1);
+      c.fillStyle = '#fff3dc'; c.font = '700 9.5px serif'; c.textAlign = 'center';
+      c.fillText('冬', 0, 1); c.fillText('至', 0, 12); c.restore();
+      c.fillStyle = '#c9543e'; dot(c, 0, -13.4, 2.6);
+      c.restore();
+      break; }
     case 'riverpostcards': {
       const night = rt.lightK < .5;
       c.fillStyle = 'rgba(8,24,20,.2)'; c.beginPath(); c.ellipse(0, -1, 72, 5, 0, 0, TAU); c.fill();
@@ -7611,6 +7725,7 @@ function pickTarget(r, sleep){
   else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .1) { const pc = state.deco.find(dc => dc.k === 'riverpostcards'); if (pc) { x = clamp(pc.x * W + rand(-52, 52) * U, 24 * U, W - 24 * U); y = clamp(sandY(pc.x * W) - rand(66, 98) * U, top, bot - 8 * U); r.wait = rand(4, 7); } }
   else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .09) { const lw = state.deco.find(dc => dc.k === 'lavenderwindow'); if (lw) { x = clamp(lw.x * W + rand(-30, 30) * U, 24 * U, W - 24 * U); y = clamp(sandY(lw.x * W) - rand(64, 96) * U, top, bot - 8 * U); r.wait = rand(5, 9); } }
   else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .09) { const on = state.deco.find(dc => dc.k === 'capybaraonsen'); if (on) { x = clamp(on.x * W + rand(-44, 44) * U, 24 * U, W - 24 * U); y = clamp(sandY(on.x * W) - rand(78, 108) * U, top, bot - 8 * U); r.wait = rand(5, 9); } }
+  else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .09) { const tg = state.deco.find(dc => dc.k === 'solsticetangyuan'); if (tg) { x = clamp(tg.x * W + rand(-40, 40) * U, 24 * U, W - 24 * U); y = clamp(sandY(tg.x * W) - rand(76, 104) * U, top, bot - 8 * U); r.wait = rand(5, 9); } }
   { const lp = plantLure(r); if (lp) { x = lp.x + rand(-8, 8) * U; y = lp.y + rand(-6, 6) * U; r.wait = rand(1.5, 3); } }
   r.tx = x; r.ty = y;
 }
@@ -12383,7 +12498,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.20.2', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.20.3', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
