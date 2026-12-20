@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.20.3">
+<meta name="application-version" content="2026.12.20.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -8645,6 +8645,13 @@ STORY.amu7 = {npc:'amu', fac:'cons', after:'amu6', title:'大理岩的書頁', d
     {label:'畫峽谷與藍綠色的河', cost:0, rep:{cons:10}, after:'阿沐在卡片上畫了兩面大理岩崖壁、崖邊的長春祠和一道小瀑布，河水藍綠藍綠的，清得看得見底下的石頭。旁邊寫：「河把山翻開，慢慢讀，也會讀到海。」'},
     {label:'邀小安去砂卡礑溪走神秘谷（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小安沿著砂卡礑溪的步道走回來，鞋子沾著溪邊的細沙：「水好藍！石頭上有一群小魚，貼著石頭往上爬，爬得比我還認真。」阿沐笑著把一群小小的鰕虎畫進明信片的角落。'}],
    rw:{coins:300}, endText:'後來明信片架上的八張卡片排得整整齊齊，繩子的最尾端，又夾上了一張新的空白卡片。阿沐說：「台灣的河還沒走完。下一條，慢慢來，我們還有時間。」'}]};
+STORY.amu8 = {npc:'amu', fac:'cons', after:'amu7', title:'洄瀾的浪聲', doneText:'第九張明信片上，辮狀水道走向一圈圈浪花', ch:[
+  {name:'浪回來的地方', say:'「明信片架尾端那張空白卡片，這次往南一點點——花蓮溪。本流57.28公里，木瓜溪、壽豐溪、萬里溪、馬太鞍溪、光復溪，五條支流全從西邊的中央山脈下來，在縱谷裡堆出一座座沖積扇；本流是辮狀河，水道分分合合，河心全是沙洲。河口在花蓮市南郊，黑潮暖流碰上凸出的海岸，溪水和海浪激盪出澎湃的浪花與聲響，叫『洄瀾』——這正是『花蓮』名字的由來。派夥伴去河口聽聽浪，平安回來就好。」', goal:'派魚去「花蓮溪・洄瀾灣」探險並平安回來', type:'check', prog:() => [riverDone('hualien') ? 1 : 0, 1], rw:{coins:300, rep:{cons:10}}, after:'夥伴回來時，鰭邊還沾著河口的細沙。阿沐在日記裡畫了三股分分合合的水道，走到海邊變成一圈圈浪花：「河在沙洲之間繞來繞去，最後還是找到海。浪一波一波回來，像海在回答它。」'},
+  {name:'湯圓與浪花', say:'「洄瀾是浪回來，冬至是人團圓。缸裡那張冬至湯圓小桌，薰衣草色桌旗上放著一大碗薑汁湯圓，紅的白的浮在熱湯裡，蒸氣慢慢升。把小桌擺好吧——紅白湯圓一顆一顆，像河口捲起來的浪花；魚兒游近碗邊，我們就當作一起過冬至，又長大一歲。」', goal:'魚缸裡擺著「冬至湯圓小桌」（造景商店有賣）', type:'check', prog:() => [state.deco.some(dc => dc.k === 'solsticetangyuan') ? 1 : 0, 1], rw:{coins:250, rep:{cons:5}}, after:'一隻小魚停在碗邊，隔著玻璃看紅白湯圓浮浮沉沉。阿沐小聲說：「你看，浪花是鹹的，湯圓是甜的。冬天最長的那一夜，有熱湯，就不那麼冷了。」'},
+  {name:'第九張明信片', say:'「河走完了，小桌也擺好了。空白的卡片還夾在明信片架上——淡水河、濁水溪、秀姑巒溪、高屏溪、曾文溪、蘭陽溪、卑南溪、立霧溪，現在要多一條花蓮溪了。這一張，你想怎麼畫呢？」', goal:'做出選擇', type:'choice', choices:[
+    {label:'畫辮狀水道與洄瀾浪', cost:0, rep:{cons:10}, after:'阿沐在卡片上畫了西邊的中央山脈、三股辮狀水道穿過沖積扇，河口一圈圈白浪，旁邊還點了一小碗紅白湯圓。旁邊寫：「水道分分合合，浪聲回來，就是團圓。」'},
+    {label:'邀小澄去花蓮溪口聽洄瀾（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小澄從花蓮溪口回來，錄了一段浪聲，轟隆隆的：「冬天河口好多候鳥，花嘴鴨、小水鴨停在淺水邊，頭頂還飛過東部才有的烏頭翁，叫聲跟浪聲疊在一起。」阿沐把一隻小小的烏頭翁畫進明信片的角落。'}],
+   rw:{coins:300}, endText:'後來明信片架上的九張卡片排得整整齊齊，繩子的最尾端，又夾上了一張新的空白卡片。阿沐說：「台灣的河還沒走完。下一條，慢慢來，我們還有時間。」'}]};
 const storyLocked = k => !!STORY[k].fac && repOf(STORY[k].fac) <= -30;
 function storyRewardBlock(k, outgoing){ const Q = STORY[k], s = storyState(k); if (s.done || !Q.unlock || s.ch !== Q.ch.length - 1) return '';
   const [sp, n] = Q.unlock, S = SPECIES[sp], sameKind = outgoing && SPECIES[outgoing.sp].kind === S.kind ? 1 : 0;
@@ -12498,7 +12505,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.20.3', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.20.4', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
