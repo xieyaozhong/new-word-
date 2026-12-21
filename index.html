@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.21.3">
+<meta name="application-version" content="2026.12.21.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3884,10 +3884,55 @@ function drawTadpole(c, P, L, ph){
   c.beginPath(); c.arc(L * .27, L * .045, L * .028, .3, 2.2); c.stroke();
 }
 function drawSwarm(c, P, L, ph){
-  const pts = []; for (let i = 0; i < 14; i++) { const a = i * 2.4 + ph * (.3 + (i % 3) * .15), r = L * (.12 + (i % 4) * .07); pts.push([Math.cos(a) * r, Math.sin(a) * r * .7]); }
-  c.strokeStyle = P.link; c.lineWidth = Math.max(.5, L * .01); c.beginPath(); for (let i = 0; i < pts.length; i++) { const q = pts[(i * 5) % pts.length]; c.moveTo(pts[i][0], pts[i][1]); c.lineTo(q[0], q[1]); } c.stroke();
-  pts.forEach((q, i) => { c.fillStyle = i % 3 ? P.b1 : P.b2; dot(c, q[0], q[1], L * (.025 + (i % 2) * .015)); });
-  c.fillStyle = P.core; dot(c, 0, 0, L * .06 * (1 + Math.sin(ph * 2) * .15));
+  /* Hivemind: not a molecule diagram but a thinking cloud — two dozen
+     tiny winged motes swirling in a breathing ellipse around a soft
+     glowing core, a few synapse threads, and a slow ripple ring. */
+  const breathe = 1 + Math.sin(ph * .9) * .05;
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  // ripple ring, expanding and fading
+  const rp = (ph * .22) % 1;
+  c.strokeStyle = alpha(P.b2, .18 * (1 - rp)); c.lineWidth = Math.max(.6, L * .012);
+  c.beginPath(); c.ellipse(0, 0, L * (.3 + rp * .3), L * (.2 + rp * .2), 0, 0, TAU); c.stroke();
+  // core glow
+  c.fillStyle = rg(c, 0, 0, 0, 0, 0, L * .34, [[0, alpha(P.core, .5)], [.55, alpha(P.b2, .18)], [1, alpha(P.b2, 0)]]);
+  dot(c, 0, 0, L * .34);
+  // mote positions: golden-angle cloud, swirling slowly
+  const motes = [];
+  for (let i = 0; i < 34; i++) {
+    const fr = (i + .5) / 34, a = i * 2.39996 + ph * (.25 + (i % 3) * .07);
+    const rr = L * .42 * Math.sqrt(fr) * breathe;
+    motes.push({ x: Math.cos(a) * rr, y: Math.sin(a) * rr * .68,
+                 s: L * (.016 + .02 * (1 - fr) + (i % 4) * .0025), a, i });
+  }
+  // synapse threads from a few inner motes to the core
+  c.strokeStyle = P.link; c.lineWidth = Math.max(.5, L * .008);
+  c.beginPath();
+  for (const q of motes) if (q.i % 4 === 0) { c.moveTo(0, 0); c.lineTo(q.x, q.y); }
+  c.stroke();
+  // motes back-to-front: teardrop body along the swirl tangent + wing flicker
+  for (const q of motes.slice().sort((p, q2) => p.y - q2.y)) {
+    const tang = q.a + Math.PI / 2, flap = Math.sin(ph * 9 + q.i * 1.7);
+    c.save(); c.translate(q.x, q.y); c.rotate(tang);
+    c.fillStyle = alpha('#ffffff', .16 + .18 * Math.abs(flap));
+    c.beginPath(); c.ellipse(-q.s * .2, -q.s * (0.8 + .45 * flap), q.s * .95, q.s * .34, -.5, 0, TAU); c.fill();
+    c.fillStyle = q.i % 3 ? P.b1 : P.b2;
+    c.beginPath();
+    c.moveTo(q.s * 1.5, 0);
+    c.quadraticCurveTo(q.s * .4, -q.s, -q.s * 1.3, -q.s * .35);
+    c.quadraticCurveTo(-q.s * 1.7, 0, -q.s * 1.3, q.s * .35);
+    c.quadraticCurveTo(q.s * .4, q.s, q.s * 1.5, 0);
+    c.closePath(); c.fill();
+    c.fillStyle = 'rgba(40,20,40,.75)'; dot(c, q.s * .85, -q.s * .18, q.s * .3);
+    c.restore();
+  }
+  // the shared brain: three pale lobes pulsing in the middle
+  const pul = 1 + Math.sin(ph * 2) * .12;
+  c.fillStyle = alpha(P.core, .92);
+  dot(c, -L * .04, L * .008, L * .044 * pul);
+  dot(c, L * .04, L * .008, L * .044 * pul);
+  dot(c, 0, -L * .04, L * .05 * pul);
+  c.fillStyle = alpha(P.b2, .55);
+  dot(c, -L * .02, -L * .05, L * .02); dot(c, L * .055, L * .005, L * .016);
 }
 function drawFans(c, P, L, ph){ c.strokeStyle = P.fans; c.lineWidth = Math.max(.5, L * .01);
   for (const a of [-.55, .25]) { c.save(); c.translate(L * .4, -L * .02); c.rotate(a + Math.sin(ph * 2 + a) * .25); c.beginPath(); for (let i = 0; i < 7; i++) { c.moveTo(0, 0); c.lineTo(L * .2, (i - 3) * L * .025); } c.stroke(); c.restore(); } }
@@ -6173,41 +6218,241 @@ function drawFish(c, sp, P, L, ph, amp, ex){
     c.fillStyle = P.spot; dot(c, L * .05, -H * .3, L * .04); dot(c, -L * .15, H * .25, L * .05);
     c.strokeStyle = P.b1; c.lineWidth = Math.max(.6, L * .012); c.beginPath(); c.moveTo(L * .46, H * .12); c.quadraticCurveTo(L * .5, H * .3, L * .45, H * .42); c.stroke();
     eye(c, L * .34, -H * .1, L * .035, P);
-  } else if (tpl === 'crystal') {
-    const H = L * .36, b = -L * .36;
-    c.fillStyle = P.fin; c.beginPath(); c.moveTo(b + L * .02, 0); c.lineTo(b - L * .2, -H * .85 + w * L * .03); c.lineTo(b - L * .1, 0); c.lineTo(b - L * .2, H * .85 + w * L * .03); c.closePath(); c.fill();
-    fin(c, [L * .05, -H * .7, -L * .02, -H * 1.35, -L * .14, -H * .55, -L * .06, -H * .62], P.fin);
-    const pts = [[L * .5, 0], [L * .12, -H], [-L * .2, -H * .62], [b, 0], [-L * .2, H * .62], [L * .12, H]];
-    c.fillStyle = lg(c, 0, -H, 0, H, [[0,P.b1],[1,P.b2]]); c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); c.fill();
-    c.strokeStyle = P.edge; c.lineWidth = Math.max(.6, L * .01); c.stroke(); c.beginPath(); for (const q of pts) { c.moveTo(L * .05, 0); c.lineTo(q[0], q[1]); } c.stroke();
-    c.fillStyle = 'rgba(255,255,255,' + (.22 + .18 * Math.sin(ph * .7)).toFixed(3) + ')'; c.beginPath(); c.moveTo(L * .12, -H); c.lineTo(L * .05, 0); c.lineTo(L * .5, 0); c.closePath(); c.fill();
-    c.fillStyle = P.eye; dot(c, L * .3, -H * .18, L * .035);
-  } else if (tpl === 'jellyA') {
+    } else if (tpl === 'crystal') {
+    /* Crystal fish (and the robofish in titanium): an elongated faceted
+       prism body — light top plane, dark belly plane, a glowing lattice
+       spine inside — with shard fins and a forked crystal tail. */
+    const sway = w * L * .05;
+    c.lineJoin = 'round';
+    // forked crystal tail shards
+    for (const s2 of [-1, 1]) {
+      c.fillStyle = P.fin; c.strokeStyle = P.edge; c.lineWidth = Math.max(.6, L * .01);
+      c.beginPath();
+      c.moveTo(-L * .36, s2 * L * .045);
+      c.lineTo(-L * .64, s2 * L * .27 + sway);
+      c.lineTo(-L * .52, s2 * L * .03 + sway * .6);
+      c.lineTo(-L * .44, s2 * L * .1 + sway * .4);
+      c.closePath(); c.fill(); c.stroke();
+    }
+    // dorsal crystal shards leaning back, tallest in the middle
+    for (const [x, hgt] of [[.16, .15], [.02, .23], [-.14, .17]]) {
+      c.fillStyle = P.fin; c.strokeStyle = P.edge; c.lineWidth = Math.max(.6, L * .01);
+      c.beginPath();
+      c.moveTo(L * (x + .07), -L * .2);
+      c.lineTo(L * (x - .05), -L * (.2 + hgt) + w2 * L * .012);
+      c.lineTo(L * (x - .1), -L * .19);
+      c.closePath(); c.fill(); c.stroke();
+    }
+    // faceted body outline: pointed snout, ridged crown, narrow peduncle
+    const body = [[.52,0],[.34,-.155],[.08,-.285],[-.22,-.23],[-.38,-.065],[-.38,.065],[-.2,.235],[.06,.28],[.32,.145]];
+    const path = pts => { c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0] * L, q[1] * L) : c.moveTo(q[0] * L, q[1] * L)); c.closePath(); };
+    path(body);
+    c.fillStyle = lg(c, 0, -L * .3, 0, L * .3, [[0, P.b2], [.5, P.b1], [1, P.b1]]);
+    c.fill();
+    c.save(); c.clip();
+    // facet planes: bright crown, mid flank, shaded belly
+    c.fillStyle = 'rgba(255,255,255,.3)';
+    path([[.52,0],[.34,-.155],[.08,-.285],[-.22,-.23],[-.38,-.065],[.02,-.02]]); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.13)';
+    path([[.52,0],[.02,-.02],[-.38,-.065],[-.38,.065],[.02,.09]]); c.fill();
+    c.fillStyle = 'rgba(8,18,54,.2)';
+    path([[.52,0],[.02,.09],[-.38,.065],[-.2,.235],[.06,.28],[.32,.145]]); c.fill();
+    // glowing lattice spine with nodes, pulsing slowly
+    const glow = .55 + .3 * Math.sin(ph * .9);
+    c.strokeStyle = alpha(P.eye, glow); c.lineWidth = Math.max(.7, L * .016); c.lineCap = 'round';
+    c.beginPath(); c.moveTo(L * .4, 0); c.lineTo(L * .02, -L * .01); c.lineTo(-L * .34, 0); c.stroke();
+    c.fillStyle = alpha(P.eye, glow + .2);
+    for (const x of [.3, .14, -.04, -.2]) dot(c, L * x, -L * .005, L * .02);
+    // facet seams from the spine nodes to the ridge and belly
+    c.strokeStyle = P.edge; c.lineWidth = Math.max(.5, L * .008);
+    c.beginPath();
+    for (const [x, tx, ty, bx, by] of [[.3,.34,-.155,.32,.145],[.14,.08,-.285,.06,.28],[-.04,-.1,-.26,-.08,.26],[-.2,-.22,-.23,-.2,.235]]) {
+      c.moveTo(L * x, 0); c.lineTo(L * tx, L * ty);
+      c.moveTo(L * x, 0); c.lineTo(L * bx, L * by);
+    }
+    c.stroke();
+    sheen(c, L, L * .55);
+    c.restore();
+    path(body); c.strokeStyle = P.edge; c.lineWidth = Math.max(.7, L * .012); c.stroke();
+    // pectoral shard fin, rowing
+    c.save(); c.translate(L * .14, L * .1); c.rotate(.7 + Math.sin(ph * 1.7) * .4);
+    c.fillStyle = P.fin; c.strokeStyle = P.edge; c.lineWidth = Math.max(.5, L * .008);
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(-L * .17, L * .05); c.lineTo(-L * .05, L * .09); c.closePath();
+    c.fill(); c.stroke(); c.restore();
+    // eye: bright core in a facet ring
+    c.strokeStyle = P.edge; c.lineWidth = Math.max(.6, L * .01);
+    c.beginPath(); c.arc(L * .33, -L * .06, L * .052, 0, TAU); c.stroke();
+    c.fillStyle = P.eye; dot(c, L * .33, -L * .06, L * .033);
+    c.fillStyle = 'rgba(255,255,255,.95)'; dot(c, L * .34, -L * .072, L * .01);
+} else if (tpl === 'jellyA') {
     drawJelly(c, P, L, ph);
     if (P.starsIn) for (let i = 0; i < 9; i++) { const a = Math.max(0, Math.sin(ph * 1.3 + i * 1.7)); c.fillStyle = 'rgba(255,255,255,' + (.35 + .6 * a).toFixed(3) + ')'; dot(c, Math.sin(i * 2.1) * L * .22, -L * .1 - (i % 3) * L * .05, L * (.008 + .008 * a)); }
-  } else if (tpl === 'spore') {
-    const R = L * .3; c.strokeStyle = P.fin; c.lineWidth = Math.max(.6, L * .02); c.lineCap = 'round';
-    for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, wv = Math.sin(ph * 2 + i) * L * .04; c.beginPath(); c.moveTo(Math.cos(a) * R, Math.sin(a) * R); c.quadraticCurveTo(Math.cos(a + .2) * (R + L * .1) + wv, Math.sin(a + .2) * (R + L * .1), Math.cos(a) * (R + L * .18), Math.sin(a) * (R + L * .18) + wv); c.stroke(); }
-    c.fillStyle = rg(c, -R * .3, -R * .3, R * .1, 0, 0, R, [[0,P.b2],[1,P.b1]]); dot(c, 0, 0, R);
-    c.fillStyle = P.spot; for (const q of [[-.4, .3], [.1, .5], [-.2, -.5], [.45, .15]]) dot(c, q[0] * R, q[1] * R, R * .12);
-    eye(c, R * .35, -R * .15, R * .32, P);
-  } else if (tpl === 'prism') {
-    const H = L * .34;
-    for (let i = 0; i < 5; i++) { c.fillStyle = 'hsla(' + ((i * 60 + ph * 40) % 360).toFixed(0) + ',90%,65%,.55)'; c.beginPath(); c.moveTo(-L * .22, (i - 2) * H * .12); c.lineTo(-L * .52 - w * L * .04, -H * (.95 - i * .42)); c.lineTo(-L * .52 - w * L * .04, -H * (.6 - i * .42)); c.closePath(); c.fill(); }
-    c.fillStyle = lg(c, -L * .25, -H, L * .4, H, [[0,'rgba(255,255,255,.95)'],[.5,P.b1],[1,P.b2]]); c.beginPath(); c.moveTo(L * .48, 0); c.lineTo(-L * .25, -H); c.lineTo(-L * .25, H); c.closePath(); c.fill();
-    c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = Math.max(.6, L * .01); c.stroke(); c.beginPath(); c.moveTo(L * .48, 0); c.lineTo(-L * .25, 0); c.stroke();
-    c.fillStyle = 'hsla(' + ((ph * 60) % 360).toFixed(0) + ',90%,70%,.5)'; c.beginPath(); c.moveTo(L * .2, -H * .38); c.lineTo(-L * .1, -H * .8); c.lineTo(-L * .1, 0); c.closePath(); c.fill();
-    c.fillStyle = P.eye; dot(c, L * .2, -H * .12, L * .03);
-  } else if (tpl === 'singularity') {
-    const R = L * .2; c.save(); c.rotate(-.25);
-    c.strokeStyle = P.disk; c.lineWidth = L * .05; c.beginPath(); c.ellipse(0, 0, L * .45, L * .1, 0, Math.PI, TAU); c.stroke();
-    c.fillStyle = rg(c, 0, 0, R * .6, 0, 0, R * 1.7, [[0,'rgba(255,170,60,0)'],[.5,'rgba(255,170,60,.45)'],[1,'rgba(255,170,60,0)']]); dot(c, 0, 0, R * 1.7);
-    c.fillStyle = '#000'; dot(c, 0, 0, R);
-    c.strokeStyle = 'rgba(255,230,180,.9)'; c.lineWidth = Math.max(.8, L * .012); c.beginPath(); c.arc(0, 0, R * 1.05, 0, TAU); c.stroke();
-    c.strokeStyle = P.disk; c.lineWidth = L * .05; c.beginPath(); c.ellipse(0, 0, L * .45, L * .1, 0, 0, Math.PI); c.stroke();
-    c.fillStyle = 'rgba(255,225,170,.95)'; for (let i = 0; i < 7; i++) { const a = ph * 1.5 + i * .9, rr = L * (.3 + (i % 3) * .05); dot(c, Math.cos(a) * rr, Math.sin(a) * rr * .22, L * .012); }
+    } else if (tpl === 'spore') {
+    /* Spore fish: a round ciliated cell with glowing pustules, one big
+       eye, and a daughter bud swelling on its back — always mid-split. */
+    const R = L * .3, squash = 1 + Math.sin(ph * 1.6) * .04;
+    c.lineCap = 'round';
+    // cilia: short wavy fringe all around, beating in waves
+    c.strokeStyle = P.fin; c.lineWidth = Math.max(.7, L * .02);
+    for (let i = 0; i < 20; i++) {
+      const a = i / 20 * TAU, wv = Math.sin(ph * 3 - i * .9) * L * .035;
+      const x0 = Math.cos(a) * R * .96, y0 = Math.sin(a) * R * .92;
+      c.beginPath(); c.moveTo(x0, y0);
+      c.quadraticCurveTo(Math.cos(a + .18) * (R + L * .07) + wv, Math.sin(a + .18) * (R + L * .07),
+                         Math.cos(a) * (R + L * .13) + wv * 1.4, Math.sin(a) * (R + L * .13) + wv * .5);
+      c.stroke();
+    }
+    // daughter bud on the back-left, pulsing as it grows
+    const budR = L * (.125 + .022 * Math.sin(ph * .8)), bx = -L * .33, by = -L * .26;
+    c.fillStyle = rg(c, bx - budR * .3, by - budR * .3, budR * .1, bx, by, budR, [[0, P.b2], [1, P.b1]]);
+    dot(c, bx, by, budR);
+    c.fillStyle = P.spot; dot(c, bx - budR * .3, by + budR * .25, budR * .2);
+    c.strokeStyle = 'rgba(20,8,32,.55)'; c.lineWidth = Math.max(.6, L * .012);
+    c.beginPath(); c.arc(bx + budR * .25, by - budR * .1, budR * .34, .15 * Math.PI, .85 * Math.PI); c.stroke();
+    // main body, gently squashing as it paddles
+    c.save(); c.scale(squash, 2 - squash > 1.06 ? 1.06 : 2 - squash);
+    c.fillStyle = rg(c, -R * .35, -R * .4, R * .12, 0, 0, R * 1.05, [[0, P.b2], [.65, P.b1], [1, P.b1]]);
+    c.beginPath(); c.ellipse(0, 0, R, R * .94, 0, 0, TAU); c.fill();
+    c.save(); c.clip();
+    c.fillStyle = 'rgba(255,255,255,.22)';
+    c.beginPath(); c.ellipse(-R * .38, -R * .52, R * .42, R * .2, -.5, 0, TAU); c.fill();
+    c.fillStyle = 'rgba(10,4,26,.18)';
+    c.beginPath(); c.ellipse(R * .1, R * .78, R * .8, R * .34, 0, 0, TAU); c.fill();
     c.restore();
-  } else if (tpl === 'eel') {
+    // glowing pustules with halos
+    for (const [qx, qy, qr] of [[-.45,.32,.13],[-.08,.55,.1],[.5,.42,.11],[-.55,-.28,.09],[.18,-.62,.08]]) {
+      c.fillStyle = alpha(P.spot, .3); dot(c, qx * R, qy * R, qr * R * 1.9);
+      c.fillStyle = P.spot; dot(c, qx * R, qy * R, qr * R);
+      c.fillStyle = 'rgba(255,255,255,.85)'; dot(c, qx * R - qr * R * .3, qy * R - qr * R * .35, qr * R * .32);
+    }
+    c.restore();
+    // big eye, small mouth, blush
+    eye(c, R * .38, -R * .22, R * .34, P);
+    c.strokeStyle = 'rgba(20,8,32,.6)'; c.lineWidth = Math.max(.7, L * .014);
+    c.beginPath(); c.arc(R * .52, R * .3, R * .16, .1 * Math.PI, .75 * Math.PI); c.stroke();
+    c.fillStyle = alpha(P.spot, .4);
+    c.beginPath(); c.ellipse(R * .05, R * .28, R * .2, R * .11, -.15, 0, TAU); c.fill();
+  } else if (tpl === 'prism') {
+    /* Prism fish (and the golden treasure fish): a faceted teardrop that
+       splits light — spectrum bands refracted through the belly, a fan
+       of translucent rainbow rays for a tail, twinkling glints. */
+    const H = L * .3, sway = w * L * .04;
+    c.lineJoin = 'round';
+    // rainbow tail fan: five translucent rays sweeping with the swim
+    for (let i = 0; i < 5; i++) {
+      const hue = (i * 52 + ph * 26) % 360, spread = (i - 2) / 2;
+      c.fillStyle = 'hsla(' + hue.toFixed(0) + ',92%,66%,.55)';
+      c.beginPath();
+      c.moveTo(-L * .24, spread * L * .04 - L * .028);
+      c.quadraticCurveTo(-L * .46, spread * L * .22 + sway - L * .05, -L * .62, spread * L * .34 + sway * 1.6 - L * .045);
+      c.lineTo(-L * .62, spread * L * .34 + sway * 1.6 + L * .045);
+      c.quadraticCurveTo(-L * .44, spread * L * .16 + sway + L * .05, -L * .24, spread * L * .04 + L * .028);
+      c.closePath(); c.fill();
+    }
+    // dorsal mini-prism
+    c.fillStyle = 'rgba(255,255,255,.55)'; c.strokeStyle = 'rgba(255,255,255,.8)';
+    c.lineWidth = Math.max(.6, L * .009);
+    c.beginPath();
+    c.moveTo(L * .04, -H * .85); c.lineTo(-L * .07, -H * 1.32 + w2 * L * .015); c.lineTo(-L * .16, -H * .75);
+    c.closePath(); c.fill(); c.stroke();
+    // faceted teardrop body
+    const body = [[.52,0],[.18,-.24],[-.12,-.3],[-.3,-.1],[-.3,.1],[-.12,.3],[.18,.24]];
+    const path = pts => { c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0] * L, q[1] * L) : c.moveTo(q[0] * L, q[1] * L)); c.closePath(); };
+    path(body);
+    c.fillStyle = lg(c, 0, -H, 0, H, [[0, 'rgba(255,255,255,.95)'], [.45, P.b1], [1, P.b2]]);
+    c.fill();
+    c.save(); c.clip();
+    // top facet bright, belly facet deep
+    c.fillStyle = 'rgba(255,255,255,.35)';
+    path([[.52,0],[.18,-.24],[-.12,-.3],[-.3,-.1],[.02,-.02]]); c.fill();
+    c.fillStyle = 'rgba(30,20,80,.16)';
+    path([[.52,0],[.02,.06],[-.3,.1],[-.12,.3],[.18,.24]]); c.fill();
+    // refracted spectrum band slanting through the belly
+    for (let i = 0; i < 5; i++) {
+      c.fillStyle = 'hsla(' + ((i * 52 + ph * 26) % 360).toFixed(0) + ',92%,64%,.34)';
+      const y0 = L * (.02 + i * .045);
+      c.beginPath();
+      c.moveTo(L * .34, y0); c.lineTo(-L * .28, y0 + L * .1);
+      c.lineTo(-L * .28, y0 + L * .145); c.lineTo(L * .34, y0 + L * .045);
+      c.closePath(); c.fill();
+    }
+    // facet seams + scale arcs
+    c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = Math.max(.5, L * .008);
+    c.beginPath();
+    c.moveTo(L * .52, 0); c.lineTo(L * .02, -L * .02); c.lineTo(-L * .3, -L * .1);
+    c.moveTo(L * .02, -L * .02); c.lineTo(L * .02, L * .06); c.lineTo(-L * .3, L * .1);
+    c.moveTo(L * .18, -L * .24); c.lineTo(L * .02, -L * .02); c.lineTo(L * .18, L * .24);
+    c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.4)';
+    for (const x of [.24, .08, -.08]) { c.beginPath(); c.arc(L * x, 0, L * .13, -.9, .9); c.stroke(); }
+    sheen(c, L, H * 1.8);
+    c.restore();
+    path(body); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = Math.max(.7, L * .011); c.stroke();
+    // twinkling four-point glints
+    for (const [gx, gy, gp] of [[.3,-.14,0],[-.02,-.2,2.1],[.1,.14,4.2]]) {
+      const tw = Math.max(0, Math.sin(ph * 2.2 + gp)), s = L * .045 * tw;
+      if (s < L * .006) continue;
+      c.fillStyle = 'rgba(255,255,255,' + (.35 + .6 * tw).toFixed(3) + ')';
+      c.beginPath();
+      c.moveTo(L * gx, L * gy - s); c.quadraticCurveTo(L * gx, L * gy, L * gx + s, L * gy);
+      c.quadraticCurveTo(L * gx, L * gy, L * gx, L * gy + s);
+      c.quadraticCurveTo(L * gx, L * gy, L * gx - s, L * gy);
+      c.quadraticCurveTo(L * gx, L * gy, L * gx, L * gy - s);
+      c.closePath(); c.fill();
+    }
+    // eye: bright core in a thin ring
+    c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = Math.max(.6, L * .009);
+    c.beginPath(); c.arc(L * .32, -L * .07, L * .042, 0, TAU); c.stroke();
+    c.fillStyle = P.eye; dot(c, L * .32, -L * .07, L * .026);
+    c.fillStyle = 'rgba(255,255,255,.95)'; dot(c, L * .33, -L * .082, L * .009);
+  } else if (tpl === 'singularity') {
+    /* Singularity fish: a tiny black hole — lensed accretion disk bent
+       over the top, photon ring, faint polar jets, debris streaking
+       around the rim. Not a planet with a ring. */
+    const R = L * .19;
+    c.save(); c.rotate(-.22); c.lineCap = 'round';
+    // polar jets
+    for (const s2 of [-1, 1]) {
+      c.fillStyle = lg(c, 0, 0, 0, s2 * L * .52, [[0, 'rgba(160,220,255,.22)'], [1, 'rgba(160,220,255,0)']]);
+      c.beginPath();
+      c.moveTo(-L * .022, s2 * R * .7); c.lineTo(L * .022, s2 * R * .7);
+      c.lineTo(L * .055, s2 * L * .52); c.lineTo(-L * .055, s2 * L * .52);
+      c.closePath(); c.fill();
+    }
+    // back half of the disk, layered bands
+    for (const [rr, lw, col] of [[.46,.05,P.disk],[.4,.032,'rgba(255,205,120,.85)'],[.52,.026,'rgba(255,120,40,.55)']]) {
+      c.strokeStyle = col; c.lineWidth = L * lw;
+      c.beginPath(); c.ellipse(0, 0, L * rr, L * rr * .24, 0, Math.PI, TAU); c.stroke();
+    }
+    // lensed disk image arcing over the top (and a fainter one below)
+    c.strokeStyle = 'rgba(255,190,100,.9)'; c.lineWidth = L * .034;
+    c.beginPath(); c.ellipse(0, -R * .12, R * 1.32, R * 1.18, 0, Math.PI * 1.08, Math.PI * 1.92); c.stroke();
+    c.strokeStyle = 'rgba(255,170,80,.45)'; c.lineWidth = L * .024;
+    c.beginPath(); c.ellipse(0, R * .12, R * 1.3, R * 1.14, 0, Math.PI * .1, Math.PI * .9); c.stroke();
+    // glow, event horizon, photon ring
+    c.fillStyle = rg(c, 0, 0, R * .6, 0, 0, R * 1.9, [[0,'rgba(255,170,60,0)'],[.55,'rgba(255,170,60,.4)'],[1,'rgba(255,170,60,0)']]);
+    dot(c, 0, 0, R * 1.9);
+    c.fillStyle = '#000'; dot(c, 0, 0, R);
+    c.strokeStyle = 'rgba(255,236,190,.95)'; c.lineWidth = Math.max(.8, L * .013);
+    c.beginPath(); c.arc(0, 0, R * 1.06, 0, TAU); c.stroke();
+    c.strokeStyle = 'rgba(255,190,100,.5)'; c.lineWidth = Math.max(.6, L * .02);
+    c.beginPath(); c.arc(0, 0, R * 1.16, 0, TAU); c.stroke();
+    // front half of the disk crossing the hole
+    for (const [rr, lw, col] of [[.46,.05,P.disk],[.4,.032,'rgba(255,205,120,.9)'],[.52,.026,'rgba(255,120,40,.6)']]) {
+      c.strokeStyle = col; c.lineWidth = L * lw;
+      c.beginPath(); c.ellipse(0, 0, L * rr, L * rr * .24, 0, 0, Math.PI); c.stroke();
+    }
+    // debris streaking around the rim
+    for (let i = 0; i < 9; i++) {
+      const a = ph * 1.6 + i * .72, rr = L * (.36 + (i % 3) * .06);
+      const x = Math.cos(a) * rr, y = Math.sin(a) * rr * .24;
+      c.strokeStyle = 'rgba(255,232,180,' + (.35 + .5 * Math.abs(Math.sin(a))).toFixed(3) + ')';
+      c.lineWidth = Math.max(.7, L * .013);
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x - Math.sin(a) * L * .045, y + Math.cos(a) * L * .011); c.stroke();
+      c.fillStyle = 'rgba(255,240,200,.95)'; dot(c, x, y, L * .011);
+    }
+    c.restore();
+} else if (tpl === 'eel') {
     /* One ribbon body, six silhouettes: true eels (marbled/Japanese) carry a
        continuous dorsal+anal fin fold to a pointed tail; the electric eel has
        no dorsal fin and swims on a rippling anal fin; the weather loach gets
@@ -13033,7 +13278,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.21.3', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.21.4', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
