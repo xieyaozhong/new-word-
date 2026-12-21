@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.21.6">
+<meta name="application-version" content="2026.12.21.8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -726,6 +726,96 @@ body.mode-clean .mode-row,body.mode-edit .mode-row{display:flex}
 .sheet-body{scrollbar-color:rgba(255,158,199,.6) transparent}
 .sheet-body::-webkit-scrollbar-thumb{background:rgba(255,158,199,.55)}
 .thumb,.prow canvas,.frow canvas,.dexhero,.dcell canvas{background:linear-gradient(#35b6c9,#146a86)}
+/* Aquarium shop lively pass (2026.12.21.7): the shop page itself goes
+   brighter and more playful than the rest of the UI — coral plaque,
+   category-colored tabs, candy-tinted goods cells, rainbow section
+   rules — while text stays near-white on deep panels for contrast. */
+#sheet.shop{background:
+  radial-gradient(70% 34% at 6% -4%,rgba(255,122,89,.42),transparent 62%),
+  radial-gradient(70% 34% at 98% -4%,rgba(63,224,176,.34),transparent 62%),
+  radial-gradient(90% 42% at 50% 108%,rgba(79,195,255,.30),transparent 64%),
+  radial-gradient(circle,rgba(255,224,102,.13) 1.6px,transparent 1.8px),
+  linear-gradient(180deg,#4a2fb4 0%,#2e1c78 42%,#1d2a72 100%);
+  background-size:auto,auto,auto,26px 26px,auto;
+  border-top:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--coral),var(--lemon),var(--mint),var(--sky),var(--sakura)) 1}
+#sheet.shop .grip{background:linear-gradient(135deg,#ffe066,#ff7a59);box-shadow:0 0 12px rgba(255,158,87,.9)}
+#sheet.shop .sheet-head h2{background:linear-gradient(180deg,#ffb03a,#ff7a59 58%,#f2604c);color:#4a1e04;
+  border-color:#ffe9a8;box-shadow:inset 0 1px 0 rgba(255,252,230,.85),inset 0 -3px 0 rgba(140,50,10,.45),0 6px 18px rgba(255,122,89,.45)}
+#sheet.shop .sheet-head h2::before,#sheet.shop .sheet-head h2::after{color:#fff6dd;text-shadow:0 0 6px rgba(255,246,221,.9)}
+#sheet.shop .x{background:rgba(255,158,199,.22);border-color:rgba(255,158,199,.7);color:#ffe3f0}
+#sheet.shop .tab{font-weight:700;border-width:1.5px}
+#sheet.shop .tab[data-tab="fish"]{border-color:rgba(79,195,255,.8);color:#cdefff;background:rgba(79,195,255,.16)}
+#sheet.shop .tab[data-tab="inv"]{border-color:rgba(63,224,176,.8);color:#c9ffef;background:rgba(63,224,176,.15)}
+#sheet.shop .tab[data-tab="plant"]{border-color:rgba(126,231,135,.8);color:#dcffd9;background:rgba(126,231,135,.15)}
+#sheet.shop .tab[data-tab="deco"]{border-color:rgba(255,158,199,.85);color:#ffe0ef;background:rgba(255,158,199,.16)}
+#sheet.shop .tab[data-tab="gear"]{border-color:rgba(255,224,102,.85);color:#fff3c4;background:rgba(255,224,102,.15)}
+#sheet.shop .tab[data-tab="pack"]{border-color:rgba(255,122,89,.9);color:#ffe0d3;background:rgba(255,122,89,.18)}
+#sheet.shop .tab[data-tab="trade"]{border-color:rgba(183,154,255,.85);color:#e9dfff;background:rgba(183,154,255,.18)}
+#sheet.shop .tab[data-tab="tanks"]{border-color:rgba(111,195,255,.8);color:#d6f0ff;background:rgba(111,195,255,.15)}
+#sheet.shop .tab[data-tab="visit"]{border-color:rgba(255,224,102,.9);color:#fff3c4;background:rgba(255,224,102,.18)}
+#sheet.shop .tab[aria-selected="true"]{color:#3d2404;border-color:#fff6dd;
+  box-shadow:0 0 0 1.5px rgba(255,246,221,.75),0 6px 18px rgba(0,0,0,.35)}
+#sheet.shop .tab[data-tab="fish"][aria-selected="true"]{background:linear-gradient(180deg,#8fdcff,#38b6f6)}
+#sheet.shop .tab[data-tab="inv"][aria-selected="true"]{background:linear-gradient(180deg,#7df0c8,#2ed3a3)}
+#sheet.shop .tab[data-tab="plant"][aria-selected="true"]{background:linear-gradient(180deg,#a8f59b,#57cf6b)}
+#sheet.shop .tab[data-tab="deco"][aria-selected="true"]{background:linear-gradient(180deg,#ffc2dd,#ff8fbe)}
+#sheet.shop .tab[data-tab="gear"][aria-selected="true"]{background:linear-gradient(180deg,#ffe98a,#ffcf3f)}
+#sheet.shop .tab[data-tab="pack"][aria-selected="true"]{background:linear-gradient(180deg,#ffb03a,#ff7a59)}
+#sheet.shop .tab[data-tab="trade"][aria-selected="true"]{background:linear-gradient(180deg,#d3b8ff,#a87fff)}
+#sheet.shop .tab[data-tab="tanks"][aria-selected="true"]{background:linear-gradient(180deg,#9fdcff,#4aa8f0)}
+#sheet.shop .tab[data-tab="visit"][aria-selected="true"]{background:linear-gradient(180deg,#ffe98a,#ffb03a)}
+#sheet.shop h4.sec{color:#ffe98a}
+#sheet.shop h4.sec::before{color:var(--lemon)}
+#sheet.shop h4.sec::after{height:2.5px;border-radius:2px;
+  background:linear-gradient(90deg,var(--coral),var(--lemon),var(--mint),var(--sky),transparent)}
+#sheet.shop .item.cell,#sheet.shop .pack.cell{border-width:2px;
+  box-shadow:inset 0 1px 0 rgba(255,252,230,.35),0 4px 12px rgba(10,4,40,.45)}
+#sheet.shop .shopgrid .cell:nth-child(4n+1){background:linear-gradient(180deg,#2f6fb8,#1d3f7d)}
+#sheet.shop .shopgrid .cell:nth-child(4n+2){background:linear-gradient(180deg,#1f9e86,#14586b)}
+#sheet.shop .shopgrid .cell:nth-child(4n+3){background:linear-gradient(180deg,#b84a8c,#5e2a72)}
+#sheet.shop .shopgrid .cell:nth-child(4n){background:linear-gradient(180deg,#c96a2e,#6e3418)}
+#sheet.shop .cell .thumb,#sheet.shop .cell canvas{border:1.5px solid rgba(255,252,230,.55);
+  background:linear-gradient(#5fd4e6,#1b7f9e)}
+#sheet.shop .cell.t1{border-color:var(--sky);box-shadow:0 0 10px rgba(79,195,255,.5),inset 0 1px 0 rgba(255,252,230,.35)}
+#sheet.shop .cell.t2{border-color:var(--lemon);box-shadow:0 0 12px rgba(255,224,102,.55),inset 0 1px 0 rgba(255,252,230,.35)}
+#sheet.shop .cell.t3{border-color:var(--sakura);box-shadow:0 0 16px rgba(255,158,199,.7),inset 0 1px 0 rgba(255,252,230,.35)}
+#sheet.shop .cell.sale{border-color:#ffb03a;box-shadow:0 0 14px rgba(255,176,58,.6),inset 0 1px 0 rgba(255,252,230,.4)}
+#sheet.shop .cell.sale::before{background:linear-gradient(180deg,#ff9e57,#f2604c);color:#fff6dd;
+  border:1.5px solid #ffe9a8;box-shadow:0 3px 9px rgba(140,50,10,.55)}
+#sheet.shop .cell.sel{border-color:#fff6dd;outline:2px solid var(--lemon);outline-offset:-1px;
+  box-shadow:0 0 0 2px rgba(255,224,102,.55),0 0 22px rgba(255,210,74,.75),inset 0 1px 0 rgba(255,252,230,.5)}
+#sheet.shop .cell .cname{color:#fffaf0;font-weight:700;text-shadow:0 1px 3px rgba(10,4,40,.6)}
+#sheet.shop .cell .cprice{color:#ffe98a;background:rgba(20,10,54,.55);border:1px solid rgba(255,224,102,.45);
+  border-radius:999px;padding:1px 6px}
+#sheet.shop .cell .cprice.dim{color:#d9ccff;background:rgba(20,10,54,.4);border-color:rgba(183,154,255,.35)}
+#sheet.shop .ownbadge{background:linear-gradient(180deg,#7df0c8,#2ed3a3);border-color:#eafff6;color:#04382a}
+#sheet.shop .pack.cell{border-color:rgba(255,176,58,.85)}
+#sheet.shop .pack.cell canvas{background:radial-gradient(circle at 50% 36%,rgba(255,240,190,.65),rgba(122,60,190,.85) 76%);
+  border-color:rgba(255,224,102,.75)}
+#sheet.shop .shopdetail{border:2px solid rgba(255,224,102,.8);
+  background:radial-gradient(80% 90% at 0% 0%,rgba(255,122,89,.38),transparent 60%),
+  radial-gradient(80% 90% at 100% 100%,rgba(63,224,176,.32),transparent 60%),
+  linear-gradient(155deg,#6a3fd0,#2c1a78 64%);
+  box-shadow:inset 0 0 0 1px rgba(20,12,52,.7),0 10px 26px rgba(10,4,40,.55)}
+#sheet.shop .shopdetail .dthumb canvas{border-color:var(--mint);
+  background:radial-gradient(circle at 50% 36%,rgba(255,240,190,.55),rgba(27,127,158,.9) 76%)}
+#sheet.shop .shopdetail .dinfo p{color:#efe8ff}
+#sheet.shop .shopdetail .dinfo p.sub{color:#bdeaff}
+#sheet.shop .shopdetail .downed{color:#7df0c8}
+#sheet.shop .shopdetail .dbuy .buy{background:linear-gradient(180deg,#ffe98a,#ffb03a);border:1.5px solid #fff6dd;
+  box-shadow:0 5px 18px rgba(255,176,58,.65),inset 0 1px 0 rgba(255,252,230,.95)}
+#sheet.shop .wallet{background:linear-gradient(90deg,#7a3fd0,#2e6fb8 58%,#1f9e86);border:2px solid rgba(255,224,102,.8);
+  box-shadow:0 -6px 22px rgba(10,4,40,.55),inset 0 1px 0 rgba(255,252,230,.45);color:#efe8ff}
+#sheet.shop .wallet b{color:#ffe98a;text-shadow:0 1px 4px rgba(10,4,40,.55)}
+#sheet.shop .wallet .wcap{background:rgba(20,10,54,.55);border-color:rgba(125,240,200,.65);color:#d9fff2}
+#sheet.shop .item:not(.cell),#sheet.shop .pack:not(.cell),#sheet.shop .evcard,#sheet.shop .npc{
+  border-color:rgba(255,224,102,.4);
+  background:linear-gradient(160deg,rgba(122,92,240,.5),rgba(36,58,140,.55))}
+#sheet.shop .chipbtn{border-width:1.5px}
+#sheet.shop .chipbtn.on{background:linear-gradient(180deg,#7df0c8,#2ed3a3);color:#04382a;border-color:#eafff6}
+.gcard{background:radial-gradient(80% 60% at 50% 0%,rgba(255,176,58,.4),transparent 62%),
+  linear-gradient(170deg,#6a3fd0,#2c1a78 64%)!important;border-color:rgba(255,224,102,.8)!important}
 </style>
 </head>
 <body>
@@ -9443,6 +9533,13 @@ STORY.amu9 = {npc:'amu', fac:'cons', after:'amu8', title:'四次涉水的河', d
     {label:'畫四塊涉水石與溫泉蒸氣', cost:0, rep:{cons:10}, after:'阿沐在卡片上畫了里龍山、河上四塊涉水石、冒著蒸氣的溫泉池和旅館，角落還放了一只小小的紫色茶壺。旁邊寫：「涉水四次，數到最後一次，蒸氣裡有家的味道。」'},
     {label:'邀小安去四重溪泡腳（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小安從溫泉村回來，腳泡得紅通通的，手裡還抱著一顆車城的洋蔥：「泡腳池邊坐了一排人，大家的腳都紅紅的！洋蔥田的葉子被落山風吹得全往同一邊倒，好整齊。」阿沐笑著把一顆小小的洋蔥畫進明信片的角落。'}],
    rw:{coins:300}, endText:'後來明信片架上的十張卡片排得整整齊齊，繩子的最尾端，又夾上了一張新的空白卡片。阿沐說：「台灣的河還沒走完。下一條，慢慢來，我們還有時間。」'}]};
+STORY.amu10 = {npc:'amu', fac:'cons', after:'amu9', title:'回頭的河', doneText:'第十一張明信片上，壺穴岩床旁邊垂著水簾', ch:[
+  {name:'差點入海', say:'「明信片架尾端那張空白卡片，這次我們回到北邊——基隆河。全長86.4公里，從平溪菁桐附近出發，先往東北流經十分、瑞芳，離海只剩一公里多，卻在暖暖轉彎往西，繞過汐止、南港，最後在關渡匯入淡水河。它差一點就入海了，又回頭走了一大圈。上游岩床裸露，暖暖的壺穴是河水帶著砂石，在砂岩上旋磨了好多年，磨出的一口口圓洞；十分瀑布像一整片水簾子，是全台最大的簾幕式瀑布。平溪雨多，路滑，出發前吃飽，平安回來就好。」', goal:'派魚去「基隆河・暖暖壺穴」探險並平安回來', type:'check', prog:() => [riverDone('keelung') ? 1 : 0, 1], rw:{coins:300, rep:{cons:10}}, after:'夥伴回來時，鰭邊還沾著岩床的細沙。阿沐在日記裡畫了一口口圓圓的壺穴，水在裡面慢慢打轉：「河水不趕路的時候，就在石頭上磨碗。磨了好多年，每一口都盛著一點雨。」'},
+  {name:'寄出明信片', say:'「十張明信片都夾在架子上了，可是明信片寫好了，總要寄出去才算走完一趟。你缸裡那座海底郵筒，珊瑚紅的老郵筒站在石座上，黃銅投信口下還留著一枚小信封徽章。把郵筒擺好吧——這一張基隆河的，我們認認真真寄一次，寄給下一條還沒走的河。」', goal:'魚缸裡擺著「海底郵筒」（造景商店有賣）', type:'check', prog:() => [state.deco.some(dc => dc.k === 'postbox') ? 1 : 0, 1], rw:{coins:250, rep:{cons:5}}, after:'一隻小魚繞著郵筒游了兩圈，停在投信口前面，像在確認地址寫對了沒有。阿沐小聲說：「你看，牠也想寄。回頭的河，信也要慢慢寄，不用急。」'},
+  {name:'第十一張明信片', say:'「河走完了，郵筒也站好了。空白的卡片還夾在明信片架上——淡水河、濁水溪、秀姑巒溪、高屏溪、曾文溪、蘭陽溪、卑南溪、立霧溪、花蓮溪、四重溪，現在要多一條基隆河了。這一張，你想怎麼畫呢？」', goal:'做出選擇', type:'choice', choices:[
+    {label:'畫壺穴岩床與十分水簾', cost:0, rep:{cons:10}, after:'阿沐在卡片上畫了暖暖的岩床，一口口壺穴盛著水，旁邊垂著十分瀑布的水簾，河在卡片右邊轉了一個彎，往回走。旁邊寫：「差點入海的河，回頭也是路。」'},
+    {label:'邀小安去平溪放天燈（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小安從平溪回來，鞋子沾著雨後的泥：「天燈飛起來的時候，河就在下面彎來彎去，火光照在水上，像河也抬頭看了一眼。」阿沐笑著把一盞小小的天燈畫進明信片的角落。'}],
+   rw:{coins:300}, endText:'後來明信片架上的十一張卡片排得整整齊齊，繩子的最尾端，又夾上了一張新的空白卡片。阿沐說：「台灣的河還沒走完。下一條，慢慢來，我們還有時間。」'}]};
 const storyLocked = k => !!STORY[k].fac && repOf(STORY[k].fac) <= -30;
 function storyRewardBlock(k, outgoing){ const Q = STORY[k], s = storyState(k); if (s.done || !Q.unlock || s.ch !== Q.ch.length - 1) return '';
   const [sp, n] = Q.unlock, S = SPECIES[sp], sameKind = outgoing && SPECIES[outgoing.sp].kind === S.kind ? 1 : 0;
@@ -13392,7 +13489,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.21.6', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.21.8', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
