@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.21.4">
+<meta name="application-version" content="2026.12.21.5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -648,6 +648,84 @@ body.mode-clean .mode-row,body.mode-edit .mode-row{display:flex}
 @keyframes modalFade{from{opacity:0}to{opacity:1}}
 #toast{transition:opacity .25s ease,transform .38s cubic-bezier(.2,1.25,.35,1)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Lively color pass (2026.12.21.5): same deep indigo + gold structure,
+   lifted brightness/saturation with coral, mint, sakura, sky and lemon
+   accents so the whole screen feels playful, not solemn. Text stays
+   near-white on deep panels for contrast. */
+:root{--arc:#241a52;--arc2:#3a2a85;--arc3:#4d38a8;--gold:#ffd24a;--gold-dim:rgba(255,210,74,.62);
+  --violet:#b79aff;--arc-text:#fffaf0;--arc-mist:#d9ccff;--coral:#ff7a59;--mint:#3fe0b0;
+  --sakura:#ff9ec7;--sky:#4fc3ff;--lemon:#ffe066;--coin:#ffd24a;--kelp:#3fe0b0}
+#scrim{background:rgba(24,10,64,.5)}
+#sheet.arcane{background:
+  radial-gradient(90% 46% at 8% -6%,rgba(255,122,89,.30),transparent 60%),
+  radial-gradient(90% 46% at 96% -6%,rgba(79,195,255,.30),transparent 60%),
+  radial-gradient(120% 60% at 50% -10%,rgba(183,154,255,.42),transparent 62%),
+  linear-gradient(180deg,#37267c 0%,#241a52 38%,#1a1242 100%);
+  border-color:var(--gold-dim)}
+#sheet.arcane .sheet-head h2{background:linear-gradient(180deg,#8a5cf0,#5f3fc0 55%,#452b96);color:#fff6dd}
+#sheet.arcane .grip{background:linear-gradient(135deg,#ffe9a8,#ff9e57);box-shadow:0 0 10px rgba(255,158,87,.8)}
+#sheet.arcane .x{background:rgba(58,42,133,.9)}
+#sheet.arcane .tab{background:rgba(77,56,168,.55);border-color:rgba(183,154,255,.5);color:#e6dcff}
+#sheet.arcane .tab:nth-child(4n+1){border-color:rgba(255,158,199,.55)}
+#sheet.arcane .tab:nth-child(4n+2){border-color:rgba(63,224,176,.55)}
+#sheet.arcane .tab:nth-child(4n+3){border-color:rgba(79,195,255,.55)}
+#sheet.arcane .tab:nth-child(4n){border-color:rgba(255,224,102,.55)}
+#sheet.arcane .tab[aria-selected="true"]{background:linear-gradient(180deg,#ffa25e,#ff7a59);color:#431f04;border-color:#ffd24a;
+  box-shadow:0 0 0 1px rgba(255,210,74,.45),0 5px 16px rgba(255,122,89,.5)}
+#sheet.arcane h4.sec{color:#ffe9a8}
+#sheet.arcane h4.sec::before{color:var(--sakura)}
+#sheet.arcane h4.sec::after{background:linear-gradient(90deg,var(--sakura),var(--sky),transparent)}
+#sheet.arcane .item,#sheet.arcane .pack,#sheet.arcane .evcard,#sheet.arcane .restock,
+#sheet.arcane .story,#sheet.arcane .req,#sheet.arcane .npc,#sheet.arcane .dcell{
+  border-color:rgba(183,154,255,.45);
+  background:linear-gradient(160deg,rgba(122,92,240,.42),rgba(46,32,110,.55))}
+#sheet.arcane .item.sale{border-color:rgba(255,210,74,.9);
+  background:linear-gradient(160deg,rgba(255,158,87,.34),rgba(70,44,140,.5))}
+#sheet.arcane .buy,.btn{background:linear-gradient(180deg,#ffe066,#ffb03a);color:#4a2a04;
+  box-shadow:0 4px 16px rgba(255,176,58,.5),inset 0 1px 0 rgba(255,252,230,.95)}
+#sheet.arcane .chipbtn{background:rgba(77,56,168,.6);border-color:rgba(183,154,255,.55)}
+#sheet.arcane .chipbtn.on{background:linear-gradient(180deg,#5fe8c0,#22c79a);color:#04382a}
+#sheet.arcane .t1 .thumb,#sheet.shop .cell.t1{border-color:var(--sky)}
+#sheet.arcane .t2 .thumb,#sheet.shop .cell.t2{border-color:var(--lemon)}
+#sheet.arcane .t3 .thumb,#sheet.shop .cell.t3{border-color:var(--sakura);
+  box-shadow:0 0 14px rgba(255,158,199,.65),inset 0 0 0 1px rgba(8,4,28,.5)}
+#sheet.arcane .ownbadge{background:#ff8a66;border-color:#ffd24a;color:#431f04}
+#sheet.shop .wallet{background:linear-gradient(180deg,#5f3fc0,#33206e)}
+#sheet.shop .wallet b{color:var(--lemon)}
+.shopdetail{background:linear-gradient(155deg,#6a46c4,#33206e 62%)}
+.shopdetail .dthumb canvas{border-color:var(--lemon);
+  background:radial-gradient(circle at 50% 36%,rgba(255,240,190,.45),rgba(46,32,110,.8) 74%)}
+#sheet.shop .item.cell,#sheet.shop .pack.cell{background:linear-gradient(180deg,#45309c,#281c66);
+  border-color:rgba(183,154,255,.55)}
+#sheet.shop .cell.sale::before{background:linear-gradient(180deg,#ffa07e,#ff7a59);color:#431f04}
+#sheet.shop .cell.sel{background:linear-gradient(180deg,#7a55d8,#452b96);border-color:var(--lemon);
+  box-shadow:0 0 0 1.5px var(--lemon),0 0 20px rgba(255,210,74,.6),inset 0 1px 0 rgba(255,238,194,.4)}
+#sheet.shop .cell .cprice{color:var(--lemon)}
+.shopfx i{border-color:rgba(255,210,74,.95)}
+.shopfx i:nth-child(2){border-color:rgba(255,122,89,.92)}
+.shopfx i:nth-child(3){border-color:rgba(63,224,176,.92)}
+.coins,.qpill,.gauges,.lamp,.dock-row,.mode-row{
+  background:linear-gradient(165deg,rgba(95,63,192,.82),rgba(40,27,102,.88));
+  border-color:rgba(255,210,74,.55)}
+.qpill.ready{color:#ffe9a8;border-color:var(--lemon);box-shadow:0 0 16px rgba(255,210,74,.45)}
+.qpill.ready::after{background:var(--coral)}
+.meta{border-color:rgba(79,195,255,.5);color:#eaf7ff}
+.lamp[aria-pressed="true"]{background:linear-gradient(165deg,#ffb03a,#ff8a66);color:#431f04;border-color:var(--lemon)}
+.dock-btn{color:#e6dcff}
+.dock-btn:nth-child(4n+1) .ico{color:var(--sakura)}
+.dock-btn:nth-child(4n+2) .ico{color:var(--mint)}
+.dock-btn:nth-child(4n+3) .ico{color:var(--sky)}
+.dock-btn:nth-child(4n) .ico{color:var(--lemon)}
+.dock-btn:active{background:linear-gradient(180deg,rgba(255,162,94,.92),rgba(255,122,89,.92));color:#431f04}
+.hint{border-color:rgba(183,154,255,.45);color:#fffaf0}
+.btn.ghost{background:linear-gradient(165deg,rgba(122,92,240,.7),rgba(58,42,133,.75))}
+#toast{background:linear-gradient(165deg,rgba(95,63,192,.96),rgba(46,32,110,.97));border-color:var(--lemon)}
+.mcard,.gbox,.gcard{background:linear-gradient(170deg,#45309c,#241a52 62%)!important}
+.gauges .bar i{background:linear-gradient(90deg,var(--mint),var(--sky))!important}
+.sheet-body{scrollbar-color:rgba(255,158,199,.6) transparent}
+.sheet-body::-webkit-scrollbar-thumb{background:rgba(255,158,199,.55)}
+.thumb,.prow canvas,.frow canvas,.dexhero,.dcell canvas{background:linear-gradient(#35b6c9,#146a86)}
 </style>
 </head>
 <body>
@@ -1745,7 +1823,7 @@ const upMax = k => UPG[k].lv.length - 1;
 const capF = () => Math.max(4, MAXFISH - ((typeof rt !== 'undefined' && rt.crowdLoss) || 0)), capI = () => Math.max(3, MAXINV - Math.floor(((typeof rt !== 'undefined' && rt.crowdLoss) || 0) / 2));
 function applyUpgrades(up){ const c = TANK_CAP[(up && up.tank) | 0] || TANK_CAP[0]; MAXFISH = c[0]; MAXINV = c[1]; MAXDECO = c[2]; }
 const THEMES = {
-  clear:{name:'清澈淡水', price:0, w:[['#1f4a76','#86d6d0'],['#12325c','#2b8c9b'],['#091a33','#0c3f52']], sand:['#dccaa2','#c4ab7e','#8d7652'], grains:['#cdb78d','#a88f66','#ece0c0','#8f7a59','#bfae8c','#7b8a86','#d9c9a4'], hill:'rgba(5,46,56,.42)', weed:[16,76,68], glow:'50,140,150', desc:'預設的清澈淡水缸。'},
+  clear:{name:'清澈淡水', price:0, w:[['#2a6ab0','#a8ecdf'],['#1a4a86','#3fb2c4'],['#0d2a52','#146a86']], sand:['#eed9ae','#d8bc88','#a88a5e'], grains:['#cdb78d','#a88f66','#ece0c0','#8f7a59','#bfae8c','#7b8a86','#d9c9a4'], hill:'rgba(5,46,56,.42)', weed:[16,76,68], glow:'80,200,205', desc:'預設的清澈淡水缸。'},
   amazon:{name:'黑水雨林', price:1500, w:[['#2a1e14','#c08a4a'],['#1e140c','#7a5228'],['#0e0906','#3a2612']], sand:['#6a5238','#4a3826','#2a2014'], grains:['#5a4430','#3a2a1c','#7a6040','#2a2018'], hill:'rgba(30,18,8,.45)', weed:[60,50,20], glow:'160,100,40', leaves:1, desc:'亞馬遜河的茶色黑水，地上鋪滿落葉。'},
   reef:{name:'藍色珊瑚礁', price:2500, w:[['#0c2a5a','#3ac0ff'],['#082048','#1a8ad8'],['#04102a','#0a4a8a']], sand:['#f4ecd8','#e0d4b4','#b8a882'], grains:['#ffffff','#f0e6cc','#e8d8b0','#ffd8c8'], hill:'rgba(10,40,90,.4)', weed:[200,90,120], glow:'80,180,255', coral:1, desc:'熱帶海洋的湛藍，遠處有一片珊瑚。'},
   volcano:{name:'火山黑砂', price:2000, w:[['#1a1018','#4a8a92'],['#120a10','#2a5a66'],['#080406','#1a2a32']], sand:['#2e2a2a','#1a1616','#0a0808'], grains:['#3a3434','#1a1616','#5a2a20','#8a3a20'], hill:'rgba(40,10,5,.4)', weed:[50,60,50], glow:'255,90,40', ember:1, desc:'黑色火山砂，砂裡藏著微微發紅的熔岩石。'},
@@ -13278,7 +13356,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.21.4', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.21.5', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
