@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.21.5">
+<meta name="application-version" content="2026.12.21.6">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -649,7 +649,7 @@ body.mode-clean .mode-row,body.mode-edit .mode-row{display:flex}
 #toast{transition:opacity .25s ease,transform .38s cubic-bezier(.2,1.25,.35,1)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* Lively color pass (2026.12.21.5): same deep indigo + gold structure,
+/* Lively color pass (2026.12.21.6): same deep indigo + gold structure,
    lifted brightness/saturation with coral, mint, sakura, sky and lemon
    accents so the whole screen feels playful, not solemn. Text stays
    near-white on deep panels for contrast. */
@@ -1439,6 +1439,7 @@ function expeditionSites(R){
     liwu:{name:'立霧溪・太魯閣峽谷',type:'大理岩峽谷',mark:'liwu',lat:R.home.lat+.07,lon:R.home.lon+.20,danger:.09,sick:.03,fc:.5,dc:.3,coinK:1.4,friends:[['sicyo',4],['kuhua',2],['amano',2],['kikuchii',2],['marbled',1]],decos:['rock','pebbles'],desc:'全長約55公里，發源於中央山脈合歡山與奇萊北峰之間、海拔3000公尺以上的高山，從天祥到錦文橋切出落差超過一千公尺的太魯閣大理岩峽谷。支流砂卡礑溪又叫「神秘谷」，水色藍綠、洄游生物豐富；主流經太魯閣大橋後注入太平洋，河口一帶古時候還曾經產砂金。地圖位置為示意，方向朝東。',tales:['峽谷兩邊的大理岩壁好高，岩紋一層一層的，像被河水翻開的書頁。','在砂卡礑溪的淺瀨邊，看到一群日本瓢鰭鰕虎貼著石頭，一點一點逆流往上爬。','長春祠那邊有一道瀑布從山壁上垂下來，水花落在溪裡好涼。','燕子口的峭壁上有好多小洞，燕子在峽谷裡飛來飛去。','聽說這條河的河口以前有砂金，幾百年前就有人來這裡找金子。','溪水藍綠藍綠的，清得看得見底下的石頭和自己的影子。','在支流緩水的水草邊，遇到一群菊池氏細鯽貼著水面，灰藍色的縱線一閃一閃，正撿著掉下來的蟲子。'],death:'峽谷裡落石和急流一起來，被沖向出海口，沒有游回來'},
     hualien:{name:'花蓮溪・洄瀾灣',type:'辮狀縱谷大河',mark:'hualien',lat:R.home.lat+.01,lon:R.home.lon+.20,danger:.08,sick:.04,fc:.5,dc:.3,coinK:1.35,friends:[['shibin',4],['kikuchii',3],['spinibarbus',2],['alticorpus',2],['similis',2],['mittencrab',2]],decos:['pebbles','shells'],desc:'本流全長57.28公里、整個水系長81公里，流域面積1507平方公里，是花東縱谷三大水系之一。木瓜溪、壽豐溪、萬里溪、馬太鞍溪、光復溪五條主要支流全從西邊的中央山脈下來，在縱谷裡堆出一座座沖積扇；本流是辮狀河，水道分分合合、河心沙洲眾多。河口在花蓮市南郊，黑潮暖流由南向北碰上凸出的海岸，溪水和海浪激盪出澎湃浪花與聲響，叫「洄瀾」——這正是「花蓮」名字的由來。地圖位置為示意，方向朝東。',tales:['河口的浪一波一波捲進來，聲音轟隆隆的，難怪這裡叫洄瀾。','水道在寬寬的河床上分成好幾股，中間全是沙洲，繞了半天才找到往海的方向。','西邊五條支流從中央山脈下來，谷口堆著扇子一樣張開的沖積扇。','冬天河口來了好多候鳥，花嘴鴨、小水鴨和鷸鴴停在淺水邊，頭頂還飛過東部才有的烏頭翁。','礫石淺瀨裡石賓最多，一群群停在石頭邊；緩水的水草旁，菊池氏細鯽貼著水面撿蟲子。','聽說很久以前這條河的上游曾經被秀姑巒溪搶走，河川也會互相襲奪。','在支流的急流邊看到高身鯝魚刮藻，遠處一條捲仔躍出水面，橙紅胸鰭閃了一下。','河口緩水的石頭邊停著一隻極樂吻鰕虎，臉頰上爬著蠕蟲狀的紋路，胸鰭上方一塊藍斑，聽說牠小時候去過海裡。'],death:'颱風帶來山洪，辮狀水道一夜改道，被沖向洄瀾灣的浪裡，沒有游回來'},
     sichong:{name:'四重溪・溫泉鄉',type:'半島急流溫泉',mark:'sichong',lat:R.home.lat-.26,lon:R.home.lon-.06,danger:.07,sick:.04,fc:.5,dc:.3,coinK:1.35,friends:[['opsari',4],['kuhua',3],['candidianus',3],['similis',2],['rupestris',2],['sawacrab',1]],decos:['pebbles','rock'],desc:'全長31.91公里、流域面積124.88平方公里，發源於恆春半島里龍山一帶，流經牡丹、車城，在車城西南方注入台灣海峽。名字來自從前居民沿河步行，要四次涉水過溪。中游有牡丹水庫，下游溫泉村的四重溪溫泉是弱鹼性碳酸氫鈉泉，日治時期與北投、草山、關仔嶺並列台灣四大名湯，也是其中最南邊、離海最近的一個。地圖位置為示意，方向朝西南。',tales:['沿著河往下游走，數到第四次涉水的地方，腳底的石頭被南邊的太陽曬得暖暖的。','溫泉村的蒸氣從池子裡慢慢升起來，泡腳池邊坐了一排人，腳泡得紅通通的。','上游的牡丹水庫好大好安靜，聽說恆春半島好多鄉鎮的水，都從這裡來。','急流的石頭邊停著一隻苦甘仔，眼前兩條紅線；不遠處還有一隻臉頰爬滿蠕紋的極樂吻鰕虎。','車城的洋蔥田一排一排，落山風吹過來，葉子全往同一邊倒。','冬天溫泉季的燈亮起來，溫泉公園裡像掛了一條小小的星河。','馬口鱲成群停在潭頭，苦花側著身刮石頭上的藻——南邊的溪水，冬天也不冷。','傍晚往車城出海口走，潭邊一條大口湯鯉慢慢浮出來，尾巴上下各一塊大黑斑，鱗片邊緣全描著黑線，天黑了才出來吃東西。'],death:'落山風和山洪一起來，被沖向車城外海，沒有游回來'},
+    keelung:{name:'基隆河・暖暖壺穴',type:'壺穴岩床溪流',mark:'keelung',lat:R.home.lat+.22,lon:R.home.lon+.03,danger:.07,sick:.04,fc:.5,dc:.3,coinK:1.35,friends:[['opsari',4],['kuhua',3],['barbata',3],['formosania',2],['candidianus',2],['mittencrab',2]],decos:['rock','pebbles'],desc:'全長86.4公里、流域面積約491平方公里，發源於新北市平溪菁桐附近，是淡水河三大支流之一。先往東北流經十分、瑞芳，離海只剩一公里多，卻在暖暖轉彎往西，繞過汐止、南港，最後在關渡匯入淡水河。上游岩床裸露、瀑布和壺穴特別發達——暖暖壺穴是河水帶著砂石在砂岩上旋磨了好多年，磨出的一口口圓洞；十分瀑布則是全台最大的簾幕式瀑布。地圖位置為示意，方向朝北。',tales:['暖暖的岩床上有一口口圓圓的壺穴，水在裡面慢慢打轉，像河水自己磨出來的碗。','十分瀑布像一整片水簾子垂下來，水花濺得老遠，站在潭邊全身都涼了。','聽說這條河先往東北跑到快碰到海，又在暖暖轉彎往西，繞了一大圈才去淡水河。','瑞芳段的潭頭停著一群馬口鱲，紅貓的婚姻色在水裡一閃一閃。','岩床的石頭上貼著一隻石貼仔，嘴邊的鬚像一圈小纓穗，水再急也不動。','平溪那邊是全台灣雨下得最多的地方，河水一年到頭都滿滿的。','苦花側著身子在壺穴邊的岩石上刮藻，一隻苦甘仔停在旁邊，眼前兩條紅線。'],death:'雨季的河水暴漲，被沖過暖暖的壺穴岩床，沒有游回來'},
     moonabyss:{name:'沉月深淵',type:'幻想深海',lat:R.home.lat-.14,lon:R.home.lon-.19,danger:.12,sick:.035,fc:.48,dc:.55,coinK:1.8,friends:[['moonlantern',6],['abyssribbon',3],['crystalfin',1]],decos:['moonrelic','abysscrystal','pearlcompass'],desc:'虛構的深海秘境，月光在海底裂谷凝成晶體，沉沒文明的遺物散落其間。',tales:['跟著月燈魚穿過一片幽藍光海。','在沉沒石門旁發現古老符文。','一條銀色長影從晶體峽谷游過。'],death:'在深海裂谷迷失了方向'}};
 }
 function applyRegion(r){ const R = regionData(r); if (!R) { HOME = null; SITES = {}; GEO = null; return; }
@@ -2282,7 +2283,7 @@ function migrate(s, skipTanks){
     out:{dead:t.out.dead ? 1 : 0, coins:Math.max(0, t.out.coins | 0), deco:DECOS[t.out.deco] ? t.out.deco : '', friend:SPECIES[t.out.friend] ? t.out.friend : '', sick:t.out.sick ? 1 : 0, tale:Math.max(0, t.out.tale | 0)}}));
   s.expoLog = (Array.isArray(s.expoLog) ? s.expoLog : []).filter(e => e && typeof e.txt === 'string').slice(0, 8).map(e => ({t:+e.t || 0, txt:e.txt.slice(0, 160)}));
   s.expoLast = RS[s.expoLast] ? s.expoLast : '';
-  s.riverSeen = Object.fromEntries(['tamsui','zhuoshui','xiuguluan','gaoping','zengwen','lanyang','beinan','liwu','hualien','sichong'].filter(k => s.riverSeen && s.riverSeen[k]).map(k => [k, 1]));
+  s.riverSeen = Object.fromEntries(['tamsui','zhuoshui','xiuguluan','gaoping','zengwen','lanyang','beinan','liwu','hualien','sichong','keelung'].filter(k => s.riverSeen && s.riverSeen[k]).map(k => [k, 1]));
   s.up = Object.fromEntries(Object.keys(UPG).map(k => [k, clamp((s.up && s.up[k]) | 0, 0, upMax(k))])); applyUpgrades(s.up);
   let nf = 0, ni = 0;
   s.fish = s.fish.filter(f => { if (SPECIES[f.sp].kind === 'inv') return ni++ < MAXINV; return nf++ < MAXFISH; });
@@ -10725,7 +10726,7 @@ function finishTrip(tr, early){
   if (o.dead) { state.stats.lost++; expoLog(d.name + ' ' + S.death + '。'); markDirty();
     return {kind:'lost', d, sp:d.sp, tier:0, head:S.name, title:d.name + ' 沒有回來', text:d.name + '（' + labelOf(d) + '）' + S.death + '。謝謝牠陪了你 ' + Math.max(1, Math.floor((now - d.born) / 864e5)) + ' 天。'}; }
   state.stats.back++;
-  if (['tamsui','zhuoshui','xiuguluan','gaoping','zengwen','lanyang','beinan','liwu','hualien','sichong'].includes(tr.site)) { state.riverSeen = state.riverSeen || {}; state.riverSeen[tr.site] = 1; }
+  if (['tamsui','zhuoshui','xiuguluan','gaoping','zengwen','lanyang','beinan','liwu','hualien','sichong','keelung'].includes(tr.site)) { state.riverSeen = state.riverSeen || {}; state.riverSeen[tr.site] = 1; }
   d.full = Math.max(25, d.full - 35); if (o.sick) d.ich = now;
   restoreFish(d);
   const got = []; let friend = null, F = null, tier = 0;
@@ -10978,6 +10979,41 @@ function drawSiteScenery(c, q, mark, sc){
       c.strokeStyle = 'rgba(196,158,128,.65)'; c.lineWidth = 1; c.beginPath();
       c.moveTo(q[0] + 10.4, q[1] + 12); c.quadraticCurveTo(q[0] + 9.2, q[1] + 14.8, q[0] + 10.4, q[1] + 17.2);
       c.moveTo(q[0] + 10.4, q[1] + 12); c.quadraticCurveTo(q[0] + 11.6, q[1] + 14.8, q[0] + 10.4, q[1] + 17.2); c.stroke(); }
+    else if (mark === 'keelung') {
+      /* Nuannuan potholes: a sandstone bedrock slab the river has ground
+         into round bowls, the Keelung River bending west around it after
+         nearly reaching the sea; Shifen's curtain waterfall at the back. */
+      c.fillStyle = 'rgba(84,128,82,.92)';
+      c.beginPath(); c.moveTo(q[0] - 42, q[1] + 16); c.lineTo(q[0] - 40, q[1] - 10);
+      c.quadraticCurveTo(q[0] - 30, q[1] - 22, q[0] - 20, q[1] - 16);
+      c.lineTo(q[0] - 14, q[1] + 16); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(210,238,248,.95)';
+      c.beginPath(); c.moveTo(q[0] - 36, q[1] - 15); c.lineTo(q[0] - 24, q[1] - 15);
+      c.lineTo(q[0] - 22, q[1] + 6); c.quadraticCurveTo(q[0] - 30, q[1] + 9, q[0] - 38, q[1] + 6);
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(120,190,220,.8)'; c.lineWidth = 1.3; c.lineCap = 'round'; c.beginPath();
+      for (const dx of [-34, -30, -26]) { c.moveTo(q[0] + dx, q[1] - 13); c.lineTo(q[0] + dx + 1, q[1] + 4); } c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath();
+      c.ellipse(q[0] - 30, q[1] + 8.5, 9, 2.6, 0, 0, TAU); c.fill();
+      c.fillStyle = 'rgba(168,152,130,.98)';
+      c.beginPath(); c.moveTo(q[0] - 20, q[1] + 17); c.lineTo(q[0] - 12, q[1] - 2);
+      c.quadraticCurveTo(q[0] + 8, q[1] - 10, q[0] + 26, q[1] - 4);
+      c.lineTo(q[0] + 40, q[1] + 8); c.lineTo(q[0] + 38, q[1] + 17); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(120,104,84,.7)'; c.lineWidth = 1.2; c.beginPath();
+      c.moveTo(q[0] - 14, q[1] + 12); c.quadraticCurveTo(q[0] + 8, q[1] + 6, q[0] + 34, q[1] + 12);
+      c.moveTo(q[0] - 8, q[1] + 3); c.quadraticCurveTo(q[0] + 12, q[1] - 2, q[0] + 30, q[1] + 3); c.stroke();
+      for (const [dx, dy, r] of [[-4, 3, 6.5], [12, -1, 5], [24, 6, 4.2], [4, 11, 4.6], [30, 12, 3.2]]) {
+        c.fillStyle = 'rgba(96,82,66,.95)'; c.beginPath();
+        c.ellipse(q[0] + dx, q[1] + dy, r, r * .62, 0, 0, TAU); c.fill();
+        c.fillStyle = '#4aa8c4'; c.beginPath();
+        c.ellipse(q[0] + dx, q[1] + dy - .8, r * .78, r * .46, 0, 0, TAU); c.fill();
+        c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1.1; c.beginPath();
+        c.ellipse(q[0] + dx, q[1] + dy - .8, r * .45, r * .26, 0, Math.PI * .15, Math.PI * 1.15); c.stroke(); }
+      c.strokeStyle = '#4aa8c4'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath();
+      c.moveTo(q[0] + 40, q[1] - 16); c.quadraticCurveTo(q[0] + 31, q[1] - 8, q[0] + 35, q[1] + 1);
+      c.quadraticCurveTo(q[0] + 41, q[1] + 10, q[0] + 34, q[1] + 16); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 1.4; c.beginPath();
+      c.moveTo(q[0] + 36, q[1] - 9); c.quadraticCurveTo(q[0] + 39, q[1] - 5, q[0] + 37, q[1] - 1); c.stroke(); }
  c.restore();
 }
 /* Taiwan island expedition map: destinations sit at their real geographic
@@ -10987,13 +11023,13 @@ const twHome = () => HOME && HOME.lat >= 21.5 && HOME.lat <= 25.6 && HOME.lon >=
 const TW_COAST = [[25.30,121.55],[25.29,121.72],[25.20,121.79],[25.13,121.82],[25.12,121.93],[25.01,122.00],[24.88,121.92],[24.75,121.88],[24.60,121.86],[24.38,121.80],[24.15,121.66],[23.98,121.63],[23.78,121.59],[23.55,121.56],[23.35,121.51],[23.15,121.46],[22.95,121.39],[22.75,121.26],[22.58,121.14],[22.36,120.96],[22.16,120.87],[21.99,120.87],[21.90,120.85],[21.92,120.74],[22.05,120.70],[22.24,120.65],[22.44,120.60],[22.55,120.43],[22.63,120.31],[22.76,120.27],[22.95,120.21],[23.10,120.15],[23.16,120.05],[23.36,120.05],[23.56,120.11],[23.76,120.16],[23.91,120.19],[24.06,120.29],[24.16,120.43],[24.26,120.49],[24.36,120.53],[24.46,120.59],[24.61,120.66],[24.73,120.73],[24.83,120.89],[24.86,120.98],[24.96,121.03],[25.06,121.13],[25.13,121.26],[25.18,121.40],[25.20,121.45],[25.26,121.51]];
 const TW_SITES = {hualien:[23.98,121.60], liwu:[24.16,121.62], tamsui:[25.18,121.44], lanyang:[24.73,121.83], xiuguluan:[23.47,121.50], beinan:[22.77,121.16],
   gaoping:[22.70,120.43], sichong:[22.07,120.73], zengwen:[23.08,120.08], zhuoshui:[23.80,120.46], sunmoon:[23.865,120.915], strait:[23.55,119.98],
-  sakuravalley:[24.35,121.05], lavenderchannel:[23.72,120.78], moonabyss:[23.95,122.12]};
+  sakuravalley:[24.35,121.05], lavenderchannel:[23.72,120.78], moonabyss:[23.95,122.12], keelung:[25.10,121.74]};
 const TW_PREF = {hualien:[1,0], liwu:[1,-.2], tamsui:[0,-1], lanyang:[1,0], xiuguluan:[1,0], beinan:[1,.3], gaoping:[-.4,1], zengwen:[-1,0],
-  zhuoshui:[-1,0], sichong:[-1,.25], sunmoon:[1,.2], strait:[-1,.2], sakuravalley:[-1,-.3], lavenderchannel:[-1,.3], moonabyss:[1,0]};
+  zhuoshui:[-1,0], sichong:[-1,.25], sunmoon:[1,.2], strait:[-1,.2], sakuravalley:[-1,-.3], lavenderchannel:[-1,.3], moonabyss:[1,0], keelung:[1,-.3]};
 const TW_RIVERS = [[[24.14,121.28],[24.15,121.45],[24.16,121.62]], [[25.05,121.52],[25.12,121.47],[25.18,121.44]], [[24.55,121.45],[24.68,121.65],[24.73,121.83]],
   [[23.55,121.25],[23.50,121.38],[23.47,121.50]], [[22.95,121.02],[22.85,121.08],[22.77,121.16]],
   [[23.05,120.75],[22.85,120.55],[22.70,120.43],[22.58,120.40]], [[23.30,120.45],[23.15,120.25],[23.08,120.08]],
-  [[23.85,120.95],[23.82,120.65],[23.80,120.46],[23.82,120.20]], [[23.68,121.40],[23.82,121.50],[23.98,121.60]], [[22.14,120.83],[22.09,120.77],[22.07,120.71]], [[24.30,121.05],[24.29,120.85],[24.30,120.62],[24.33,120.55]]];
+  [[23.85,120.95],[23.82,120.65],[23.80,120.46],[23.82,120.20]], [[23.68,121.40],[23.82,121.50],[23.98,121.60]], [[22.14,120.83],[22.09,120.77],[22.07,120.71]], [[24.30,121.05],[24.29,120.85],[24.30,120.62],[24.33,120.55]], [[25.02,121.78],[25.10,121.74],[25.07,121.63],[25.12,121.47],[25.18,121.44]]];
 function drawExpoMapTW(c, w, h, t, now){
   const ky = (h - 24) / 3.76, kx = ky * .917, cx = w * .60, cy = h / 2;
   const P = (la, lo) => [cx + (lo - 121) * kx, cy - (la - 23.6) * ky];
@@ -13356,7 +13392,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.21.5', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.21.6', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
