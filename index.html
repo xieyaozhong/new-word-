@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.22.2">
+<meta name="application-version" content="2026.12.22.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -872,6 +872,26 @@ body.mode-clean .mode-row,body.mode-edit .mode-row{display:flex}
 #sheet.shop .buy:disabled{background:rgba(201,170,120,.3);color:#9a7a4e;border-color:rgba(201,138,62,.35)}
 #sheet.shop .sheet-body{scrollbar-color:rgba(242,96,76,.55) transparent}
 #sheet.shop .sheet-body::-webkit-scrollbar-thumb{background:rgba(242,96,76,.5)}
+
+/* Shop fish-tab layout (2026.12.22.4): 3 roomy columns on phones so
+   fish art, names and prices read at a glance; badges sit inside the
+   cell corners instead of hanging over neighbours. */
+#sheet.shop .sheet-body{padding-left:12px;padding-right:12px;padding-bottom:118px}
+#sheet.shop .shopgrid{grid-template-columns:repeat(3,1fr);gap:10px;margin:2px 0 8px}
+@media (min-width:500px){#sheet.shop .shopgrid{grid-template-columns:repeat(4,1fr)}}
+#sheet.shop .item.cell,#sheet.shop .pack.cell{gap:5px;padding:8px 8px 9px;border-radius:14px;height:100%}
+#sheet.shop .cell .thumb,#sheet.shop .cell canvas{aspect-ratio:4/3;border-radius:10px}
+#sheet.shop .pack.cell canvas{aspect-ratio:1/1}
+#sheet.shop .cell .cname{font-size:13px;line-height:1.35;min-height:18px;font-weight:700}
+#sheet.shop .cell .cprice{min-height:23px;font-size:13.5px;padding:2px 8px;margin-top:auto}
+#sheet.shop .cell .cprice.dim{font-size:12px}
+#sheet.shop .cell.sale::before{top:4px;left:4px}
+#sheet.shop .ownbadge{top:4px;right:4px}
+#sheet.shop h4.sec{margin:14px 2px 8px}
+#sheet.shop .shopdetail{grid-template-columns:132px 1fr;gap:14px;padding:14px;margin:2px 0 8px;border-radius:16px}
+#sheet.shop .shopdetail .dthumb canvas{width:132px;height:99px}
+@media (max-width:360px){#sheet.shop .shopdetail{grid-template-columns:104px 1fr;gap:10px;padding:11px}
+#sheet.shop .shopdetail .dthumb canvas{width:104px;height:78px}}
 </style>
 </head>
 <body>
@@ -2002,7 +2022,7 @@ const LS_KEY = 'pocket-aquarium-v1';
 const BASE = {
   guppy:{b1:'#7d8d84', b2:'#eef2ea', spot:'#1d1d2b'},
   neon:{b1:'#69775f', b2:'#e8ece5', fin:'rgba(222,232,226,.55)', red:'#ff3352', red2:'#e2203f', stripe:'#43e2ff', stripe2:'#c4f7ff'},
-  cory:{b1:'#7a6a50', bm:'#d8c8a6', b2:'#f2e7cf', fin:'rgba(232,222,198,.78)', spot:'rgba(42,32,22,.5)', barb:'rgba(232,218,182,.9)', pec:'rgba(240,230,205,.55)'},
+  cory:{b1:'#66552f', bm:'#b7a37c', b2:'#f2e7cf', fin:'rgba(232,222,198,.78)', spot:'rgba(42,32,22,.5)', barb:'rgba(232,218,182,.9)', pec:'rgba(240,230,205,.55)'},
   oto:{b1:'#6f6040', bm:'#a99668', b2:'#ece4cc', fin:'rgba(120,104,70,.75)', band:'rgba(30,25,14,.75)', mot:'rgba(60,50,30,.35)', mouth:'#5a4c32'},
   goldfish:{scale:'rgba(255,255,255,.18)'},
   discus:{bar:'rgba(60,20,10,.12)', iris:'#c7301f', pec:'rgba(255,255,255,.3)'},
@@ -2152,7 +2172,7 @@ Object.assign(PAL, {
   sulawesi:[{b1:'#c8182a',b2:'#ff6a6a',leg:'rgba(240,240,255,.85)',dot:'rgba(255,255,255,.9)'}],
   lungfish:[{b1:'#5a5a38',b2:'#a8a070',band:'rgba(40,40,20,.35)'}],
   kohaku:[{koiFin:1,b1:'#f6f2ea',b2:'#ffffff',tail:'rgba(255,250,244,.88)',tip:'rgba(255,250,244,.88)',pec:'rgba(255,255,255,.75)',kp:'#d81a12'}],
-  tosakin:[{b1:'#e8e0d6',b2:'#ffffff',f1:'rgba(255,255,255,.94)',f2:'rgba(255,230,220,.32)',patch:'#e83a18'}],
+  tosakin:[{b1:'#e8e0d6',b2:'#ffffff',f1:'rgba(255,255,255,.94)',f2:'rgba(255,230,220,.32)',patch:'#e83a18',scale:'rgba(200,120,90,.35)'}],
   treasurefish:[{b1:'rgba(255,214,90,.92)',b2:'rgba(255,245,190,.88)',eye:'#fff8d8',aura:'#ffd24a'}],
   robofish:[{b1:'rgba(160,172,186,.92)',b2:'rgba(225,232,240,.82)',fin:'rgba(120,200,255,.5)',edge:'rgba(120,220,255,.9)',eye:'#6ae0ff',aura:'#6ac8ff'}],
   upsidecat:[{b1:'#6a5a42',bm:'#b8a888',b2:'#d8ccb0',fin:'rgba(200,185,150,.7)',spot:'rgba(30,22,14,.7)',barb:'rgba(220,205,170,.9)',pec:'rgba(210,200,175,.55)'}],
@@ -6245,25 +6265,163 @@ function drawFish(c, sp, P, L, ph, amp, ex){
     c.save(); c.clip(); c.fillStyle = lg(c, L * .5, 0, L * .1, 0, [[0,P.nose],[.55,alpha(P.nose, .8)],[1,alpha(P.nose, 0)]]); c.fillRect(L * .08, -H, L * .5, H * 2); sheen(c, L, H); c.restore();
     eye(c, L * .31, -H * .05, L * .08, P);
   } else if (tpl === 'cory') {
-    const H = L * .36, b = -L * .34;
-    forkTail(c, b, L, w, L * .26, L * .2, P.fin);
-    fin(c, [L * .08, -H * .42, -L * .02, -H * 1.05 + w2 * L * .02, -L * .15, -H * .4, -L * .05, -H * .45], P.dfin || P.fin);
-    bodyPath(c, L, H, .08); c.fillStyle = lg(c, 0, -H/2, 0, H/2, [[0,P.b1],[.6,P.bm],[1,P.b2]]); c.fill();
-    c.save(); c.clip(); if (P.spots) { c.fillStyle = P.spot; for (const q of P.spots) dot(c, q[0] * L, q[1] * H, L * .028); }
-    if (P.panda) { c.fillStyle = P.panda; c.beginPath(); c.ellipse(L * .28, -H * .1, L * .07, H * .55, .15, 0, TAU); c.fill(); dot(c, -L * .26, -H * .08, L * .05); }
-    if (P.stripe) { c.fillStyle = P.stripe; c.fillRect(-L * .34, -H * .06, L * .8, H * .16); } sheen(c, L, H); c.restore();
-    c.strokeStyle = P.barb; c.lineWidth = Math.max(.6, L * .014);
-    c.beginPath(); c.moveTo(L * .46, H * .14); c.lineTo(L * .54, H * .32); c.moveTo(L * .41, H * .18); c.lineTo(L * .45, H * .36); c.stroke();
-    pectoral(c, L, H, ph, P.pec); eye(c, L * .28, -H * .12, L * .065, P);
-  } else if (tpl === 'oto') {
-    const H = L * .24, b = -L * .34;
-    forkTail(c, b, L, w, L * .2, L * .13, P.fin);
-    bodyPath(c, L, H, .06); c.fillStyle = lg(c, 0, -H/2, 0, H/2, [[0,P.b1],[.55,P.bm],[1,P.b2]]); c.fill();
-    c.save(); c.clip(); c.fillStyle = P.band; c.fillRect(b, -H * .1, L * .9, H * .17);
-    c.fillStyle = P.mot; for (let i = 0; i < 5; i++) dot(c, -L * .25 + i * L * .13, -H * .34, L * .035);
+    /* Corydoras: high arched back, flat belly, blunt down-turned snout with
+       two pairs of barbels, two rows of bony scutes meeting in a midline
+       zigzag, tall dorsal sail, adipose fin, paddle pectorals propping the
+       body on the sand. Panda = black eye mask + black dorsal; pygmy =
+       slimmer with a black lateral stripe; upside-down cat = reversed
+       countershading (dark belly) and three long branched barbel pairs. */
+    const pyg = sp === 'pygmycory', up = sp === 'upsidecat';
+    const H = L * (pyg ? .3 : up ? .4 : .38), b = -L * .34;
+    const sniff = Math.sin(ph * 2.2) * .012;
+    // far pectoral paddle, behind the body
+    c.save(); c.translate(L * .14, H * .3); c.rotate(.95 + Math.sin(ph * 1.6 + 1) * .18);
+    c.fillStyle = P.fin; c.globalAlpha = .55;
+    c.beginPath(); c.ellipse(-L * .05, 0, L * .085, L * .03, 0, 0, TAU); c.fill(); c.restore(); c.globalAlpha = 1;
+    // forked tail with rounded lobes and rays
+    c.save(); c.translate(b, 0); c.rotate(w * .35);
+    c.fillStyle = P.fin; c.beginPath();
+    c.moveTo(0, -H * .13);
+    c.bezierCurveTo(-L * .14, -H * .34, -L * .24, -H * .52, -L * .3, -H * .5 + w2 * L * .02);
+    c.quadraticCurveTo(-L * .22, -H * .08, -L * .2, 0);
+    c.quadraticCurveTo(-L * .22, H * .08, -L * .3, H * .5 + w2 * L * .02);
+    c.bezierCurveTo(-L * .24, H * .52, -L * .14, H * .34, 0, H * .13);
+    c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(90,75,50,.28)'; c.lineWidth = Math.max(.5, L * .01);
+    for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(0, 0);
+      c.quadraticCurveTo(-L * .16, i * H * .14, -L * .28, i * H * .21 + w2 * L * .015); c.stroke(); }
+    if (P.panda) { c.fillStyle = P.panda; c.beginPath(); c.ellipse(-L * .015, 0, L * .045, H * .17, 0, 0, TAU); c.fill(); }
+    c.restore();
+    // dorsal sail: tall triangle with a stout front spine and soft rays
+    c.fillStyle = P.dfin || P.fin; c.beginPath();
+    c.moveTo(L * .13, -H * .44);
+    c.quadraticCurveTo(L * .1, -H * 1.02, L * .015, -H * 1.06 + w2 * L * .015);
+    c.quadraticCurveTo(-L * .09, -H * .92, -L * .16, -H * .42);
+    c.quadraticCurveTo(-L * .02, -H * .34, L * .13, -H * .44);
+    c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(90,75,50,.3)'; c.lineWidth = Math.max(.5, L * .011);
+    for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(L * (.1 - i * .055), -H * .42);
+      c.quadraticCurveTo(L * (.07 - i * .05), -H * .78, L * (.005 - i * .045), -H * (1.02 - i * .13)); c.stroke(); }
+    // adipose fin + anal fin
+    fin(c, [-L * .2, -H * .3, -L * .26, -H * .52, -L * .31, -H * .34, -L * .29, -H * .2], P.dfin || P.fin);
+    fin(c, [-L * .14, H * .34, -L * .2, H * .62, -L * .27, H * .4, -L * .25, H * .26], P.fin);
+    // body: steep forehead, arched back, flat belly, blunt snout
+    const body = () => { c.beginPath();
+      c.moveTo(L * .48, H * .06);
+      c.bezierCurveTo(L * .47, -H * .22, L * .36, -H * .44, L * .2, -H * .5);
+      c.bezierCurveTo(L * .02, -H * .56, -L * .16, -H * .42, b, -H * .14);
+      c.lineTo(b, H * .14);
+      c.bezierCurveTo(-L * .16, H * .34, L * .02, H * .46, L * .22, H * .47);
+      c.bezierCurveTo(L * .38, H * .47, L * .47, H * .3, L * .48, H * .06);
+      c.closePath(); };
+    body();
+    c.fillStyle = up ? lg(c, 0, -H / 2, 0, H / 2, [[0, P.b2], [.42, P.bm], [.82, P.b1], [1, P.b1]])
+                     : lg(c, 0, -H / 2, 0, H / 2, [[0, P.b1], [.62, P.bm], [1, P.b2]]);
+    c.fill();
+    c.save(); body(); c.clip();
+    if (P.spots) { c.fillStyle = P.spot; for (const q of P.spots) dot(c, q[0] * L, q[1] * H, L * .026); }
+    if (P.stripe) { // pygmy: black line from eye to tail base
+      c.strokeStyle = P.stripe; c.lineCap = 'round'; c.lineWidth = H * .17;
+      c.beginPath(); c.moveTo(L * .34, -H * .1); c.quadraticCurveTo(0, -H * .04, b - L * .01, -H * .02); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = H * .05;
+      c.beginPath(); c.moveTo(L * .3, -H * .3); c.quadraticCurveTo(0, -H * .26, b, -H * .18); c.stroke(); }
+    if (P.panda) { c.fillStyle = P.panda; // eye mask band, slanted
+      c.beginPath(); c.moveTo(L * .4, -H * .52); c.lineTo(L * .26, -H * .56);
+      c.lineTo(L * .2, H * .3); c.lineTo(L * .34, H * .34); c.closePath(); c.fill(); }
+    // scute rows: upper and lower plates meeting in a midline zigzag
+    c.strokeStyle = 'rgba(70,58,38,.15)'; c.lineWidth = Math.max(.5, L * .012);
+    for (let i = 0; i < 7; i++) { const x = L * (.16 - i * .072);
+      c.beginPath(); c.moveTo(x, -H * .5 + i * H * .028);
+      c.quadraticCurveTo(x - L * .03, -H * .22, x - L * .045, -H * .02); c.stroke();
+      c.beginPath(); c.moveTo(x - L * .045, -H * .02);
+      c.quadraticCurveTo(x - L * .03, H * .2, x - L * .01, H * .42 - i * H * .02); c.stroke(); }
+    c.strokeStyle = 'rgba(70,58,38,.2)'; c.beginPath();
+    for (let i = 0; i <= 7; i++) { const x = L * (.16 - i * .072) - L * .045, y = (i % 2 ? -H * .07 : H * .03);
+      i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
+    // gill cover arc
+    c.strokeStyle = 'rgba(70,58,38,.28)'; c.beginPath();
+    c.arc(L * .2, -H * .02, H * .42, -1.15, 1.05); c.stroke();
     sheen(c, L, H); c.restore();
-    c.fillStyle = P.mouth; c.beginPath(); c.ellipse(L * .46, H * .2, L * .045, L * .03, 0, 0, TAU); c.fill();
-    eye(c, L * .3, -H * .1, L * .06, P);
+    // near pectoral paddle + pelvic fin
+    c.save(); c.translate(L * .17, H * .32); c.rotate(.8 + Math.sin(ph * 1.6) * .2);
+    c.fillStyle = P.pec || P.fin; c.beginPath(); c.ellipse(-L * .055, 0, L * .095, L * .034, 0, 0, TAU); c.fill();
+    c.strokeStyle = 'rgba(90,75,50,.35)'; c.lineWidth = Math.max(.5, L * .01);
+    c.beginPath(); c.moveTo(L * .03, 0); c.lineTo(-L * .14, 0); c.stroke(); c.restore();
+    fin(c, [L * .02, H * .44, -L * .03, H * .72, -L * .1, H * .46, -L * .06, H * .4], P.fin);
+    // downturned mouth + barbels (sniffing wiggle)
+    c.strokeStyle = 'rgba(70,58,38,.55)'; c.lineWidth = Math.max(.6, L * .014);
+    c.beginPath(); c.arc(L * .44, H * .2, L * .035, .3, 2.4); c.stroke();
+    c.strokeStyle = P.barb; c.lineCap = 'round';
+    const barbel = (x0, y0, len, droop, sway) => { c.lineWidth = Math.max(.7, L * .017);
+      c.beginPath(); c.moveTo(x0, y0);
+      c.quadraticCurveTo(x0 + len * .55, y0 + droop * .4 + sway, x0 + len, y0 + droop + sway * 1.6); c.stroke(); };
+    if (up) { // three long branched pairs
+      for (const [len, droop] of [[.2, .1], [.16, .16], [.12, .2]]) {
+        barbel(L * .45, H * .24, L * len, L * droop, sniff * L);
+        c.lineWidth = Math.max(.4, L * .008);
+        for (let i = 1; i <= 3; i++) { const q = i / 4;
+          c.beginPath(); c.moveTo(L * (.45 + len * q), H * .24 + L * droop * q);
+          c.lineTo(L * (.45 + len * q + .025), H * .24 + L * (droop * q + .035)); c.stroke(); } }
+    } else {
+      barbel(L * .46, H * .22, L * .1, L * .09, sniff * L);
+      barbel(L * .43, H * .3, L * .075, L * .11, -sniff * L);
+    }
+    eye(c, L * .3, -H * .14, L * .062, P);
+  } else if (tpl === 'oto') {
+    /* Otocinclus: slim armoured body, flat belly, dark band running from
+       the eye to a blotch at the tail base, mottled back saddles, plate
+       seams, and a little sucker mouth underneath for grazing glass. */
+    const H = L * .27, b = -L * .34;
+    c.save(); c.translate(L * .13, H * .3); c.rotate(.95 + Math.sin(ph * 1.6 + 1) * .18);
+    c.fillStyle = P.fin; c.globalAlpha = .55;
+    c.beginPath(); c.ellipse(-L * .045, 0, L * .075, L * .026, 0, 0, TAU); c.fill(); c.restore(); c.globalAlpha = 1;
+    // tail: shallow fork, band continues into a dark blotch
+    c.save(); c.translate(b, 0); c.rotate(w * .35); c.fillStyle = P.fin; c.beginPath();
+    c.moveTo(0, -H * .14);
+    c.bezierCurveTo(-L * .12, -H * .4, -L * .2, -H * .58, -L * .25, -H * .54 + w2 * L * .02);
+    c.quadraticCurveTo(-L * .17, 0, -L * .25, H * .54 + w2 * L * .02);
+    c.bezierCurveTo(-L * .2, H * .58, -L * .12, H * .4, 0, H * .14);
+    c.closePath(); c.fill();
+    c.fillStyle = P.band; c.beginPath(); c.ellipse(-L * .03, 0, L * .05, H * .2, 0, 0, TAU); c.fill();
+    c.strokeStyle = 'rgba(70,58,38,.3)'; c.lineWidth = Math.max(.5, L * .01);
+    for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(-L * .04, 0);
+      c.quadraticCurveTo(-L * .15, i * H * .16, -L * .23, i * H * .24 + w2 * L * .015); c.stroke(); }
+    c.restore();
+    // small dorsal set mid-back + adipose nub
+    fin(c, [L * .04, -H * .46, -L * .03, -H * .98 + w2 * L * .015, -L * .13, -H * .44, -L * .06, -H * .4], P.fin);
+    fin(c, [-L * .22, -H * .3, -L * .27, -H * .5, -L * .31, -H * .32, -L * .29, -H * .2], P.fin);
+    const body = () => { c.beginPath();
+      c.moveTo(L * .48, H * .02);
+      c.bezierCurveTo(L * .46, -H * .3, L * .32, -H * .5, L * .12, -H * .52);
+      c.bezierCurveTo(-L * .08, -H * .54, -L * .24, -H * .36, b, -H * .14);
+      c.lineTo(b, H * .14);
+      c.bezierCurveTo(-L * .2, H * .36, L * .05, H * .46, L * .26, H * .45);
+      c.bezierCurveTo(L * .4, H * .44, L * .47, H * .26, L * .48, H * .02);
+      c.closePath(); };
+    body(); c.fillStyle = lg(c, 0, -H / 2, 0, H / 2, [[0, P.b1], [.55, P.bm], [1, P.b2]]); c.fill();
+    c.save(); body(); c.clip();
+    // mottled saddles along the back
+    c.fillStyle = P.mot;
+    for (const [x, r] of [[.24, .09], [.08, .11], [-.08, .1], [-.22, .08]]) {
+      c.beginPath(); c.ellipse(L * x, -H * .42, L * r, H * .2, .2, 0, TAU); c.fill(); }
+    // lateral band: eye to tail blotch
+    c.strokeStyle = P.band; c.lineCap = 'round'; c.lineWidth = H * .2;
+    c.beginPath(); c.moveTo(L * .36, -H * .1); c.quadraticCurveTo(0, -H * .02, b - L * .02, 0); c.stroke();
+    // armour plate seams
+    c.strokeStyle = 'rgba(70,58,38,.2)'; c.lineWidth = Math.max(.5, L * .011);
+    for (let i = 0; i < 6; i++) { const x = L * (.14 - i * .08);
+      c.beginPath(); c.moveTo(x, -H * .5 + i * H * .03);
+      c.quadraticCurveTo(x - L * .025, 0, x - L * .005, H * .42 - i * H * .025); c.stroke(); }
+    sheen(c, L, H); c.restore();
+    // near pectoral paddle + pelvic
+    c.save(); c.translate(L * .16, H * .32); c.rotate(.8 + Math.sin(ph * 1.6) * .2);
+    c.fillStyle = P.fin; c.beginPath(); c.ellipse(-L * .05, 0, L * .085, L * .03, 0, 0, TAU); c.fill(); c.restore();
+    fin(c, [0, H * .44, -L * .05, H * .7, -L * .11, H * .44, -L * .07, H * .4], P.fin);
+    // sucker mouth disc under the snout
+    c.fillStyle = P.mouth; c.beginPath(); c.ellipse(L * .39, H * .35, L * .044, H * .13, .35, 0, TAU); c.fill();
+    c.strokeStyle = 'rgba(255,246,225,.55)'; c.lineWidth = Math.max(.5, L * .01);
+    c.beginPath(); c.ellipse(L * .39, H * .35, L * .026, H * .075, .35, 0, TAU); c.stroke();
+    eye(c, L * .31, -H * .12, L * .058, P);
   } else if (tpl === 'loach') {
     const H = L * .3, b = -L * .36;
     forkTail(c, b, L, w, L * .24, L * .18, P.fin);
@@ -6369,17 +6527,76 @@ function drawFish(c, sp, P, L, ph, amp, ex){
     c.save(); c.clip(); c.fillStyle = P.band; c.fillRect(L * .27, -L, L * .06, L * 2); c.fillRect(-L * .04, -L, L * .11, L * 2); c.fillRect(-L * .22, -L, L * .05, L * 2); sheen(c, L, L * .8); c.restore();
     eye(c, L * .32, -L * .06, L * .062, P);
   } else if (tpl === 'pleco') {
-    const H = L * .28, b = -L * .34;
-    forkTail(c, b, L, w, L * .24, L * .2, P.fin);
-    c.fillStyle = P.fin; c.beginPath(); c.moveTo(L * .16, -H * .42); c.quadraticCurveTo(0, -H * 1.35, -L * .18, -H * 1.05); c.lineTo(-L * .2, -H * .42); c.closePath(); c.fill();
-    c.strokeStyle = P.stripe; c.lineWidth = L * .025; c.beginPath(); c.moveTo(L * .1, -H * .5); c.quadraticCurveTo(0, -H * 1.1, -L * .14, -H * .95); c.stroke();
-    fillBody(c, L, H, .12, P);
-    c.save(); c.clip(); c.strokeStyle = P.stripe; c.lineWidth = L * .038;
-    for (let k = 0; k < 5; k++) { const x0 = L * .36 - k * L * .15; c.beginPath(); c.moveTo(x0, -H * .6); c.lineTo(x0 - L * .05, -H * .15); c.lineTo(x0 + L * .02, H * .1); c.lineTo(x0 - L * .04, H * .6); c.stroke(); }
-    c.beginPath(); c.moveTo(L * .5, -H * .05); c.lineTo(L * .3, -H * .3); c.stroke(); c.restore();
-    c.save(); c.translate(L * .18, H * .25); c.rotate(.3 + Math.sin(ph) * .15); c.fillStyle = P.fin; c.beginPath(); c.ellipse(-L * .1, 0, L * .13, L * .04, 0, 0, TAU); c.fill(); c.restore();
-    c.fillStyle = P.mouth; c.beginPath(); c.ellipse(L * .44, H * .32, L * .05, L * .03, 0, 0, TAU); c.fill();
-    eye(c, L * .3, -H * .18, L * .045, P);
+    /* Zebra pleco L046: white body with bold black longitudinal bands that
+       converge at the tail, wide flattened head, big striped sail dorsal,
+       fan pectorals and a sucker mouth underneath. */
+    const H = L * .36, b = -L * .34;
+    // tail: forked, white with black bands across the lobes
+    c.save(); c.translate(b, 0); c.rotate(w * .35);
+    const tail = () => { c.beginPath();
+      c.moveTo(0, -H * .16);
+      c.bezierCurveTo(-L * .13, -H * .44, -L * .22, -H * .66, -L * .28, -H * .62 + w2 * L * .02);
+      c.quadraticCurveTo(-L * .19, -H * .1, -L * .18, 0);
+      c.quadraticCurveTo(-L * .19, H * .1, -L * .28, H * .62 + w2 * L * .02);
+      c.bezierCurveTo(-L * .22, H * .66, -L * .13, H * .44, 0, H * .16);
+      c.closePath(); };
+    tail(); c.fillStyle = P.stripe; c.globalAlpha = .92; c.fill(); c.globalAlpha = 1;
+    c.save(); tail(); c.clip(); c.fillStyle = P.b1;
+    for (const q of [.07, .15, .23]) { c.beginPath();
+      c.ellipse(-L * q, 0, L * .028, H * .62, q * 1.6, 0, TAU); c.fill(); }
+    c.restore(); c.restore();
+    // sail dorsal with radiating stripes
+    const sail = () => { c.beginPath();
+      c.moveTo(L * .2, -H * .42);
+      c.bezierCurveTo(L * .16, -H * 1.18, -L * .02, -H * 1.34 + w2 * L * .02, -L * .14, -H * 1.14);
+      c.quadraticCurveTo(-L * .2, -H * .8, -L * .2, -H * .4);
+      c.quadraticCurveTo(0, -H * .3, L * .2, -H * .42);
+      c.closePath(); };
+    sail(); c.fillStyle = P.stripe; c.globalAlpha = .94; c.fill(); c.globalAlpha = 1;
+    c.save(); sail(); c.clip(); c.strokeStyle = P.b1; c.lineCap = 'round'; c.lineWidth = L * .021;
+    for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(L * (.16 - i * .07), -H * .36);
+      c.quadraticCurveTo(L * (.14 - i * .075), -H * .9, L * (.1 - i * .08), -H * 1.3); c.stroke(); }
+    c.restore();
+    sail(); c.strokeStyle = 'rgba(20,20,20,.35)'; c.lineWidth = Math.max(.5, L * .01); c.stroke();
+    // adipose fin with a spine
+    fin(c, [-L * .22, -H * .3, -L * .27, -H * .56, -L * .32, -H * .34, -L * .3, -H * .2], P.b1);
+    // body: broad blunt head, arched back, flat belly
+    const body = () => { c.beginPath();
+      c.moveTo(L * .5, H * .1);
+      c.bezierCurveTo(L * .5, -H * .26, L * .38, -H * .48, L * .18, -H * .52);
+      c.bezierCurveTo(-L * .04, -H * .56, -L * .22, -H * .4, b, -H * .16);
+      c.lineTo(b, H * .16);
+      c.bezierCurveTo(-L * .18, H * .38, L * .08, H * .48, L * .3, H * .46);
+      c.bezierCurveTo(L * .44, H * .44, L * .5, H * .3, L * .5, H * .1);
+      c.closePath(); };
+    body(); c.fillStyle = lg(c, 0, -H / 2, 0, H / 2, [[0, P.stripe], [1, '#e8e2d4']]); c.fill();
+    c.save(); body(); c.clip();
+    // longitudinal bands converging toward the tail
+    c.strokeStyle = P.b1; c.lineCap = 'round';
+    for (const [y0, y1, wd] of [[-.36, -.12, .09], [-.1, -.03, .1], [.16, .05, .09], [.4, .13, .07]]) {
+      c.lineWidth = H * wd; c.beginPath();
+      c.moveTo(L * .52, H * y0);
+      c.bezierCurveTo(L * .2, H * (y0 * .9), -L * .12, H * y1, b - L * .02, H * y1 * .6);
+      c.stroke(); }
+    // head bands radiating from the snout
+    c.lineWidth = H * .065;
+    for (const y of [-.42, -.18, .06, .3]) { c.beginPath();
+      c.moveTo(L * .5, H * .08); c.quadraticCurveTo(L * .42, H * y * .7, L * .3, H * y); c.stroke(); }
+    sheen(c, L, H); c.restore();
+    body(); c.strokeStyle = 'rgba(20,20,20,.3)'; c.lineWidth = Math.max(.5, L * .011); c.stroke();
+    // fan pectoral + pelvic fins, striped edge
+    c.save(); c.translate(L * .2, H * .3); c.rotate(.65 + Math.sin(ph * 1.6) * .16);
+    c.fillStyle = P.stripe; c.beginPath(); c.ellipse(-L * .07, 0, L * .115, L * .042, 0, 0, TAU); c.fill();
+    c.strokeStyle = P.b1; c.lineWidth = L * .02;
+    c.beginPath(); c.moveTo(L * .02, -L * .01); c.lineTo(-L * .16, -L * .02); c.stroke();
+    c.beginPath(); c.moveTo(L * .02, L * .02); c.lineTo(-L * .15, L * .035); c.stroke();
+    c.restore();
+    fin(c, [L * .04, H * .44, -L * .02, H * .78, -L * .12, H * .48, -L * .07, H * .4], P.b1);
+    // sucker mouth with lips under the snout
+    c.fillStyle = P.mouth; c.beginPath(); c.ellipse(L * .41, H * .36, L * .047, H * .135, .3, 0, TAU); c.fill();
+    c.strokeStyle = 'rgba(255,246,225,.6)'; c.lineWidth = Math.max(.5, L * .011);
+    c.beginPath(); c.ellipse(L * .41, H * .36, L * .028, H * .08, .3, 0, TAU); c.stroke();
+    eye(c, L * .32, -H * .2, L * .05, P);
   } else if (tpl === 'discus') {
     const R = L * .46;
     c.save(); c.translate(-R * .95, 0); c.rotate(w * .3); c.fillStyle = P.fin;
@@ -13635,7 +13852,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.22.2', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.22.4', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
