@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.22.8">
+<meta name="application-version" content="2026.12.22.9">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -10264,6 +10264,13 @@ STORY.amu10 = {npc:'amu', fac:'cons', after:'amu9', title:'回頭的河', doneTe
     {label:'畫壺穴岩床與十分水簾', cost:0, rep:{cons:10}, after:'阿沐在卡片上畫了暖暖的岩床，一口口壺穴盛著水，旁邊垂著十分瀑布的水簾，河在卡片右邊轉了一個彎，往回走。旁邊寫：「差點入海的河，回頭也是路。」'},
     {label:'邀小安去平溪放天燈（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小安從平溪回來，鞋子沾著雨後的泥：「天燈飛起來的時候，河就在下面彎來彎去，火光照在水上，像河也抬頭看了一眼。」阿沐笑著把一盞小小的天燈畫進明信片的角落。'}],
    rw:{coins:300}, endText:'後來明信片架上的十一張卡片排得整整齊齊，繩子的最尾端，又夾上了一張新的空白卡片。阿沐說：「台灣的河還沒走完。下一條，慢慢來，我們還有時間。」'}]};
+STORY.amu11 = {npc:'amu', fac:'cons', after:'amu10', title:'北邊下雨，南邊晴', doneText:'第十二張明信片上，紅色山峰旁邊一半雨一半太陽', ch:[
+  {name:'一條河，兩種天氣', say:'「明信片架尾端那張空白卡片，這次我們往中部走——大安溪。全長95.76公里，是台灣第七大河，源頭在雪山和大霸尖山之間，雪山旁邊的翠池海拔約3517公尺，是台灣最高的高山天然湖。下游北岸立著火炎山，紅赭色的礫岩惡地一峰一峰像火焰，山上還留著馬尾松的原生林。這裡是中部氣候的分界，老一輩說『南邊太陽北邊雨』——站在河邊，常常一邊下雨、一邊出太陽。卓蘭到東勢之間還有九二一抬升的河床，颱風急流沖出一道大安溪峽谷。礫石灘路不好走，出發前吃飽，平安回來就好。」', goal:'派魚去「大安溪・火炎山」探險並平安回來', type:'check', prog:() => [riverDone('daan') ? 1 : 0, 1], rw:{coins:300, rep:{cons:10}}, after:'夥伴回來時，鰭邊沾著紅紅的礫石細沙。阿沐在日記裡把卡片分成兩半，左邊畫雨、右邊畫太陽：「同一條河，兩種天氣。魚游過去的時候，背上一下是雨、一下是光。」'},
+  {name:'窯裡的火', say:'「火炎山的紅，是土的顏色；缸裡那座小陶窯的紅，是火的顏色——暖紅窯磚圍成小拱爐，頂上矮煙囪，入口旁擺著剛出窯的小陶壺。把陶窯擺好吧。惡地的礫岩淋了雨就一層層剝落，窯裡的陶土燒過了反而變硬——同樣是紅，一個慢慢鬆開，一個慢慢定下來。」', goal:'魚缸裡擺著「小陶窯」（造景商店有賣）', type:'check', prog:() => [state.deco.some(dc => dc.k === 'tiledkiln') ? 1 : 0, 1], rw:{coins:250, rep:{cons:5}}, after:'一隻小魚停在窯口前面，隔著玻璃看裡面暖暖的紅。阿沐小聲說：「你看，火不用真的燒起來，顏色到了，大家就知道暖了。」'},
+  {name:'第十二張明信片', say:'「河走完了，窯也擺好了。空白的卡片還夾在明信片架上——淡水河、濁水溪、秀姑巒溪、高屏溪、曾文溪、蘭陽溪、卑南溪、立霧溪、花蓮溪、四重溪、基隆河，現在要多一條大安溪了，剛好一打。這一張，你想怎麼畫呢？」', goal:'做出選擇', type:'choice', choices:[
+    {label:'畫一半雨一半太陽的火炎山', cost:0, rep:{cons:10}, after:'阿沐在卡片上畫了兩排火焰狀的紅峰、山腳彎彎的河，左上角一朵雨雲、右上角一顆太陽，山坡上點了幾棵馬尾松。旁邊寫：「北邊下雨南邊晴，河在中間，兩邊都收下。」'},
+    {label:'邀小澄去走火炎山步道（150 金幣）', cost:150, rep:{cons:5, trade:5}, after:'小澄從火炎山步道回來，鞋子沾滿紅土，相機裡全是蝕溝和礫石：「站在稜線上，北邊真的在下雨，南邊大太陽，我一半淋濕一半曬乾！」阿沐笑著把一朵小小的雨雲畫進明信片的角落。'}],
+   rw:{coins:300}, endText:'後來明信片架上的十二張卡片排得整整齊齊，繩子的最尾端，又夾上了一張新的空白卡片。阿沐說：「台灣的河還沒走完。下一條，慢慢來，我們還有時間。」'}]};
 const storyLocked = k => !!STORY[k].fac && repOf(STORY[k].fac) <= -30;
 function storyRewardBlock(k, outgoing){ const Q = STORY[k], s = storyState(k); if (s.done || !Q.unlock || s.ch !== Q.ch.length - 1) return '';
   const [sp, n] = Q.unlock, S = SPECIES[sp], sameKind = outgoing && SPECIES[outgoing.sp].kind === S.kind ? 1 : 0;
@@ -14269,7 +14276,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.22.8', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.22.9', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
