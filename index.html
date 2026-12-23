@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.23.2">
+<meta name="application-version" content="2026.12.24.1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#04161d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1143,6 +1143,21 @@ body.mode-clean .mode-row,body.mode-edit .mode-row{display:flex}
 #saveConflict{background:rgba(90,55,10,.55)}
 #saveConflict>div{background:linear-gradient(170deg,#fffdf4,#fdeecb);border:2px solid rgba(255,176,58,.85);
   border-radius:20px;padding:20px;box-shadow:0 18px 50px rgba(90,55,10,.45)}
+
+/* 霧角漂流信: letter papers, collection page and the truth page */
+.bnote.lt,.bnote.jk{position:relative;border-radius:4px 14px 14px 4px;padding:14px 16px 12px 20px;box-shadow:0 3px 12px rgba(90,55,10,.22)}
+.bnote.lt::before,.bnote.jk::before{content:'';position:absolute;left:8px;top:10px;bottom:10px;border-left:2px dashed rgba(90,60,20,.22)}
+.bnote.lta{background:linear-gradient(168deg,#fff6de,#f6e2b6);color:#4c3515}
+.bnote.ltb{background:linear-gradient(168deg,#f2f8fb,#d5e6ee);color:#1f3b4a}.bnote.ltb .bfrom{color:#4d7487}
+.bnote.ltc{background:linear-gradient(168deg,#f2f8ee,#d3e6d2);color:#223d2c}.bnote.ltc .bfrom{color:#4c7a5c}
+.bnote.jk{background:linear-gradient(168deg,#fffdf0,#fff0bd);color:#4a3a10}.bnote.jk .bfrom{color:#8f7420}
+.ltgap{margin:6px 4px;padding:9px 14px;border-radius:12px;border:1.5px dashed rgba(201,138,62,.45);color:#8a6a42;font-size:13px;text-align:center}
+.ltbar{height:8px;border-radius:4px;background:rgba(201,138,62,.25);overflow:hidden;margin-top:8px}
+.ltbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#e8a24a,#4aa3cf,#3fae7c)}
+#sheet .ltlock .ltq{margin:0 0 5px;color:#5a3a14}
+.bnote.lttruth{background:linear-gradient(168deg,#fbfdf6,#dcefe0);color:#1f3a2c;border-radius:14px;padding:14px 16px}
+.bnote.lttruth .ltq{font-weight:700;font-size:15.5px;line-height:1.5;margin-bottom:4px;color:#0b6b50}
+.bnote.lttruth .ltp{margin:0 0 8px;font-size:15px;line-height:1.75}.bnote.lttruth .ltp:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -2158,6 +2173,7 @@ const DECOS = {
   hairgrass:{name:'牛毛氈', price:120, comfort:8, w:116, h:44, plant:true, desc:'細細的草一根根冒出來，長滿了就像水底的草原，會慢慢往旁邊蔓延。'},
   tigerlotus:{name:'虎斑睡蓮', price:280, comfort:14, w:104, h:140, plant:true, desc:'紅色的葉子上有像老虎一樣的斑點，長長的葉柄會把葉子舉得高高的。'},
   consbadge:{name:'溪流守護者木牌', price:0, comfort:10, w:46, h:62, award:true, desc:'溪流守護會頒給好夥伴的木牌。有它在，台灣原生生物的心情比較好。'},
+  lighthouse:{name:'霧角燈塔', price:0, comfort:14, w:46, h:92, award:true, desc:'收齊 150 封霧角漂流信的紀念。燈是綠色的，每天晚上都亮著，替海上的人指路。'},
   luckycat:{name:'招財貓', price:0, comfort:10, w:40, h:54, award:true, desc:'珍稀魚商會送的招財貓，會一直招手。所有魚掉的金幣多 5%。'},
   stargate:{name:'迷你星門', price:0, comfort:12, w:56, h:70, award:true, desc:'星際交流團送的小星門，會發出紫色的光。外星生物掉的金幣多 15%。'},
   shrine:{name:'土地公廟', price:680, comfort:14, w:66, h:72, desc:'迷你的福德正神小廟。擺在魚缸裡，客人參觀留下的小費多 20%，擲到的聖筊保佑也會多 12 小時。'},
@@ -2764,7 +2780,7 @@ function migrate(s, skipTanks){
   s.boxAuto = s.boxAuto === 0 ? 0 : 1; s.moonDay = typeof s.moonDay === 'string' ? s.moonDay : ''; s.moonTip = typeof s.moonTip === 'string' ? s.moonTip : '';
   s.food = FOODS[s.food] ? s.food : 'pellet'; s.tset = [20, 23, 26, 28].includes(+s.tset) ? +s.tset : 26; s.waferT = +s.waferT || 0;
   s.nick = cleanStr(s.nick, 10); s.bottle = s.bottle && typeof s.bottle.day === 'string' ? {day:s.bottle.day, thrown:s.bottle.thrown | 0, picked:s.bottle.picked | 0} : null;
-  { const okM = m => m && typeof m.msg === 'string'; s.bottles = Array.isArray(s.bottles) ? s.bottles.filter(okM).slice(-20) : []; s.mail = Array.isArray(s.mail) ? s.mail.filter(okM).slice(-40) : []; s.sent = Array.isArray(s.sent) ? s.sent.filter(okM).slice(-20) : []; }
+  { const okM = m => m && typeof m.msg === 'string'; s.bottles = Array.isArray(s.bottles) ? s.bottles.filter(b => okM(b) && (b.kind !== 'story' || /^[abc]([1-9]|[1-4]\d|50)$/.test(b.sid || ''))).slice(-20) : []; s.mail = Array.isArray(s.mail) ? s.mail.filter(okM).slice(-40) : []; s.sent = Array.isArray(s.sent) ? s.sent.filter(okM).slice(-20) : []; }
   s.bids = s.bids && typeof s.bids === 'object' && !Array.isArray(s.bids) ? Object.fromEntries(Object.entries(s.bids).filter(([k, v]) => k && +v > 0).map(([k, v]) => [k, Math.floor(+v)])) : {};
   s.myList = (Array.isArray(s.myList) ? s.myList : []).concat(Array.isArray(s.myAuc) ? s.myAuc : []).filter((x, i, a) => typeof x === 'string' && a.indexOf(x) === i).slice(-10); delete s.myAuc; s.motto = cleanStr(s.motto, 30); s.blocked = Array.isArray(s.blocked) ? s.blocked.filter(x => typeof x === 'string').slice(-100) : [];
   s.tools = Object.fromEntries(TOOLS.filter(k => s.tools && s.tools[k]).map(k => [k, 1]));
@@ -9465,6 +9481,7 @@ case 'solsticetangyuan': {
       c.fillStyle = '#6a4a2a'; c.fillRect(-3, -40, 6, 40); c.fillStyle = '#a8784a'; rr(c, -22, -62, 44, 26, 4); c.fill(); c.strokeStyle = '#6a4a2a'; c.lineWidth = 2; c.stroke();
       c.fillStyle = '#4aa86a'; c.beginPath(); c.ellipse(-12, -49, 6, 3.2, -.5, 0, TAU); c.fill(); c.strokeStyle = '#2a6a3a'; c.lineWidth = 1; c.beginPath(); c.moveTo(-17, -46); c.lineTo(-7, -52); c.stroke();
       c.fillStyle = '#fff4dc'; c.font = '700 7px sans-serif'; c.textAlign = 'center'; c.fillText('溪流', 6, -51); c.fillText('守護者', 6, -42); break; }
+    case 'lighthouse': drawLighthouse(c, t); break;
     case 'luckycat': {
       const wave = Math.sin(t * 3) * .35;
       c.fillStyle = '#c8402a'; c.fillRect(-15, -8, 30, 8);
@@ -10202,7 +10219,7 @@ const ACHS = [
   ['bgoal1','育種新手','完成一個育種協會目標', s => [s.stats.bgoal | 0, 1], 150], ['bgold','育種名家','完成一次金級育種目標', s => [s.stats.bgGold | 0, 1], 1000], ['bgoal10','育種協會會員','完成 10 個育種協會目標', s => [s.stats.bgoal | 0, 10], 800],
   ['chef1','初次下廚','親手處理一份食材放進冰箱', s => [s.stats.cooked | 0, 1], 200], ['chef20','刀工了得','處理 20 份食材', s => [s.stats.cooked | 0, 20], 1500], ['fugu','河豚師傅','成功完成一次河豚去毒', s => [s.stats.fugu | 0, 1], 1000],
   ['alienchef','宇宙辦桌','處理一份外星食材', s => [s.stats.alienCook | 0, 1], 1200], ['scar','傷痕累累','在廚房受傷 5 次', s => [s.stats.injuries | 0, 5], 300], ['revive','死裡逃生','死掉又活過來', s => [s.stats.deaths | 0, 1], 500],
-  ['bottle1','瓶中信','丟出第一個漂流瓶', s => [s.stats.bottleThrow | 0, 1], 100], ['bottle10','海邊拾荒者','撈到 10 個漂流瓶', s => [s.stats.bottlePick | 0, 10], 500], ['auc1','得標','在線上拍賣標到一隻生物', s => [s.stats.aucWon | 0, 1], 300], ['auc5','拍賣達人','在線上拍賣賣出 5 件', s => [s.stats.aucSold | 0, 5], 1000],
+  ['bottle1','瓶中信','丟出第一個漂流瓶', s => [s.stats.bottleThrow | 0, 1], 100], ['letter50','拼圖的一角','收集 50 封霧角漂流信', s => [ltCount(s), 50], 500], ['letter150','霧角的真相','收齊全部 150 封霧角漂流信', s => [ltCount(s), 150], 2000], ['bottle10','海邊拾荒者','撈到 10 個漂流瓶', s => [s.stats.bottlePick | 0, 10], 500], ['auc1','得標','在線上拍賣標到一隻生物', s => [s.stats.aucWon | 0, 1], 300], ['auc5','拍賣達人','在線上拍賣賣出 5 件', s => [s.stats.aucSold | 0, 5], 1000],
   ['quest10','任務達人','完成 10 天的全部每日任務', s => [s.stats.qall | 0, 10], 600], ['theme3','裝潢大師','擁有 3 種付費魚缸主題', s => [s.themes.length, 3], 500],
 ];
 function achCheck(){ for (const [id, name, , fn, rw] of ACHS) { if (state.ach[id]) continue; const [v, g] = fn(state); if (v >= g) { state.ach[id] = Date.now(); state.coins += rw; bumpCoins(); markDirty(); toast('🏆 成就達成：' + name + '（+' + rw + ' 金幣）'); logEv('達成成就「' + name + '」'); return; } } }
@@ -10966,7 +10983,7 @@ async function throwBottle(){ const B = bottleDay(), msg = fbText(seaDraft, 80);
     logEv('丟出一個漂流瓶：「' + msg.slice(0, 24) + '」' + (gift ? '，裡面放了' + giftText(gift) : '')); toast('瓶子噗通一聲，漂向大海了……'); markDirty(); }
   catch (e) { fbFail(e, '丟瓶子'); }
   finally { FB.busy = false; renderSea(); } }
-async function pickBottle(){ const B = bottleDay(); if (FB.busy) return; if (B.picked >= BOTTLE_PICK) { toast('今天撈夠了，明天再來'); return; }
+async function pickOnline(){ const B = bottleDay(); if (FB.busy) return;
   FB.busy = true; FB.msg = ''; renderSea(); let got = null, gid = '';
   try { if (!await fbStart()) throw new Error(FB.err || '沒有連線');
     for (let tries = 0; tries < 4 && !got; tries++) { const x = Math.random(), now = Date.now(); let list = await fbList('bottles', 'r', {start:x, first:6}); if (list.length < 6) list = list.concat(await fbList('bottles', 'r', {end:x, last:6}));
@@ -10977,7 +10994,7 @@ async function pickBottle(){ const B = bottleDay(); if (FB.busy) return; if (B.p
     if (got) { B.picked++; state.stats.bottlePick = (state.stats.bottlePick | 0) + 1;
       const b = {id:gid, from:fbText(got.onick || got.nick, 10) || '無名氏', fuid:String(got.ouid || got.uid || ''), msg:fbText(got.msg, 80), t:+got.t || Date.now(), hop:(got.hop | 0), gift:got.gift && (got.gift.coins > 0 || got.gift.fish) ? {coins:Math.min(500, got.gift.coins | 0) || undefined, fish:got.gift.fish || undefined} : null, taken:false, replied:false};
       state.bottles.push(b); state.bottles = state.bottles.slice(-20); logEv('撈到 ' + b.from + ' 的漂流瓶：「' + b.msg.slice(0, 24) + '」'); markDirty(); toast('撈到一個瓶子！' + (b.gift ? '裡面好像還裝著東西……' : '')); }
-    else toast('海面上空蕩蕩的，什麼也沒撈到。過一陣子再來看看'); }
+    else if (shoreLeft() > 0) shorePick(); else toast('海面上空蕩蕩的，什麼也沒撈到。過一陣子再來看看'); }
   catch (e) { fbFail(e, '撈瓶子'); }
   finally { FB.busy = false; renderSea(); } }
 function takeGift(b){ if (!b.gift || b.taken) return; if (b.gift.fish) { const d = unpackFish(b.gift.fish, false); if (!d) { b.taken = true; markDirty(); renderSea(); return; } const why = roomFor(d.sp); if (why) { toast(why); return; } addCreature(d); toast(d.name + '（' + SPECIES[d.sp].name + '）從瓶子裡游進了魚缸！'); logEv('從漂流瓶裡收到 ' + d.name); }
@@ -10995,7 +11012,7 @@ function blockBottle(b){ if (b.fuid && !state.blocked.includes(b.fuid)) state.bl
 async function fetchMail(quiet){ if (!FB.db) return 0; const v = await fbGet('replies/' + FB.uid); if (!v) return 0; let n = 0;
   for (const [k, m] of Object.entries(v)) { if (m && !state.mail.some(x => x.id === k) && !fbBlocked(m.fuid)) { state.mail.push({id:k, from:fbText(m.from, 10) || '無名氏', fuid:String(m.fuid || ''), msg:fbText(m.msg, 80), orig:fbText(m.orig, 40), t:+m.t || Date.now(), r:0}); n++; } fbSet('replies/' + FB.uid + '/' + k, null).catch(() => {}); }
   state.mail = state.mail.slice(-40); if (n) { markDirty(); logEv('漂流瓶收到 ' + n + ' 封回信'); if (!quiet || sheetKind !== 'sea') toast('🍾 漂流瓶收到 ' + n + ' 封回信！'); fbRerender(); } return n; }
-function bottleNote(b){ const n = mk('div', 'bnote'); n.append(mk('div', 'bfrom', '來自「' + b.from + '」・' + agoText(b.t) + (b.hop ? '・漂流了 ' + b.hop + ' 次' : '')), mk('div', 'bmsg', b.msg));
+function bottleNote(b){ if (b.kind === 'story' || b.kind === 'joke') return ltNote(b); const n = mk('div', 'bnote'); n.append(mk('div', 'bfrom', '來自「' + b.from + '」・' + agoText(b.t) + (b.hop ? '・漂流了 ' + b.hop + ' 次' : '')), mk('div', 'bmsg', b.msg));
   if (b.gift) n.appendChild(mk('div', 'bgift', b.taken ? '（瓶子裡的' + giftText(b.gift) + '已經收下了）' : '瓶子裡還裝著：' + giftText(b.gift)));
   const bt = mk('div', 'trbtns'); const add = (t, fn, dis) => { const x = mk('button', 'chipbtn', t); x.disabled = !!dis; x.addEventListener('click', fn); bt.appendChild(x); };
   if (b.gift && !b.taken) add('收下', () => takeGift(b)); if (!b.replied && b.fuid) add(seaReply === b.id ? '取消回信' : '回信', () => { seaReply = seaReply === b.id ? '' : b.id; seaReplyTxt = ''; renderSea(); }); else if (b.replied) add('已回信', () => {}, true);
@@ -11004,15 +11021,360 @@ function bottleNote(b){ const n = mk('div', 'bnote'); n.append(mk('div', 'bfrom'
   if (seaReply === b.id) { const ta = document.createElement('textarea'); ta.className = 'regin'; ta.maxLength = 80; ta.placeholder = '寫給「' + b.from + '」的回信（80 字以內）'; ta.value = seaReplyTxt; ta.addEventListener('input', () => { seaReplyTxt = ta.value; });
     const sb = mk('button', 'chipbtn', '寄出回信'); sb.addEventListener('click', () => replyBottle(b)); n.append(ta, sb); }
   return n; }
+/* 霧角漂流信: story text. Three people wrote fifty letters each; read alone, each set contradicts itself. */
+const LT_SER = {
+  a:{name:'燈塔的孩子', from:'小汐', blurb:'一個住在燈塔的十歲女孩，每天把信丟進海裡，寄給出海沒有回來的媽媽。'},
+  b:{name:'浮上來的人', from:'署名「媽媽」', blurb:'一個在颱風夜被沖上岸的女人。她說，她只離開了一個晚上。'},
+  c:{name:'守燈人', from:'沒有署名', blurb:'每天晚上爬上燈塔看燈的人。燈是綠色的，已經亮了十年。'}
+};
+const LT_TXT = {
+a:[
+'媽媽：昨天晚上颱風好大，窗戶一直叫。阿公整晚都在燈塔上面顧燈，他說燈亮著，白鯨號就找得到回家的路。媽媽妳什麼時候回來？圓圓很乖，我有餵牠。——小汐',
+'媽媽：阿公說，從燈塔後面的懸崖把瓶子丟下去，海流會把它帶到「迴潮」，迴潮會把信送到妳那裡。所以我寫了這封信。妳收到的話要回信喔。',
+'媽媽：圓圓今天吃了三顆飼料。牠就是出海前一天晚上，妳在夜市幫我撈的那隻。妳撈破了五張紙網，老闆看不下去才送我們的。牠現在只有我的指甲那麼大。',
+'媽媽：阿公昨天晚上又整夜沒睡，一直坐在燈旁邊。我半夜起來上廁所，看到他在跟燈講話。我問他講什麼，他說「秘密」。阿公好奇怪。',
+'媽媽：妳說回來的時候要帶一顆海底的大貝殼給我。我已經在書桌上清出一個位置了。噗噗也在等。（噗噗的名字只有妳跟我知道喔）',
+'媽媽：今天家裡來了好多穿制服的叔叔，是海巡的。他們跟阿公在外面講話，講很久。阿公進來的時候眼睛紅紅的，他說是風太大。',
+'媽媽：我問阿公妳什麼時候回來。阿公想了很久，指著燈塔說：「等燈變成綠色的時候，媽媽就回來了。」可是我們的燈一直是白的啊。',
+'媽媽：我問阿公為什麼是綠色。阿公說：「因為綠燈就是可以走了啊，紅綠燈不是這樣嗎？」我覺得阿公在亂講，可是我每天晚上還是會去看燈有沒有變綠。',
+'媽媽：我掉了一顆大牙！左下面第二顆，是咬阿凱的時候掉的。因為阿凱說白鯨號沉了，我叫他閉嘴他不要。陳老師叫我去罰站。我不後悔。',
+'媽媽：牙齒我放在鐵盒子裡了。阿公說下面的牙要丟到屋頂上，可是我想等妳回來再一起丟。妳要快點回來，不然牙齒會等到發霉。',
+'媽媽！！我撈到妳的信了！！是妳的字，我認得！妳說妳「朝著一盞綠色的燈游回來了」。可是媽媽，我們的燈還是白的耶？妳是不是看錯了？',
+'媽媽：我把妳的信拿給阿公看。阿公看了好久好久，然後跑到燈塔上面一直哭。我第一次看到阿公哭。他說綠燈的事，他只跟我一個人說過，妳怎麼會知道？',
+'媽媽：又撈到妳的信了。妳說燈塔的門鎖起來了，門口掛著一塊牌子寫「文物館」，阿公不在裡面。媽媽，燈塔沒有鎖，阿公就在裡面吃麵啊。妳是不是走錯燈塔了？',
+'媽媽：阿公說世界上有很多燈塔，也許妳漂到別的島，那裡也有一座。我覺得有道理。那個島的燈是綠色的，所以妳才會看錯。',
+'媽媽：如果妳在別的島，可以叫那裡的人送妳回來嗎？還是妳在那邊找到新的小孩了？……我開玩笑的。圓圓說牠很想妳。',
+'媽媽：妳的新信好奇怪。妳說那裡的人手上都拿著「會發光的小板子」，走路也一直盯著看；便利商店裡沒有店員，自己拿東西自己付錢。媽媽，妳是不是去了未來？',
+'媽媽：阿凱說，發光的小板子一定是外星人的東西。我已經原諒阿凱了，因為他借我看漫畫。我們都覺得妳可能在太空船上。在太空船上要記得吃飯。',
+'媽媽：這次的信讓我好怕。妳說妳看到一塊石頭，上面刻著妳的名字，還有「一九九六」。媽媽，那不就是今年嗎？是誰刻的？',
+'媽媽：阿公今天一直咳嗽，咳到臉都紅了。我幫他倒熱茶，他說小汐比醫生還厲害。天氣變冷了，燈塔上面風很大，阿公還是每天晚上都上去。',
+'媽媽：我問阿公石頭的事，阿公說了一個故事。他的叔叔阿順叔公，一九三六年坐漁船出海，在迴潮不見了。結果一九六六年，那艘船自己漂回來，叔公一點都沒有變老。',
+'媽媽：昨天晚上我抱著噗噗躲在被子裡，因為阿公的鬼故事太可怕了。阿公說那不是鬼故事，是真的。叔公後來一個人住在海角，大家都叫他「瘋叔公」。',
+'媽媽：我撈到一封不是妳寫的信！上面寫：「給小汐：圓圓會活很久很久，比妳想得還要久。妳媽媽是很勇敢的人。」我不認識寫信的人。她怎麼知道圓圓？',
+'媽媽：那個陌生人又寫信來了。她說：「噗噗的左眼縫歪了，對不對？」媽媽，噗噗的名字只有妳跟我知道！是妳告訴她的嗎？',
+'媽媽：我丟了一個瓶子問她：「妳是誰？」不知道她收不收得到。她的字有點像我的字，只是比較好看。阿公的字很醜，所以不是阿公假裝的。',
+'媽媽：她回信了！只有一句：「我是一個守燈的人。」可是我們島上的守燈人只有阿公啊。我決定叫她「大姊姊」，因為她的信聞起來不像老人。',
+'媽媽：阿公住院了，醫生說是肺炎。晚上我自己爬上燈塔檢查燈有沒有亮。樓梯好陡，我七歲在這裡摔過，左膝蓋到現在還有疤。阿公說燈不能熄，我答應他了。',
+'媽媽：大姊姊的信說：「記得每天幫阿公倒熱茶。還有，要好好上自然課。」她怎麼知道阿公生病？好像她就在旁邊看著我一樣。',
+'媽媽：我決定了，長大要當海洋研究員，像妳一樣。陳老師說我這次自然考一百分，是第一次喔。我要研究迴潮，把妳找回來。',
+'媽媽：阿公出院了！他瘦了好多，可是一回來就爬上燈塔，跟我說：「讓妳顧了這麼多天，辛苦了，小守燈人。」我好得意。',
+'媽媽：過年了。阿公煮了麵線，我幫妳留了一碗，放在妳的位置上。後來麵線冷掉了，阿公說他幫妳吃。新年快樂，媽媽。',
+'媽媽：妳的信讓我哭了。妳說那邊有一個四十歲的女人，說她是我。媽媽，我才十歲！妳是不是把別人當成我了？妳不要我了嗎？',
+'媽媽：阿公看了那封信，沒有生氣，只是說：「妳媽媽沒有瘋。也許她在很遠的地方——不是路很遠的那種遠。」我聽不懂。',
+'媽媽：妳的新信問我：「小汐，妳今年幾歲？阿公在妳旁邊嗎？」媽媽，妳忘記我幾歲了嗎？我生日的時候妳還買草莓蛋糕給我耶。',
+'媽媽：回答妳的問題：我十歲。阿公在我旁邊吃花生，他叫我寫「阿公很好」。圓圓也很好，牠長大了一點點。妳還有什麼要問的嗎？',
+'媽媽：春天來了，燈塔下面開了一堆小黃花，阿公說是妳小時候種的。我摘了一朵夾在信裡，希望它漂到妳那裡的時候還是黃色的。',
+'媽媽：妳說那個四十歲的女人養了一隻很老很老的金魚，白白的，好大一隻，也叫圓圓。我看著我的圓圓，牠只有我的拇指那麼大。圓圓，妳會變老嗎？',
+'媽媽：大姊姊寄來最奇怪的一封信，只有一句：「三十年後的夏天，到碼頭等她。」三十年耶！那時候我已經四十歲了。四十歲是很老嗎？',
+'媽媽：我問阿公可不可以把燈換成綠色，這樣妳就會回來了。阿公說燈塔的光不能亂換，船會看錯。「等妳長大當了守燈人，妳就可以換。」',
+'媽媽：所以我決定了：我要當守燈人，也要當海洋研究員。阿公說兩個一起當會很累。我說不會，反正我晚上本來就睡不著。',
+'媽媽：阿凱說我很怪，每天都在寫信給海。我跟他說：「海會回信，是你不會寫字。」他笑了。阿凱其實人還不錯。',
+'媽媽：阿公開始教我顧燈了。要擦鏡片、看油、聽馬達的聲音。燈塔的鏡片好重好亮，把我的臉照得好大。阿公說我擦得比他年輕的時候還乾淨。',
+'媽媽：今天我問阿公，綠燈的事是不是騙我的。阿公沉默了好久，說：「阿公騙妳的。我只是想讓妳有個東西可以等。」',
+'媽媽：我沒有生阿公的氣。我跟阿公說：「那我把它變成真的就好了。」阿公抱著我，鬍子刺刺的。',
+'媽媽：大姊姊的信說：「妳會做到的。」我都還沒跟她說我要做什麼。她好像什麼都知道。我開始覺得，大姊姊可能是神仙。',
+'媽媽：又快到夏天了，迴潮那邊的浪越來越大。阿公說，去年颱風那天晚上，海上有一個好大的漩渦，中間好像有一隻眼睛在看燈塔。',
+'媽媽：颱風又要來了。妳離開剛好一年。阿公說今天晚上我們一起顧燈。我帶了噗噗、圓圓，還有一包餅乾上去。',
+'媽媽：昨天晚上我一直看著迴潮。凌晨三點多，我好像看到海裡有一隻好大好大的眼睛，眨了一下。阿公說他也看到了。我們都沒有說話。',
+'媽媽：我把這一年的信全部攤在地上。妳說那邊的燈是綠的、阿公不在了、有一個四十歲的我。大姊姊叫我三十年後去碼頭。叔公消失了三十年。好多三十年。',
+'媽媽：我問阿公這些是什麼意思。阿公摸摸我的頭說：「等妳四十歲，就知道了。」大人都這樣。可是這次，我覺得阿公是真的知道。',
+'媽媽：我決定了，我要等。三十年也等。我會變成守燈人，把燈換成綠色，讓妳找得到路回家。如果妳收到這封信的時候，旁邊有一個四十歲的女人在哭——媽媽，那就是我。我沒有生氣。\nP.S. 圓圓今天又長大了一點。'
+],
+b:[
+'小汐：媽媽回來了，等我。船翻的時候我掉進漩渦，醒來四周全黑。後來我看到一盞綠色的燈，就一直朝它游，游到天亮才爬上岸。手錶停在三點十七分。',
+'小汐：我先回燈塔了，可是門鎖著，門口掛著一塊牌子：「霧角燈塔文物館，開放時間九點到五點」。阿爸不在。你們去哪裡了？媽媽在屋簷下等。',
+'小汐：沙灘上有好多瓶子。媽媽撿了一個，裡面竟然是妳的信！妳說「阿公昨天晚上又整夜沒睡，一直坐在燈旁邊」。太好了，你們都平安。',
+'小汐：我想了很久為什麼找不到你們。也許颱風後你們暫時搬去親戚家了。所以媽媽決定每天寫一封信，從燈塔後面的懸崖丟下去。阿爸以前說，海流會把信送到該去的地方。',
+'小汐：村子變得好奇怪。雜貨店不見了，變成一間很亮的便利商店，裡面沒有店員，大家拿了東西在機器前面晃一下就走。媽媽身上沒有錢，只好站在門口發呆。',
+'小汐：這裡每個人手上都拿著一塊會發光的小板子，一直盯著看，走路也看。機車騎過去完全沒有聲音，嚇了我一跳。媽媽是不是撞到頭了？',
+'小汐：我跟一個老先生借電話打回家（他的電話也是一塊發光的板子）。電話裡的女生說：「您撥的號碼是空號。」我們家的號碼，媽媽背了十年，不會錯的。',
+'小汐：港口旁邊多了一塊黑色的石碑，寫著「白鯨號失蹤船員紀念碑・一九九六」。上面有蔡船長、阿哲，還有媽媽的名字。可是媽媽就站在這裡，好好的。是誰開這種玩笑？',
+'小汐：我在垃圾桶旁邊撿到一張報紙，日期印著二〇二六年。我笑出來了，一定是印錯了。可是笑完以後，手一直抖。',
+'小汐：我捏了自己的手臂，會痛，所以不是夢。如果不是夢，那就是媽媽死掉了吧。也許我現在是鬼，所以沒有人認得我。可是妳的信，還是會漂到我手上。',
+'小汐：今天媽媽在便利商店門口站了很久，裡面一個叫阿芸的女孩子走出來，塞給我一顆茶葉蛋，說「阿姨，妳看起來很餓」。鬼會被請吃茶葉蛋嗎？應該不會吧。',
+'小汐：碼頭的狗一直對我叫。阿芸說狗只會對活人叫。所以媽媽大概不是鬼。那媽媽是什麼？',
+'小汐：文物館開門了，我進去了。牆上掛著阿爸的照片，用黑框框著，下面寫「第三代守燈人 林清水 1931—2011」。小汐，媽媽在照片前面站到閉館。',
+'小汐：可是今天又撿到妳的信，妳說「阿公一直咳嗽，我幫他倒熱茶」。阿爸明明還活著，還在咳嗽。文物館跟妳，一定有一個在說謊。媽媽選擇相信妳。',
+'小汐：媽媽是研究海的人，不能亂相信。所以我把看到的都寫在筆記本上：綠燈、文物館、石碑、報紙、發光的板子、妳的信。全部加起來，答案很荒謬。我不寫答案。',
+'小汐：妳知道媽媽為什麼要上白鯨號嗎？因為阿順叔公。他說他在迴潮裡只過了一個晚上，出來已經過了三十年。媽媽上船，就是要證明那是騙人的。',
+'小汐：叔公是媽媽小時候最怕的人。他總是坐在海角對著海說話，說迴潮底下有一隻很大的東西，牠吸一口氣，就把時間吸進去。媽媽那時候不信，現在也不想信。',
+'小汐：阿芸讓媽媽住在文物館的倉庫，她是這裡的工讀生。她借我衣服，說我的黃色雨衣「好復古」。復古是什麼意思？這件雨衣是去年才買的。',
+'小汐：每天晚上，燈塔頂上的綠燈都會亮起來。媽媽躺在倉庫裡，從窗戶看著它，就會想起漂在海上的那一晚。如果沒有它，媽媽早就沉下去了。',
+'小汐：今天沒有撿到妳的信，媽媽好擔心。是不是又有颱風了？阿爸是不是又整夜沒睡？記得幫他倒熱茶，跟以前一樣。',
+'小汐：今天碼頭上有一個女人一直盯著我看，四十歲左右，短頭髮。她手上的袋子掉在地上，嘴巴動了動，好像說了一聲「媽」。我一定是聽錯了。',
+'小汐：我走過去問她：「請問妳有看到一個十歲的小女孩嗎？叫小汐。」她看著我，突然哭了，然後轉身跑走。這個鎮上的人都好奇怪。',
+'小汐：阿芸說那個女人是深海研究站的站長，大家都叫她「林博士」，說她怪怪的，每天晚上都一個人爬上燈塔。可是燈塔不是文物館嗎？誰會每天晚上上去？',
+'小汐：媽媽一直想著那個女人。她的眼睛讓我覺得好熟悉。像誰呢？像照鏡子的時候……不，一定是媽媽太累了。',
+'小汐：媽媽今天又寫了五封信，全部丟進海裡。阿芸說我丟的瓶子比海裡的魚還多。她不知道，媽媽現在只剩下這件事可以做了。',
+'小汐！今天撿到的信裡，妳說阿公告訴妳：「等燈變成綠色的時候，媽媽就回來了。」燈真的是綠的！小汐，你們是不是躲在哪裡看著我？為什麼不出來？',
+'小汐：媽媽爬到燈塔頂上找你們，什麼人都沒有，只有那盞綠燈。旁邊貼著一張紙：「本燈於十年前，應守燈志工要求改為綠光。」十年前？是誰？',
+'小汐：阿芸說，那個守燈志工就是研究站的林博士，就是在碼頭哭的那個女人。她十年前把燈換成綠的，每天晚上都上去顧。她為什麼要這樣做？',
+'小汐：媽媽最近一直做同一個夢。我在很深很深的海裡，前面有一隻好大的眼睛，比白鯨號還大。牠眨一下，我就醒了。醒來的時候，手錶還是三點十七分。',
+'小汐：媽媽把手錶拿去修，換了電池，它還是停在三點十七分。阿芸說這叫「當機」。媽媽覺得，媽媽也當機了。',
+'小汐：那個女人今天來找我了。她帶了一本相簿，裡面有媽媽年輕時的照片，有妳小時候的照片——後面還有一個女孩長大的照片，一路長到四十歲。媽媽很生氣，問她是從哪裡偷來的。',
+'小汐：她說：「我就是小汐。」媽媽打了她一巴掌。小汐，媽媽從來不打人的。可是怎麼會有人假裝是別人失蹤的女兒？',
+'小汐：我跟她說，我女兒今天早上才寫信給我，說她掉了一顆大牙。她擦了擦臉，說：「左下面第二顆，對不對？咬阿凱的時候掉的。」媽媽說不出話來。',
+'小汐：這裡有一個四十歲的女人，說她是妳。媽媽不相信，妳也不要怕。妳收到這封信的話，就回信告訴媽媽，妳在哪裡。',
+'小汐：媽媽想了一整晚。也許她撿到了妳的信，所以知道牙齒的事。對，一定是這樣，她撿到妳的信，所以假裝是妳。可是……她為什麼要哭成那樣？',
+'小汐：媽媽決定去深海研究站，當面拆穿她。研究站在港口的另一邊，又大又新，門口寫著「霧角深海研究站」。媽媽記得，那裡以前只有一片礁石。',
+'小汐：她的辦公室裡有一個大魚缸，裡面有一隻好大好大的金魚，鱗片都白了。她說牠叫圓圓。可是妳的圓圓，是媽媽出海前一晚才在夜市撈的，只有指甲那麼大。金魚都叫圓圓吧。',
+'小汐：她桌上有一疊發黃的筆記本。媽媽翻開——是媽媽的字，是我上船前寫的迴潮觀測紀錄。明明才寫沒多久，紙怎麼會黃成這樣？',
+'小汐：筆記本下面壓著一張舊報紙：「三十年前失蹤漁船 霧角外海尋獲 船員稱只離開一晚」，一九六六年。是阿順叔公的新聞。她也在研究叔公的故事。',
+'小汐：媽媽問她為什麼要研究這個。她說：「因為妳。」媽媽轉身就走了。可是走出研究站以後，腳一直發軟。',
+'小汐：媽媽回去考她。我問：「小汐的鯨魚娃娃叫什麼名字？」那是妳只告訴過媽媽的秘密。她說：「噗噗。左眼縫歪了，是妳半夜幫我縫的。」',
+'小汐：我叫她把左腳的褲管捲起來。膝蓋上有一道疤，跟妳七歲從燈塔樓梯摔下來的那道一模一樣。只是比較淡，像是很多很多年前的事了。',
+'小汐：媽媽問她：「如果妳是小汐，那每天寄信給我的十歲小汐是誰？」她沒有回答，只說：「妳再等等，她會回答妳的。」',
+'小汐：所以媽媽寫了這封信，丟進迴潮。小汐，妳今年幾歲？阿公在妳旁邊嗎？媽媽只要知道這兩件事就好。',
+'小汐：妳回信了！妳說：「我十歲。阿公在我旁邊吃花生，他叫我寫『阿公很好』。」媽媽抱著這封信又哭又笑。妳十歲，阿爸很好。那麼她是誰？',
+'小汐：媽媽把所有東西攤在倉庫地上：妳的信、她的相簿、發黃的筆記、叔公的報紙、停在三點十七分的手錶。一個研究員，應該要下結論了。可是媽媽好怕那個結論。',
+'小汐：叔公以前說，從迴潮回來的人，最難的不是回來，是接受。媽媽以前覺得他在胡言亂語。',
+'小汐：今天媽媽去碼頭看海。那個女人站在我旁邊，什麼都沒說，就只是陪我站著。風很大，她把外套脫下來披在我身上，動作跟阿爸一模一樣。',
+'小汐：她說明天要給我一封信。她說那是「最後一封」，是十歲的小汐寫的，她前幾天在懸崖下撿到的。她說，看完我就會懂。',
+'小汐：媽媽現在坐在燈塔下面等天亮，綠燈一閃一閃的。不管明天那封信寫了什麼，媽媽都想先跟妳說：不管妳是十歲，還是四十歲，媽媽都回來了。'
+],
+c:[
+'又到了這個季節。每天晚上我都會爬上燈塔，看著燈亮起來，確定它整夜都不會熄。這是我答應過的事。燈是綠色的，已經十年了。',
+'鎮上的人還是覺得綠色的燈塔很奇怪。船長們抱怨過，港務局也來關心過。我每次都說：再等等，再等一年就好。',
+'圓圓今天又不太吃東西。牠已經很老了，鱗片白得像月光，游起來慢吞吞的。獸醫說金魚能活到這個歲數，是奇蹟。我說，牠在等人。',
+'研究站的儀器又開始叫了。迴潮在轉，一天比一天快。同事們都很興奮，說這是百年難得的觀測機會。只有我知道，不是百年，是三十年。',
+'我每天都會寫一封信給妳，丟進海裡。我不知道妳收不收得到，只是習慣了。從那年夏天開始，就沒有停過。',
+'今天聲納掃到迴潮底下有一個影子，比整座研究站還大。它在動，很慢很慢，像在呼吸。吸一口氣，要好多年。同事替它取了名字：卡律布迪斯。',
+'卡律布迪斯是希臘神話裡的漩渦怪物，一天吞三次海水。同事說這名字很酷。我沒告訴他們，我小時候聽過另一個版本：迴潮底下的東西，吞的不是海水，是時間。',
+'我從檔案室翻出一張一九六六年的舊報紙：「三十年前失蹤漁船 霧角外海尋獲 船員稱只離開一晚」。一九三六、一九六六、一九九六。每三十年，迴潮就會吐一次氣。',
+'那今年呢？今年剛好是第三十年。我把這個推論寫進報告，站裡的人看完都笑了。他們說：林博士又在講鬼故事了。',
+'我不在乎他們笑。三十年來，我每天都在等一件所有人都說不會發生的事。被笑幾次，算不了什麼。',
+'以前守燈的人教過我：燈不能熄。就算颱風、就算停電、就算你很想睡。因為海上永遠可能有人，正在找回家的路。',
+'很多年前，有人寫了一張紙條給我：「三十年後的夏天，到碼頭等她。」我從來沒有忘記。所以今年夏天，我每天晚上顧完燈，就去碼頭坐到天亮。',
+'站裡的小周問我在等誰。我說：「等一個迷路的人。」他說：「迷路三十年也太久了吧。」我說：「對她來說，可能只有一個晚上。」他沒聽懂。',
+'今天我買了新的電池，檢查了燈塔的備用馬達，又把鏡片擦了一遍。氣象局說颱風下禮拜會來。三十年前的那天晚上，也有颱風。',
+'我把妳以前那件黃色雨衣的照片，貼在研究站的牆上。同事以為那是什麼觀測目標。某種意義上，是的。',
+'颱風來了。燈塔停電，我爬上去手搖備用馬達，整個晚上沒有停。綠燈一直亮著。手臂好痠，可是我不敢停。',
+'凌晨三點十七分，我從燈塔上往海面看，迴潮正中間好像有一個小小的黃點，在綠光裡浮了一下。然後一個大浪打過來，就不見了。',
+'天亮了，颱風走了。我沿著海岸找了一整個早上，什麼都沒找到。也許是我眼花了。三十年了，我常常眼花。',
+'回研究站之前，我在沙灘上撿到一個瓶子。裡面的信紙是新的，字歪歪扭扭的：「媽媽，圓圓今天吃了三顆飼料。」我認得這個字。我比誰都認得。',
+'我把那封信貼在胸口，在沙灘上坐了很久。它不是寫給我的。可是它又好像是寫給我的。',
+'這幾天，沙灘上一直有瓶子被沖上來，每一封都是同一個孩子寫的，而且不照順序來。她寫阿公、寫金魚、寫掉了的牙齒。我把它們收進一個鐵盒子，一封都捨不得丟。',
+'其中一封只寫著：「妳是誰？」它不是寫給媽媽的，是寫給一個陌生人的。我看了很久，不知道該怎麼回答。',
+'今天我去碼頭的時候，看到妳了。妳站在那裡，穿著那件黃色雨衣，頭髮濕濕的，跟照片裡一模一樣。三十年了，妳一點都沒有變。',
+'我的袋子掉在地上。我想叫妳，聲音卡在喉嚨裡。妳走過來，很有禮貌地問我：「請問妳有看到一個十歲的小女孩嗎？」',
+'我跑走了。跑回燈塔，跑到最高的地方，看著綠燈一直哭。我等了三十年，等到的時候，卻不敢走過去。',
+'小周說我太累了，叫我去看醫生。我說我看到的是真的。他說：「林博士，三十年前失蹤的人，不可能一點都沒變老。」我說：「可能的。」',
+'我遠遠地跟著妳。妳站在紀念碑前面，看著自己的名字；妳在文物館裡，對著阿公的照片站到閉館。我在門外，不知道該怎麼告訴妳：阿公十五年前就走了。',
+'阿公走的那天晚上，還在問燈有沒有亮。我說有，綠的。他笑了，說：「那就好，那她就找得到路。」那時候燈還是白的，我騙了他。五年後，我讓它變成了真的。',
+'今天我撿到一個不一樣的瓶子。信紙是新的，墨水還沒暈開，是妳的字：「小汐，媽媽回來了，等我。」我把這封信讀了二十遍。',
+'妳每天都在寫信，寫給一個十歲的孩子。我每天都在撿，撿到的有妳的信，也有她的信。妳們在互相找對方，而我站在中間。',
+'我決定去找妳。我帶了相簿，從妳年輕的時候，一直到我四十歲。妳一頁一頁地翻，臉色越來越白，然後問我這些是從哪裡偷來的。',
+'我說：「我就是小汐。」妳打了我一巴掌。很痛。可是我差點笑出來，因為妳打人之前會先閉上眼睛。這個我記得。',
+'妳說妳的女兒今天早上才寫信給妳，說她掉了一顆牙。我說：「左下面第二顆。」那顆牙，我到現在還收在一個鐵盒子裡，等妳回來再一起丟到屋頂上。',
+'妳不相信我。沒關係，換成是我也不會相信。一個四十歲的女人，對一個三十二歲的女人說：我是妳的女兒。',
+'那天晚上顧燈的時候，我想了很久。妳不是不相信我，是不敢相信。因為如果我是小汐，就代表妳錯過了三十年。',
+'我知道那些信是誰寫的。每天漂到妳手上、十歲小汐的信——是我寫的。三十年前，我每天站在懸崖上把信丟進迴潮。它們漂了三十年，才漂到妳手上。',
+'我也終於知道，小時候那個「大姊姊」是誰了。她知道圓圓、知道噗噗、知道阿公生病。我等了三十年，才發現那個人就是我自己。',
+'所以我開始寫信，寫給十歲的我。每一封都照著我記得的寫：「圓圓會活很久很久。」「噗噗的左眼縫歪了。」「要好好上自然課。」一個字都不能錯。',
+'寫到「我是一個守燈的人」那一封的時候，我停了很久。十歲的我看到這句話以後，就決定要當守燈人。原來，是我自己決定的。',
+'我把寫給自己的信一封一封丟進迴潮。我知道她會收到，因為我收到過。小時候的我，就是靠著這些信撐過那一年的。現在輪到我撐住她。',
+'我帶妳去研究站看圓圓。妳盯著牠看了好久，說金魚都叫圓圓。我沒有爭辯。圓圓慢慢游到妳面前，停了下來，好像認得妳。',
+'妳翻到自己的觀測筆記，紙已經黃了。我說：「妳出事以後，學校要丟掉這些，是我搶回來的。我靠著它們，念完了海洋研究所。」',
+'妳問我噗噗的名字，又叫我捲起褲管看膝蓋上的疤，我都照做了。然後妳問：「那每天寄信給我的十歲小汐是誰？」我說：「妳再等等，她會回答妳的。」',
+'因為我記得。十歲那年，我收到一封妳的信，問我幾歲、阿公在不在旁邊。我回答了。那封回信，現在應該已經漂到妳手上了。',
+'我告訴妳綠燈的事。阿公騙我說燈變綠，妳就會回來。長大以後我知道那是騙小孩的，所以我自己把燈變成了綠的。那天晚上，妳就是朝著它游回來的。',
+'今天我寫了最後一封給十歲的自己，只有一句：「三十年後的夏天，到碼頭等她。」寫完才發現，我一直以為這句話是神明寫的，原來是我。可是最早寫下它的人是誰？我不知道。',
+'小周說這叫「靴帶悖論」，沒有開頭，也沒有結尾。我說那很好啊，這樣就永遠不會結束了。',
+'今天我陪妳在碼頭站了一下午。風很大，我把外套披在妳身上。妳愣了一下，說我的動作跟阿爸一模一樣。是他教我的。',
+'前幾天，我在懸崖下撿到最後一個瓶子，是十歲的我寫的最後一封信。我記得我寫了什麼，可是讀到的時候還是哭了。明天，我要把它交給妳。',
+'媽。這是三十年來，我第一次寫這個字。明天以後，我想每天都寫。燈還亮著，綠的，跟阿公答應的一樣。'
+]};
+const LT_TRUTH = {
+intro:[
+'迴潮底下住著卡律布迪斯。牠每三十年吐一次氣，把三十年前吸進去的東西吐出來：一九三六年失蹤的漁船，一九六六年回來；一九九六年掉進漩渦的人，二〇二六年浮上來。',
+'在牠吐氣的那一年，迴潮的兩頭是相通的。從一九九六年丟進去的瓶子，會漂到二〇二六年；從二〇二六年丟進去的瓶子，會漂回一九九六年。瓶子在裡面走的路跟時鐘無關，所以它們從來不照順序到。'
+],
+qa:[
+['為什麼媽媽說燈塔變成了文物館、阿公不在了？', '林月在一九九六年的颱風夜掉進迴潮，在二〇二六年的颱風夜浮上來。對她來說只過了一個晚上，對霧角來說已經過了三十年。阿公在二〇一一年過世，燈塔後來改成了文物館。'],
+['為什麼媽媽一直收到十歲小汐的信？', '小汐的信是三十年前寫的，漂了三十年，才一封一封被沖上二〇二六年的沙灘。所以媽媽撿到的，永遠是十歲女兒的信——連她問「妳幾歲」，回信的也是十歲的小汐。'],
+['十歲的小汐，為什麼收得到媽媽的信？', '林月在二〇二六年丟進迴潮的瓶子，漂回了三十年前。所以小汐讀到的媽媽，看見了綠燈、文物館、發光的小板子，還有刻著自己名字的石碑。'],
+['「大姊姊」是誰？', '是四十歲的小汐。她小時候收到陌生人的信，靠著它們撐過了那一年；長大後才明白那是自己寫的，於是照著記憶一封一封寫回去，一個字都沒改。'],
+['〈守燈人〉是誰？', '不是阿公。守燈人是四十歲的林汐博士。十歲那年，她答應阿公燈不能熄，也答應自己，要當守燈人。'],
+['綠燈是誰點的？', '阿公為了讓小汐有個東西可以等，騙她說「燈變綠，媽媽就回來」。小汐長大後把燈換成了綠色。二〇二六年的颱風夜，林月在全黑的海上，就是朝著那盞綠燈游回來的。一句騙小孩的話，變成了真的。'],
+['凌晨三點十七分發生了什麼？', '林月的手錶停在她浮上海面的那一刻。同一個時間，守燈人在燈塔上看見迴潮中間有一個黃色的點，那是媽媽的雨衣。'],
+['「三十年後的夏天，到碼頭等她。」是誰寫的？', '四十歲的小汐寫給十歲的自己。而十歲的她，正是因為收到這句話，四十歲那年才會每天晚上去碼頭。沒有人知道，這句話最早是誰寫的。'],
+['圓圓呢？', '夜市撈到的那隻小金魚，活了整整三十年，鱗片白得像月光。牠游到林月面前停下來，是因為牠真的認得她。']
+],
+end:[
+'隔天早上，林月在碼頭拆開最後一個瓶子。那是十歲的小汐寫的：「如果妳收到這封信的時候，旁邊有一個四十歲的女人在哭——媽媽，那就是我。」',
+'她抬起頭。旁邊真的有一個四十歲的女人在哭。',
+'三十二歲的媽媽，抱住了四十歲的女兒。鐵盒子裡那顆左下第二顆的大牙，後來被她們一起丟上了燈塔的屋頂。',
+'白鯨號上的其他人，也許會在別的夏天浮上來。所以霧角的燈塔，到現在每天晚上都還亮著綠燈。',
+'你撈到的這一百五十封信，有的漂了三十年，有的只漂了一個晚上。謝謝你，把它們撿起來。'
+]};
+const JOKE_FROM = ['路過的海膽', '不願具名的河豚', '匿名蝦子', '一隻失眠的章魚', '海底冷笑話協會', '退休的寄居蟹', '一條很閒的鰻魚', '迷因研究所', '漂流瓶客服中心', '一隻想下班的鯨魚', '隔壁缸的鬥魚', '某位水族店老闆', '深海研究站實習生', '一顆會寫字的海星'];
+const JOKES = [
+'鯊魚吃了綠豆，會變成什麼？\n\n——綠豆沙（鯊）。',
+'哪一種魚最安靜？\n\n——鯨（靜）魚。',
+'什麼海鮮最會說謊？\n\n——蝦（瞎）扯。',
+'哪個英文字母最多水？\n\n——C。因為 sea。',
+'為什麼飛機飛那麼高，都不會撞到星星？\n\n——因為星星會「閃」。',
+'冰塊最想做什麼？\n\n——退伍。因為它當冰（兵）太久了。',
+'章魚最討厭玩什麼？\n\n——猜拳。八隻手，不知道要出哪一隻。',
+'水母為什麼可以一直漂？\n\n——因為牠沒有腦。跟我星期一早上一樣。\n（水母真的沒有腦）',
+'什麼東西越洗越髒？\n\n——水。',
+'為什麼魚不用洗澡？\n\n——因為牠一輩子都在洗。',
+'最有錢的魚是哪一種？\n\n——金魚，名字裡就有金。\n（可是養牠的人都很窮）',
+'為什麼鬥魚要分開養？\n\n——因為牠們開會從來沒有結論。',
+'小丑魚為什麼一點都不好笑？\n\n——因為牠只是名字叫小丑，本人其實很嚴肅。',
+'從前從前，有一隻魚，\n牠游啊游啊游啊……\n\n然後撞到魚缸了。\n\n完。',
+'海星為什麼從來不參加選秀？\n\n——因為牠本來就是「星」了。',
+'聽說金魚只有七秒的記憶？\n\n——其實金魚可以記住好幾個月的事。\n\n……等等，我剛剛要說什麼？',
+'熊貓這輩子最大的願望是什麼？\n\n——拍一張彩色照片。',
+'番茄走在路上，被車子輾過去，\n變成了番茄醬。\n\n（這個笑話也被輾過很多次了）',
+'為什麼螃蟹要橫著走？\n\n——因為牠不想跟你正面衝突。',
+'什麼魚最怕冷？\n\n——鱈（雪）魚。',
+'魚缸裡最貴的東西是什麼？\n\n——電費帳單。',
+'河豚為什麼一直在生氣？\n\n——因為牠一生氣就會變大，牠覺得這樣比較有氣勢。',
+'為什麼海馬是爸爸生小孩？\n\n——因為海馬媽媽說：「你行你上。」\n（真的是海馬爸爸懷孕喔）',
+'為什麼海水是鹹的？\n\n——因為魚都在偷哭，只是你看不到。',
+'哪一種魚最會過年？\n\n——年年有餘（魚）。',
+'寄居蟹為什麼一直搬家？\n\n——因為房東一直漲房租。',
+'鰻魚去看醫生。\n醫生說：「你太滑了，我抓不到重點。」',
+'一隻魚走進酒吧——\n\n不對，魚不會走路。\n這個笑話結束了。',
+'小明的爸爸有三個兒子：\n大毛、二毛，第三個叫什麼？\n\n——小明。',
+'什麼門永遠關不上？\n\n——球門。',
+'為什麼燈籠魚不怕黑？\n\n——因為牠自己就是燈。',
+'為什麼安康魚頭上要掛一盞燈？\n\n——因為深海沒有路燈，政府都不管。',
+'為什麼深海魚都長得很隨便？\n\n——因為那裡一片黑，反正也沒人看。',
+'大王魷魚最大的煩惱：\n十隻手，\n一雙手套都買不到。',
+'巨齒鯊為什麼會滅絕？\n\n——牠只是想要一個擁抱，可是大家都跑了。',
+'一隻貓趴在魚缸外面盯著看。\n魚說：「看什麼看，沒看過活的生魚片喔？」',
+'食魚植物的自我介紹：\n「你好，我吃素。」\n\n「……的魚。」',
+'為什麼魚要游泳？\n\n——因為牠沒有腳，總不能用走的。',
+'蛤蜊為什麼都不說話？\n\n——因為牠一開口，就被吃掉了。',
+'這是一個漂流瓶。\n撿到的人請在 24 小時內轉丟給 10 個人，\n否則你的魚會……\n\n好啦沒事，魚很好，放心。',
+'恭喜你撈到「免費 1000 金幣」兌換券！\n請往下看領取方式 ↓\n\n\n\n\n你被瑞克搖了。',
+'本瓶已讀不回。',
+'如此瓶子\n　　很漂流\n哇\n　　　非常海\n　好鹹',
+'我：今天一定要早睡。\n也是我：凌晨三點在看魚睡覺。',
+'老闆：你上班為什麼一直在看魚缸？\n我：我在做「水」質檢查。',
+'魚：每天游一樣的路線。\n我：每天走一樣的通勤路線。\n\n我們不一樣，又好像一樣。',
+'我就爛。\n\n——一條躺在沙子上的比目魚',
+'是在哈囉？\n\n——一隻被貓盯著看的孔雀魚',
+'芭比Q了，飼料又被搶光了。\n\n——魚缸裡游最慢的那一隻',
+'「你不要過來啊！！」\n\n——被食魚植物盯上的小魚',
+'本魚目前不在缸內，\n有事請燒飼料。',
+'確實。\n\n——一隻根本不知道你在說什麼、但先附和再說的鸚鵡魚',
+'我不是胖，\n我只是浮力比較大。',
+'懂的都懂，不懂的我也不解釋，\n因為我是魚，我不會講話。',
+'人生就像一個魚缸。\n你以為自己在看魚，\n其實魚也在看你。',
+'先別急，\n等我把這個泡泡吐完。\n\no\n　o\n　　O',
+'明天的我會處理。\n\n——今天的我',
+'如果你看到這張紙條，代表我的瓶子沒有沉。\n\n耶。',
+'這個瓶子裡什麼都沒有。\n\n……\n\n你還在看？',
+'深海研究站徵才：\n需會游泳、不怕黑、不怕被大王魷魚抱抱。\n待遇：泡麵吃到飽。',
+'第一關：一二三，木頭魚。\n動了就會被吃掉。',
+'蛤？\n\n——一顆真的蛤蜊',
+'已讀不回的最高境界：\n把訊息裝進瓶子，丟進大海。',
+'你今天喝水了嗎？\n\n——一條很擔心你的魚',
+'有人問我養魚的心得。\n我說：「錢會游走。」',
+'魚生三大錯覺：\n一、這顆飼料是我的\n二、那隻蝦打得贏\n三、玻璃外面的人在叫我'
+];
+/* Shore bottles: story letters and jokes washed up by the sea. They are local, so they work without the online sea. */
+const SHORE_PICK = 10, LT_KEYS = ['a', 'b', 'c'];
+function ltS(){ let L = state.lt; if (!L || typeof L !== 'object') L = state.lt = {};
+  for (const k of LT_KEYS) L[k] = Array.isArray(L[k]) ? [...new Set(L[k].map(n => n | 0).filter(n => n >= 1 && n <= 50))].sort((x, y) => x - y) : [];
+  L.jo = Array.isArray(L.jo) ? [...new Set(L.jo.map(n => n | 0).filter(n => n >= 0 && n < JOKES.length))] : [];
+  L.nw = Array.isArray(L.nw) ? L.nw.filter(s => typeof s === 'string' && LT_KEYS.includes(s[0])).slice(-150) : [];
+  if (!L.rw || typeof L.rw !== 'object') L.rw = {}; if (!['a', 'b', 'c', 'j', 't'].includes(L.sel)) L.sel = 'a'; L.last = L.last | 0; return L; }
+const ltCount = s => { const L = (s || state).lt; return L ? LT_KEYS.reduce((a, k) => a + (Array.isArray(L[k]) ? L[k].length : 0), 0) : 0; };
+const ltNew = () => (state.lt && Array.isArray(state.lt.nw) ? state.lt.nw.length : 0);
+const shoreLeft = () => Math.max(0, SHORE_PICK - (bottleDay().shore | 0));
+const onlineLeft = () => FB.db ? Math.max(0, BOTTLE_PICK - bottleDay().picked) : 0;
+const pickLeft = () => shoreLeft() + onlineLeft();
+const ltText = sid => (LT_TXT[sid[0]] || [])[(+sid.slice(1)) - 1] || '';
+function wPick(arr, w){ let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < arr.length; i++) if ((r -= w[i]) < 0) return arr[i]; return arr[arr.length - 1]; }
+/* Draw one uncollected letter: each storyline opens with its first letter, then the storyline with the most letters left is likelier, and a letter may arrive a little out of order. */
+function ltDraw(){ const L = ltS(); if (ltCount() >= 150) return null;
+  let k = LT_KEYS.find(x => !L[x].length); if (!k) { const open = LT_KEYS.filter(x => L[x].length < 50); k = wPick(open, open.map(x => 50 - L[x].length)); }
+  const have = new Set(L[k]), miss = []; for (let n = 1; n <= 50 && miss.length < 3; n++) if (!have.has(n)) miss.push(n);
+  const n = L[k].length ? wPick(miss, [6, 3, 1].slice(0, miss.length)) : 1; L[k].push(n); L[k].sort((x, y) => x - y); const sid = k + n; L.nw.push(sid); markDirty(); ltReward(k); return sid; }
+function ltReward(k){ const L = ltS(), S = LT_SER[k], tot = ltCount();
+  if (L[k].length >= 50 && !L.rw[k]) { L.rw[k] = 1; state.coins += 300; bumpCoins(); logEv('〈' + S.name + '〉的五十封信都撈到了');
+    setTimeout(() => celebrate({kind:'coins', amount:300, tier:1, head:'霧角漂流信', title:'〈' + S.name + '〉收齊了', text:'這個人的五十封信都撈到了，獲得 300 金幣。' + (tot < 150 ? '可是故事還是兜不起來……有些事，只有另外兩個人知道。' : '')}), 400); }
+  if (tot >= 150 && !L.rw.all) { L.rw.all = 1; let txt = '一百五十封信全部收齊，可以在漂流瓶的「信件」裡打開「真相」了。';
+    if (state.deco.length < MAXDECO) { state.deco.push(newDeco('lighthouse')); txt += '一座霧角燈塔的模型放進魚缸了，燈是綠色的。'; } else { state.coins += 1000; bumpCoins(); txt += '魚缸擺不下燈塔模型，換成 1000 金幣。'; }
+    logEv('收齊了全部 150 封霧角漂流信'); setTimeout(() => celebrate({kind:'deco', k:'lighthouse', tier:2, head:'霧角漂流信', title:'真相浮上來了', text:txt}), 900); } }
+function jokeDraw(){ const L = ltS(); let pool = JOKES.map((_, i) => i).filter(i => !L.jo.includes(i)); if (!pool.length) pool = JOKES.map((_, i) => i).filter(i => i !== L.last);
+  const i = pickArr(pool); if (!L.jo.includes(i)) L.jo.push(i); L.last = i; return i; }
+function shorePick(){ const B = bottleDay(); if (shoreLeft() <= 0) { toast('今天撈夠了，明天再來'); return; }
+  B.shore = (B.shore | 0) + 1; state.stats.bottlePick = (state.stats.bottlePick | 0) + 1; const L = ltS(); let b;
+  if (ltCount() < 150 && (LT_KEYS.some(k => !L[k].length) || Math.random() < .7)) { const sid = ltDraw(), S = LT_SER[sid[0]];
+    b = {id:'lt' + uid(), kind:'story', sid, from:S.from, msg:'', t:Date.now(), hop:0, gift:null, taken:true, replied:true};
+    logEv('撈到一封霧角漂流信：〈' + S.name + '〉第 ' + sid.slice(1) + ' 封'); toast('撈到一封泛黃的信……是〈' + S.name + '〉的第 ' + sid.slice(1) + ' 封'); }
+  else { const i = jokeDraw(); b = {id:'jk' + uid(), kind:'joke', ji:i, from:pickArr(JOKE_FROM), msg:JOKES[i], t:Date.now(), hop:0, gift:null, taken:true, replied:true};
+    toast(pickArr(['撈到一個瓶子，裡面的紙條……好冷。', '撈到一個瓶子，裡面好像是某種迷因。', '撈到一個瓶子，寫信的人似乎很閒。'])); }
+  state.bottles.push(b); state.bottles = state.bottles.slice(-20); markDirty(); renderSea(); }
+/* One pick button: shore bottles most of the time, player bottles when the online sea is up. */
+function pickBottle(){ if (FB.busy) return; const sh = shoreLeft() > 0, on = onlineLeft() > 0;
+  if (!sh && !on) { toast('今天撈夠了，明天再來'); return; }
+  if (sh && (!on || Math.random() < .6)) { shorePick(); return; }
+  return pickOnline(); }
+function ltGo(sid){ const L = ltS(); L.sel = sid[0]; seaTab = 'book'; markDirty(); renderSea(); sheetBody.scrollTop = 0;
+  const el = document.getElementById('lt-' + sid); if (el) sheetBody.scrollTop = Math.max(0, el.getBoundingClientRect().top - sheetBody.getBoundingClientRect().top - 10); }
+function ltNote(b){ const st = b.kind === 'story', n = mk('div', 'bnote ' + (st ? 'lt lt' + b.sid[0] : 'jk'));
+  if (st) { const S = LT_SER[b.sid[0]]; n.append(mk('div', 'bfrom', '〈' + S.name + '〉第 ' + b.sid.slice(1) + ' 封・' + S.from + '・' + agoText(b.t)), mk('div', 'bmsg', ltText(b.sid))); }
+  else n.append(mk('div', 'bfrom', '來自「' + b.from + '」・' + agoText(b.t)), mk('div', 'bmsg', b.msg));
+  const bt = mk('div', 'trbtns'), add = (t, fn) => { const x = mk('button', 'chipbtn', t); x.addEventListener('click', fn); bt.appendChild(x); };
+  if (st) { add('在信件裡看', () => ltGo(b.sid)); add('收起', () => { state.bottles = state.bottles.filter(x => x !== b); markDirty(); renderSea(); }); }
+  else add('丟回海裡', () => { state.bottles = state.bottles.filter(x => x !== b); markDirty(); toast(pickArr(['瓶子又漂走了，希望下一個人也覺得很冷。', '你把迷因還給了大海。', '噗通。'])); renderSea(); });
+  n.appendChild(bt); return n; }
+function ltRender(){ const L = ltS(), tot = ltCount(), sel = L.sel;
+  const head = mk('div', 'evcard'); head.append(mk('h3', '', '霧角漂流信・' + tot + ' / 150'), mk('p', '', '有三個人，各自寫了五十封信丟進海裡。只看一個人的信，故事怎麼樣都兜不起來；把一百五十封都撿齊，才會知道霧角到底發生了什麼事。'));
+  const bar = mk('div', 'ltbar'), fill = document.createElement('i'); fill.style.width = (tot / 1.5).toFixed(1) + '%'; bar.appendChild(fill); head.appendChild(bar); sheetBody.appendChild(head);
+  const chips = mk('div', 'opick'), chip = (k, t) => { const x = mk('button', 'chipbtn' + (sel === k ? ' on' : ''), t); x.addEventListener('click', () => { L.sel = k; markDirty(); renderSea(); sheetBody.scrollTop = 0; }); chips.appendChild(x); };
+  for (const k of LT_KEYS) chip(k, LT_SER[k].name + ' ' + L[k].length + '/50' + (L.nw.some(s => s[0] === k) ? ' ●' : ''));
+  chip('j', '冷笑話 ' + L.jo.length + '/' + JOKES.length); chip('t', (tot >= 150 ? '' : '🔒 ') + '真相'); sheetBody.appendChild(chips);
+  if (sel === 'j') { sheetBody.appendChild(mk('p', 'trnote', '海裡除了信，還漂著很多很冷的紙條。撈過的都收在這裡。'));
+    if (!L.jo.length) sheetBody.appendChild(mk('p', 'foot', '還沒撈到冷笑話。'));
+    for (const i of [...L.jo].reverse()) { const d = mk('div', 'bnote jk'); d.appendChild(mk('div', 'bmsg', JOKES[i])); sheetBody.appendChild(d); } return; }
+  if (sel === 't') { if (tot < 150) { const c = mk('div', 'evcard ltlock'); c.append(mk('h3', '', '🔒 真相還沉在海底'), mk('p', '', '把三個人的一百五十封信都撿齊，才能打開。還差 ' + (150 - tot) + ' 封。'), mk('p', 'sub', '在那之前，先想想這些事：'));
+      for (const [q] of LT_TRUTH.qa) c.appendChild(mk('p', 'ltq', '・' + q)); sheetBody.appendChild(c); return; }
+    const c = mk('div', 'bnote lttruth'); c.appendChild(mk('div', 'bfrom', '霧角的真相')); for (const p of LT_TRUTH.intro) c.appendChild(mk('p', 'ltp', p)); sheetBody.appendChild(c);
+    for (const [q, a] of LT_TRUTH.qa) { const d = mk('div', 'bnote lttruth'); d.append(mk('div', 'ltq', q), mk('p', 'ltp', a)); sheetBody.appendChild(d); }
+    const e = mk('div', 'bnote lttruth'); for (const p of LT_TRUTH.end) e.appendChild(mk('p', 'ltp', p)); sheetBody.appendChild(e); return; }
+  const S = LT_SER[sel], have = new Set(L[sel]), nw = new Set(L.nw); sheetBody.appendChild(mk('p', 'trnote', S.blurb)); let gap = 0;
+  const flush = end => { if (!gap) return; sheetBody.appendChild(mk('div', 'ltgap', (gap === 1 ? '第 ' + end + ' 封' : '第 ' + (end - gap + 1) + '–' + end + ' 封') + '還在海上漂……')); gap = 0; };
+  for (let n = 1; n <= 50; n++) { if (!have.has(n)) { gap++; continue; } flush(n - 1); const sid = sel + n, d = mk('div', 'bnote lt lt' + sel); d.id = 'lt-' + sid;
+    d.append(mk('div', 'bfrom', '第 ' + n + ' 封' + (nw.has(sid) ? '・新撈到' : '')), mk('div', 'bmsg', ltText(sid))); sheetBody.appendChild(d); }
+  flush(50);
+  if (L[sel].length >= 50 && tot < 150) sheetBody.appendChild(mk('p', 'foot', '這個人的信都收齊了。可是有些事，只有另外兩個人知道。'));
+  if (L.nw.some(s => s[0] === sel)) { L.nw = L.nw.filter(s => s[0] !== sel); markDirty(); } }
+/* The bottle that sometimes sinks into the tank can carry a story letter or a joke too. */
+function tankLetter(){ const r = Math.random();
+  if (ltCount() < 150 && r < .4) { const sid = ltDraw(), S = LT_SER[sid[0]]; return '「' + ltText(sid) + '」\n（〈' + S.name + '〉第 ' + sid.slice(1) + ' 封，已收進漂流瓶的「信件」）\n'; }
+  if (r < .6) return '「' + JOKES[jokeDraw()].replace(/\n+/g, ' ') + '」\n'; return pickArr(LETTERS); }
+function drawLighthouse(c, t){ const night = rt.lightK < .5, on = .6 + .4 * Math.sin(t * 2.2) ** 2;
+  c.fillStyle = '#56565e'; c.beginPath(); c.ellipse(0, -3, 20, 5.5, 0, 0, TAU); c.fill(); c.fillStyle = '#6a6a72'; c.beginPath(); c.ellipse(-6, -5, 9, 3.5, 0, 0, TAU); c.fill();
+  c.save(); c.beginPath(); c.moveTo(-12, -4); c.lineTo(-7.5, -66); c.lineTo(7.5, -66); c.lineTo(12, -4); c.closePath(); c.clip();
+  for (let i = 0; i < 5; i++) { c.fillStyle = i % 2 ? '#c8402a' : '#f4f0e6'; c.fillRect(-14, -4 - (i + 1) * 12.4, 28, 12.6); }
+  c.fillStyle = 'rgba(0,0,0,.16)'; c.fillRect(3, -70, 12, 70); c.restore();
+  c.fillStyle = '#3a2a1a'; c.beginPath(); c.moveTo(-3, -4); c.lineTo(-3, -11); c.arc(0, -11, 3, Math.PI, 0); c.lineTo(3, -4); c.closePath(); c.fill();
+  c.fillStyle = night ? 'rgba(255,220,140,.9)' : '#2a3a4a'; c.fillRect(-1.6, -42, 3.2, 5); c.fillRect(-1.4, -27, 2.8, 4.5);
+  c.fillStyle = '#2a2a30'; c.fillRect(-11, -69, 22, 3); c.strokeStyle = '#2a2a30'; c.lineWidth = .8; c.beginPath(); for (let x = -10; x <= 10; x += 4) { c.moveTo(x, -69); c.lineTo(x, -73); } c.moveTo(-10, -73); c.lineTo(10, -73); c.stroke();
+  c.fillStyle = 'rgba(150,255,185,' + (.55 + .4 * on).toFixed(3) + ')'; c.fillRect(-6, -79, 12, 10); c.strokeStyle = '#2a2a30'; c.lineWidth = 1; c.strokeRect(-6, -79, 12, 10); c.beginPath(); c.moveTo(0, -79); c.lineTo(0, -69); c.stroke();
+  c.fillStyle = '#2a2a30'; c.beginPath(); c.moveTo(-8.5, -79); c.lineTo(0, -88); c.lineTo(8.5, -79); c.closePath(); c.fill(); dot(c, 0, -89, 1.4);
+  c.save(); c.globalCompositeOperation = 'lighter'; const gA = (night ? .55 : .22) * on;
+  c.fillStyle = rg(c, 0, -74, 0, 0, -74, 28, [[0, 'rgba(120,255,160,' + gA.toFixed(3) + ')'], [1, 'rgba(120,255,160,0)']]); c.fillRect(-28, -102, 56, 56);
+  const len = (night ? 120 : 64) * Math.cos(t * .8); if (Math.abs(len) > 4) { c.fillStyle = lg(c, 0, -74, len, -74, [[0, 'rgba(140,255,180,' + (night ? .38 : .16) + ')'], [1, 'rgba(140,255,180,0)']]); c.beginPath(); c.moveTo(0, -76); c.lineTo(len, -88); c.lineTo(len, -60); c.closePath(); c.fill(); }
+  c.restore(); }
 let armedKey = '', armedT = 0;
 function confirmArm(k){ if (armedKey === k && Date.now() - armedT < 4000) { armedKey = ''; return true; } armedKey = k; armedT = Date.now(); toast('再按一次確定'); return false; }
-function renderSea(){ $('#sheetTitle').textContent = '漂流瓶'; setTabs([['pick', '撈瓶子'], ['throw', '丟瓶子'], ['mail', '信箱' + (mailUnread() ? ' ●' : '')]], seaTab);
+function renderSea(){ $('#sheetTitle').textContent = '漂流瓶'; setTabs([['pick', '撈瓶子'], ['book', '信件' + (ltNew() ? ' ●' : '')], ['throw', '丟瓶子'], ['mail', '信箱' + (mailUnread() ? ' ●' : '')]], seaTab);
   const keep = sheetBody.scrollTop, B = bottleDay(); sheetBody.innerHTML = '';
-  sheetBody.appendChild(mk('div', 'restock', '把心裡話裝進瓶子丟進大海，會隨機漂到其他玩家手上。今天還能丟 ' + Math.max(0, BOTTLE_THROW - B.thrown) + ' 個、撈 ' + Math.max(0, BOTTLE_PICK - B.picked) + ' 個。瓶子在海上漂 ' + BOTTLE_DAYS + ' 天沒人撈就會沉下去。'));
-  sheetBody.appendChild(nickRow()); if (FB.msg) sheetBody.appendChild(mk('p', 'trmsg', FB.msg));
-  if (fbStatusBox('漂流瓶')) { sheetBody.scrollTop = keep; return; }
-  if (seaTab === 'pick') { const b = mk('button', 'btn', FB.busy ? '在海邊找瓶子……' : B.picked >= BOTTLE_PICK ? '今天撈夠了' : '到海邊撈一個瓶子'); b.disabled = FB.busy || B.picked >= BOTTLE_PICK; b.addEventListener('click', pickBottle); sheetBody.appendChild(b);
-    if (!state.bottles.length) sheetBody.appendChild(mk('p', 'foot', '還沒撈到瓶子。瓶子裡偶爾會有別人送的金幣或小魚。'));
+  if (seaTab === 'book') { ltRender(); sheetBody.scrollTop = keep; return; }
+  if (seaTab === 'pick') { sheetBody.appendChild(mk('div', 'restock', '海浪每天都會把瓶子沖上岸：有人寫的信、有點冷的笑話，還有其他玩家的心裡話。今天還能撈 ' + pickLeft() + ' 個。')); if (!FB.db && fbConfig() && FB.st === 'off') fbStart(); }
+  else { sheetBody.appendChild(mk('div', 'restock', '把心裡話裝進瓶子丟進大海，會隨機漂到其他玩家手上。今天還能丟 ' + Math.max(0, BOTTLE_THROW - B.thrown) + ' 個。瓶子在海上漂 ' + BOTTLE_DAYS + ' 天沒人撈就會沉下去。')); sheetBody.appendChild(nickRow()); }
+  if (FB.msg) sheetBody.appendChild(mk('p', 'trmsg', FB.msg));
+  if (seaTab !== 'pick' && fbStatusBox('漂流瓶')) { sheetBody.scrollTop = keep; return; }
+  if (seaTab === 'pick') { const left = pickLeft(), b = mk('button', 'btn', FB.busy ? '在海邊找瓶子……' : !left ? '今天撈夠了' : '到海邊撈一個瓶子'); b.disabled = FB.busy || !left; b.addEventListener('click', pickBottle); sheetBody.appendChild(b);
+    if (!state.bottles.length) sheetBody.appendChild(mk('p', 'foot', '還沒撈到瓶子。撈到的信會收進「信件」；其他玩家的瓶子裡，偶爾會有金幣或小魚。'));
     for (const x of [...state.bottles].reverse()) sheetBody.appendChild(bottleNote(x)); }
   else if (seaTab === 'throw') { const ta = document.createElement('textarea'); ta.className = 'regin'; ta.maxLength = 80; ta.placeholder = '想對陌生的魚友說什麼？（80 字以內，不能放連結）'; ta.value = seaDraft; ta.addEventListener('input', () => { seaDraft = ta.value; }); sheetBody.appendChild(ta);
     const gp = mk('div', 'opick'); for (const [k, n] of [['', '不放東西'], ['coins', '放金幣'], ['fish', '放一隻生物']]) { const on = k === 'fish' ? seaGift.startsWith('f:') || seaGift === 'fish' : seaGift === k, x = mk('button', 'chipbtn' + (on ? ' on' : ''), n); x.addEventListener('click', () => { seaGift = k; renderSea(); }); gp.appendChild(x); } sheetBody.appendChild(gp);
@@ -11540,12 +11902,12 @@ function chronoTick(dt){ const j = rt.fish.find(r => r.d.sp === 'chronojelly'); 
   const d = pickArr(tired); d.cd = now; state.stats.chrono = (state.stats.chrono | 0) + 1; markDirty();
   toast('時光水母的光圈一閃，' + d.name + ' 的休息時間被倒轉了，又可以配對了！'); logEv('時光水母倒轉了 ' + d.name + ' 的時間'); }
 function bottleHit(x, y){ const B = rt.bottle; return !!B && Math.hypot(x - B.x, y - B.y) < 32 * U; }
-function openBottle(){ rt.bottle = null; state.stats.bottles = (state.stats.bottles | 0) + 1; const x = Math.random(), letter = pickArr(LETTERS); let txt, amt = 0;
+function openBottle(){ rt.bottle = null; state.stats.bottles = (state.stats.bottles | 0) + 1; const x = Math.random(), letter = tankLetter(); let txt, amt = 0;
   if (x < .6) { amt = 80 + Math.round(Math.random() * 18) * 10; state.coins += amt; txt = '瓶子裡還塞了 ' + amt + ' 金幣。'; }
   else if (x < .82) { const k = Math.random() < .5 ? 'worm' : 'brine'; state.items[k] += 10; txt = '瓶子裡還有 10 份' + FOODS[k].name + '，已經放進庫存。'; }
   else if (x < .94) { state.items.charm = (state.items.charm | 0) + 1; txt = '瓶子裡還有一包「繁殖秘方」，下次配對時會自動用上。'; }
   else { amt = 500; state.coins += amt; txt = '瓶底黏著一個小紅包，裡面有 500 金幣！'; }
-  bumpCoins(); markDirty(); logEv('撿到一個漂流瓶：' + letter);
+  bumpCoins(); markDirty(); logEv('撿到一個漂流瓶：' + letter.replace(/\s+/g, ' ').slice(0, 60));
   celebrate({kind:'coins', amount:Math.max(amt, 10), tier:amt >= 500 ? 1 : 0, head:'漂流瓶', title:'瓶子裡有一封信', text:letter + txt}); }
 function drawEvents(c){
   const B = rt.bottle; if (B) { const a = Math.min(1, B.t / .6, (45 - B.t) / 2); c.save(); c.globalAlpha = Math.max(0, a); c.translate(B.x, B.y); c.rotate(B.rot + Math.sin(rt.t * 1.3) * .08);
@@ -12951,8 +13313,8 @@ function renderToday(){
     b.append(mk('small', '', '第 ' + (i + 1) + ' 天'), mk('b', '', rw[0] === 'coins' ? rw[1] + '' : rw[0] === 'charm' ? '秘方' : '禮包')); days.appendChild(b); });
   lc.appendChild(days); const lb = mk('button', 'btn', ls.done ? '今天簽到過了' : '簽到領獎勵'); lb.disabled = ls.done; lb.addEventListener('click', claimLogin); lc.appendChild(lb); sheetBody.appendChild(lc);
   sheetBody.appendChild(miniCard('scoop')); sheetBody.appendChild(miniCard('shrimp'));
-  { const c = mk('div', 'evcard'), B = bottleDay(), un = mailUnread(); c.append(mk('h3', '', '🍾 漂流瓶' + (un ? '・' + un + ' 封新回信' : '')), mk('p', '', '寫一句話裝進瓶子丟進大海，會隨機漂到其他玩家那裡；也可以撈別人丟的瓶子，裡面偶爾有金幣或小魚。'), mk('p', 'sub', '今天還能丟 ' + Math.max(0, BOTTLE_THROW - B.thrown) + ' 個、撈 ' + Math.max(0, BOTTLE_PICK - B.picked) + ' 個。'));
-    const row = mk('div', 'trbtns'); for (const [k, n] of [['pick', '撈瓶子'], ['throw', '丟瓶子'], ['mail', un ? '信箱 ●' : '信箱']]) { const b = mk('button', 'chipbtn', n); b.addEventListener('click', () => { seaTab = k; openSheet('sea'); }); row.appendChild(b); } row.style.justifyContent = 'flex-start'; c.appendChild(row); sheetBody.appendChild(c); }
+  { const c = mk('div', 'evcard'), B = bottleDay(), un = mailUnread(); c.append(mk('h3', '', '🍾 漂流瓶' + (un ? '・' + un + ' 封新回信' : '')), mk('p', '', '海浪會把瓶子沖上岸：霧角三個人寫的 150 封信、冷笑話，還有其他玩家的心裡話。你也可以寫一句話丟進大海。'), mk('p', 'sub', '今天還能撈 ' + pickLeft() + ' 個、丟 ' + Math.max(0, BOTTLE_THROW - B.thrown) + ' 個・信件 ' + ltCount() + ' / 150'));
+    const row = mk('div', 'trbtns'); for (const [k, n] of [['pick', '撈瓶子'], ['book', ltNew() ? '信件 ●' : '信件'], ['throw', '丟瓶子'], ['mail', un ? '信箱 ●' : '信箱']]) { const b = mk('button', 'chipbtn', n); b.addEventListener('click', () => { seaTab = k; openSheet('sea'); }); row.appendChild(b); } row.style.justifyContent = 'flex-start'; c.appendChild(row); sheetBody.appendChild(c); }
   { const ic = installCard(); if (ic) sheetBody.appendChild(ic); }
   { const T = tankRating(), tip = tipAmount(T), got = state.tipDay === dayKey(), rc = mk('div', 'evcard');
     rc.append(mk('h3', '', '魚缸人氣：' + T.rank + ' 級（' + T.score + ' 分）'), mk('p', '', '今天大約有 ' + Math.max(1, Math.round(T.score * 1.6)) + ' 位客人來參觀魚缸。' + (got ? '今天的小費已經收下了。' : '他們留下了 ' + tip + ' 金幣小費' + (state.deco.some(dc => dc.k === 'shrine') ? '（土地公保佑，多 20%）' : '') + '。')));
@@ -14671,7 +15033,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.23.2', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.24.1', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
