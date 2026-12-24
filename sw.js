@@ -1,5 +1,5 @@
 /* Bump VERSION with APP_BUILD when publishing a new game version. */
-const VERSION = '2026.12.24.7';
+const VERSION = '2026.12.24.8';
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = 'pocket-aquarium:' + encodeURIComponent(SCOPE) + ':';
 const CACHE = CACHE_PREFIX + VERSION;
