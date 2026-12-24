@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="2026.12.24.10">
+<meta name="application-version" content="2026.12.24.11">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0f4a57">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1702,6 +1702,7 @@ const DECOS = {
   lavendertea:{name:'薰衣草熱茶組',price:520,comfort:16,w:132,h:96,desc:'藤編圓托盤上放著薰衣草紫的茶壺和兩只小茶杯，旁邊小瓶插著薰衣草。蒸氣從壺嘴慢慢升起來，魚兒偶爾會游近杯邊，像在等一杯熱茶涼到剛好入口。'},
   wintersled:{name:'冬夜禮物雪橇',price:640,comfort:17,w:152,h:104,fest:'xmas',desc:'十二月限定。紅色木雪橇載著三盒禮物——薰衣草紫、珊瑚紅和薄荷綠，緞帶都打了蝴蝶結，車頭還掛著一盞暖暖的小燈。夜裡燈光輕輕晃，魚兒偶爾會游近燈邊，像在等禮物拆開的那一刻。'},
   snowglobe:{name:'聖誕夜雪花球',price:560,comfort:17,w:96,h:118,fest:'xmas',desc:'十二月限定。玻璃球裡住著一間小木屋和一棵掛滿彩球的松樹，雪花慢慢落、永遠落不完，窗戶透著暖暖的光。魚兒偶爾會游近球邊，看著裡面的雪，像在等聖誕夜的第一片雪花。'},
+  salmonleap:{name:'七家灣溪躍鮭石',price:620,comfort:17,w:148,h:110,desc:'苔色溪石圍著一泓清潭，小瀑布從石縫落下，木牌上寫著七家灣，遠處是雪山的影子。一尾櫻花鉤吻鮭每隔一會兒就躍出水面——體側一排橢圓斑、肚子淡淡的粉紅，帶著一串水珠畫出一道弧，跳回石頭上的小潭。櫻花瓣慢慢飄過瀑布，魚兒偶爾會游近潭邊，等牠下一次躍起，像在武陵的溪邊守著國寶魚回家。'},
   catcourtyard:{name:'貓咪庭院',price:880,comfort:18,w:152,h:98,desc:'小長椅上睡著一隻橘貓，旁邊放著一杯還冒著熱氣的茶。魚兒偶爾會好奇地游近，看看貓醒了沒；牠睡一睡還會伸個懶腰、打個哈欠，再縮回去繼續睡。'},
   marimo: {name:'毬藻',   price:30,  comfort:6,  w:32,  h:30,  desc:'毛茸茸的綠色小球。'},
   rock:   {name:'青龍石', price:60,  comfort:6,  w:84,  h:52,  desc:'水草造景常用的灰色紋路石。'},
@@ -7001,6 +7002,275 @@ case 'solsticetangyuan': {
       c.beginPath(); c.ellipse(-24, -28.2, 8, 1.9, -.18, 0, TAU); c.fill();
       c.beginPath(); c.ellipse(25, -27.8, 6.4, 1.7, .15, 0, TAU); c.fill();
       break; }
+    case 'salmonleap': {
+      const night = rt.lightK < .5, seed = dc.seed || 0;
+      // every ~7s the salmon leaps from the lower pool up to the ledge pool;
+      // the shop thumbnail (t=0, seed 5) catches it mid-leap
+      const cyc = (t + .75 + (seed % 5)) % 7, leap = cyc < 1.5, u = leap ? cyc / 1.5 : 0;
+      c.fillStyle = 'rgba(8,24,20,.2)'; c.beginPath(); c.ellipse(0, -1, 70, 5, 0, 0, TAU); c.fill();
+      // soft mountain ridge behind the diorama, snow on the far peak
+      c.fillStyle = night ? 'rgba(70,100,140,.4)' : 'rgba(110,150,175,.38)';
+      c.beginPath(); c.moveTo(-76, -34); c.lineTo(-62, -72); c.lineTo(-48, -58); c.lineTo(-34, -84);
+      c.lineTo(-18, -64); c.lineTo(-2, -76); c.lineTo(14, -60); c.lineTo(30, -70); c.lineTo(46, -52);
+      c.lineTo(76, -44); c.lineTo(76, -34); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.75)';
+      c.beginPath(); c.moveTo(-38.6, -76.4); c.lineTo(-34, -84); c.lineTo(-29.4, -76.4);
+      c.quadraticCurveTo(-34, -73.6, -38.6, -76.4); c.closePath(); c.fill();
+      c.fillStyle = night ? 'rgba(40,70,80,.5)' : 'rgba(70,115,110,.42)';
+      for (const [tx4, ty4, th] of [[-58, -64, 13], [-24, -70, 15], [8, -66, 12], [38, -58, 11]]) {
+        c.beginPath(); c.moveTo(tx4, ty4 - th); c.lineTo(tx4 + th * .34, ty4); c.lineTo(tx4 - th * .34, ty4); c.closePath(); c.fill(); }
+      // pine branch leaning in from the top right, behind everything
+      c.strokeStyle = '#5d4630'; c.lineWidth = 4.2;
+      c.beginPath(); c.moveTo(76, -98); c.quadraticCurveTo(58, -92, 40, -84); c.stroke();
+      c.lineWidth = 2.2;
+      c.beginPath(); c.moveTo(62, -93); c.quadraticCurveTo(54, -86, 47, -79); c.stroke();
+      const needles = (x, y, a, l) => { c.strokeStyle = '#2f6a44'; c.lineWidth = 1.5;
+        for (let i = -3; i <= 3; i++) { const aa = a + i * .16;
+          c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(aa) * l * .6, y + Math.sin(aa) * l * .6 + 2.4, x + Math.cos(aa) * l, y + Math.sin(aa) * l + 4.6); c.stroke(); } };
+      needles(44, -85, 2.5, 13); needles(56, -90, 2.9, 12.5); needles(68, -95, 3.2, 12); needles(49, -81, 2.2, 10.5); needles(61, -88, 2.6, 11);
+      c.fillStyle = '#7a5230';
+      for (const [px, py] of [[52, -84], [65, -90]]) { c.beginPath(); c.ellipse(px, py, 3, 4.6, .3, 0, TAU); c.fill();
+        c.strokeStyle = 'rgba(70,45,25,.7)'; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(px - 2.6, py - 1.6); c.quadraticCurveTo(px, py - .4, px + 2.6, py - 1.6);
+        c.moveTo(px - 2.8, py + 1.2); c.quadraticCurveTo(px, py + 2.4, px + 2.8, py + 1.2); c.stroke(); }
+      // centre back rock the falls pour over
+      c.fillStyle = lg(c, 0, -58, 0, -6, [[0, '#7d8a8c'], [1, '#4f5f60']]);
+      c.beginPath(); c.moveTo(-20, -6); c.lineTo(-16, -42); c.quadraticCurveTo(-8, -57, 4, -56);
+      c.quadraticCurveTo(17, -54, 20, -38); c.lineTo(18, -6); c.closePath(); c.fill();
+      // left tall boulder with the ledge pool on top
+      c.fillStyle = lg(c, -72, -66, -14, -4, [[0, '#98a29c'], [.55, '#77837c'], [1, '#57645e']]);
+      c.beginPath(); c.moveTo(-72, -4); c.lineTo(-70, -34); c.quadraticCurveTo(-66, -55, -50, -63);
+      c.quadraticCurveTo(-34, -69, -23, -61); c.quadraticCurveTo(-14, -54, -15, -36); c.lineTo(-22, -6); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.16)';
+      c.beginPath(); c.moveTo(-62, -52); c.quadraticCurveTo(-48, -63, -32, -63); c.quadraticCurveTo(-24, -61, -21, -54);
+      c.quadraticCurveTo(-36, -49, -50, -48); c.quadraticCurveTo(-59, -48, -62, -52); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(60,74,68,.34)';
+      c.beginPath(); c.moveTo(-70, -34); c.quadraticCurveTo(-62, -30, -54, -34);
+      c.quadraticCurveTo(-56, -18, -62, -6); c.lineTo(-70, -6); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(-24, -58); c.quadraticCurveTo(-15, -50, -16, -34);
+      c.lineTo(-24, -14); c.quadraticCurveTo(-29, -38, -24, -58); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(52,64,58,.5)'; c.lineWidth = 1.4;
+      c.beginPath(); c.moveTo(-58, -44); c.quadraticCurveTo(-46, -38, -34, -40);
+      c.moveTo(-64, -26); c.quadraticCurveTo(-52, -21, -40, -24);
+      c.moveTo(-30, -54); c.quadraticCurveTo(-27, -42, -31, -30); c.stroke();
+      // right lower boulder
+      c.fillStyle = lg(c, 26, -46, 72, -4, [[0, '#8b978f'], [1, '#55645c']]);
+      c.beginPath(); c.moveTo(24, -5); c.lineTo(29, -28); c.quadraticCurveTo(36, -43, 52, -45);
+      c.quadraticCurveTo(67, -46, 72, -33); c.lineTo(72, -5); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.14)';
+      c.beginPath(); c.moveTo(36, -39); c.quadraticCurveTo(50, -45, 63, -41); c.quadraticCurveTo(52, -35, 40, -34);
+      c.quadraticCurveTo(35, -35, 36, -39); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(60,74,68,.3)';
+      c.beginPath(); c.moveTo(63, -42); c.quadraticCurveTo(71, -36, 72, -24); c.lineTo(72, -6);
+      c.lineTo(60, -6); c.quadraticCurveTo(58, -26, 63, -42); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(52,64,58,.45)';
+      c.beginPath(); c.moveTo(38, -24); c.quadraticCurveTo(50, -19, 62, -22); c.stroke();
+      // moss on the rocks
+      const moss = (x, y, rx, ry) => { c.fillStyle = 'rgba(76,128,68,.62)';
+        c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, TAU); c.fill();
+        c.beginPath(); c.ellipse(x + rx * .55, y + ry * .3, rx * .6, ry * .75, 0, 0, TAU); c.fill();
+        c.fillStyle = 'rgba(122,178,96,.7)';
+        c.beginPath(); c.ellipse(x - rx * .3, y - ry * .4, rx * .5, ry * .55, 0, 0, TAU); c.fill(); };
+      moss(-56, -57, 10, 3); moss(-65, -31, 5.5, 3.6); moss(56, -43, 9, 2.7); moss(35, -35, 5, 3.4); moss(-25, -13, 7, 3);
+      // ledge pool the salmon is leaping for
+      c.fillStyle = 'rgba(70,84,78,.55)';
+      c.beginPath(); c.ellipse(-32, -60.6, 17.5, 4.6, 0, 0, Math.PI); c.fill();
+      c.fillStyle = lg(c, -49, -67, -15, -58, night ? [[0, '#3d7d99'], [1, '#265a74']] : [[0, '#a8dde6'], [1, '#5fb2c4']]);
+      c.beginPath(); c.ellipse(-32, -62.6, 16.5, 4.2, 0, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.4;
+      c.beginPath(); c.ellipse(-32, -63.4, 12, 2.7, 0, Math.PI * 1.08, Math.PI * 1.72); c.stroke();
+      c.strokeStyle = night ? 'rgba(150,205,225,.85)' : 'rgba(200,238,246,.9)'; c.lineWidth = 3.6;
+      c.beginPath(); c.moveTo(-17, -61.6); c.quadraticCurveTo(-12, -59.6, -8.5, -56.6); c.stroke();
+      // waterfall ribbon down the centre rock
+      c.fillStyle = lg(c, 0, -58, 0, -14, night ? [[0, 'rgba(150,205,225,.92)'], [1, 'rgba(80,150,180,.92)']] : [[0, 'rgba(230,248,250,.95)'], [1, 'rgba(140,208,220,.95)']]);
+      c.beginPath(); c.moveTo(-15, -56.6); c.quadraticCurveTo(-11, -36, -6, -16);
+      c.lineTo(8, -16); c.quadraticCurveTo(4, -36, -1, -55.6); c.quadraticCurveTo(-8, -58.6, -15, -56.6); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1.7;
+      for (let i = 0; i < 4; i++) { const fx = -11 + i * 4.2, off = (t * 34 + i * 15 + (seed % 7) * 6) % 42;
+        for (let k = 0; k < 2; k++) { const fy = -56 + ((off + k * 21) % 42);
+          c.beginPath(); c.moveTo(fx + (fy + 56) * .05, fy); c.lineTo(fx + (fy + 63) * .05, Math.min(-17, fy + 7)); c.stroke(); } }
+      // lower pool
+      c.fillStyle = lg(c, 0, -21, 0, -1, night ? [[0, '#35748f'], [1, '#1f4c63']] : [[0, '#8fd0da'], [.6, '#57a9bc'], [1, '#3d8aa2']]);
+      c.beginPath(); c.ellipse(1, -10.6, 67, 10.2, 0, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1.6;
+      c.beginPath(); c.ellipse(1, -11.4, 62, 8.6, 0, Math.PI * 1.06, Math.PI * 1.94); c.stroke();
+      // foam where the falls land, and drifting sparkles
+      c.fillStyle = 'rgba(255,255,255,.8)';
+      c.beginPath(); c.ellipse(1, -15.4, 15, 3.6, 0, 0, TAU); c.fill();
+      for (let i = 0; i < 7; i++) { const ph = (t * .7 + i * .37 + (seed % 5) * .2) % 1;
+        c.fillStyle = 'rgba(255,255,255,' + (.75 * (1 - ph)).toFixed(3) + ')';
+        dot(c, -9 + i * 3.4 + Math.sin(t * 2 + i * 2.4) * 1.6, -16.4 - ph * 5.4, 1.1 + ph * 1.5); }
+      c.fillStyle = 'rgba(255,255,255,.65)';
+      for (const [sx, sy] of [[-40, -13], [-24, -8], [22, -7], [48, -12], [-52, -9]]) dot(c, sx + Math.sin(t * 1.3 + sx) * 1.4, sy, 1.15);
+      // the salmon, drawn head-first along +x
+      const salmon = wag => {
+        c.save(); c.translate(-24.5, -.4); c.rotate(wag);
+        c.fillStyle = 'rgba(96,112,76,.92)';
+        c.beginPath(); c.moveTo(1, -3.4); c.quadraticCurveTo(-8, -8.6, -14.5, -11);
+        c.quadraticCurveTo(-11, -4, -10.6, 0); c.quadraticCurveTo(-11, 4, -14.5, 11);
+        c.quadraticCurveTo(-8, 8.6, 1, 3.4); c.closePath(); c.fill();
+        c.fillStyle = 'rgba(52,64,44,.65)';
+        for (const [tx2, ty2] of [[-7, -5], [-9.5, -1], [-7, 4], [-11, 6]]) dot(c, tx2, ty2, 1.05);
+        c.restore();
+        // dorsal and adipose fins
+        c.fillStyle = 'rgba(96,112,76,.9)';
+        c.beginPath(); c.moveTo(-3, -8.2); c.quadraticCurveTo(2, -16.4, 9.5, -15.4);
+        c.quadraticCurveTo(11.5, -11, 10, -7.6); c.quadraticCurveTo(3, -9.4, -3, -8.2); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(-19.5, -6.4); c.quadraticCurveTo(-16.5, -11.4, -12.5, -7.2);
+        c.quadraticCurveTo(-16, -5.6, -19.5, -6.4); c.closePath(); c.fill();
+        c.fillStyle = 'rgba(52,64,44,.6)';
+        for (const [dx2, dy2] of [[1, -12], [5, -13.4], [7.6, -10.6]]) dot(c, dx2, dy2, 1);
+        // body: olive back, silver flank, sakura-pink belly band
+        c.fillStyle = lg(c, 0, -10, 0, 9.5, [[0, '#5f7350'], [.42, '#93a583'], [.62, '#d9dcc8'], [.8, '#f0e9dc'], [1, '#f7f2e6']]);
+        c.beginPath(); c.moveTo(28.5, 1.2);
+        c.quadraticCurveTo(19, -7.6, 3, -9.4); c.quadraticCurveTo(-14, -10.4, -25, -4.2);
+        c.lineTo(-25, 3.2); c.quadraticCurveTo(-13, 8.6, 3, 9.2);
+        c.quadraticCurveTo(19, 8.6, 28.5, 1.2); c.closePath(); c.fill();
+        // pink lateral stripe, then the row of oval parr marks over it
+        c.strokeStyle = 'rgba(230,138,160,.78)'; c.lineWidth = 4.8;
+        c.beginPath(); c.moveTo(20, 2.4); c.quadraticCurveTo(0, 3.8, -22.5, 1.4); c.stroke();
+        c.fillStyle = 'rgba(70,84,58,.42)';
+        for (let i = 0; i < 8; i++) { const mx = 15.5 - i * 5.1;
+          c.beginPath(); c.ellipse(mx, -.9, 1.75, 3.9 - Math.abs(i - 3.5) * .36, .12, 0, TAU); c.fill(); }
+        c.fillStyle = 'rgba(52,64,44,.7)';
+        for (let i = 0; i < 9; i++) dot(c, 17 - i * 4.6, -6.9 + Math.sin(i * 2.2) * 1.1, .95);
+        // anal, pelvic and pectoral fins
+        c.fillStyle = 'rgba(190,120,110,.75)';
+        c.beginPath(); c.moveTo(-17, 5.6); c.quadraticCurveTo(-12, 12.6, -6.5, 12.2);
+        c.quadraticCurveTo(-8.5, 8, -10, 6.4); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(1, 8.4); c.quadraticCurveTo(5.5, 13.6, 10.5, 12.4);
+        c.quadraticCurveTo(8, 9.4, 6, 8.2); c.closePath(); c.fill();
+        c.save(); c.translate(14.5, 4.6); c.rotate(-.62);
+        c.fillStyle = 'rgba(222,150,140,.8)';
+        c.beginPath(); c.ellipse(0, 0, 6.4, 2.5, 0, 0, TAU); c.fill(); c.restore();
+        // cheek blush, gill curve, hooked jaw, eye
+        c.fillStyle = 'rgba(232,140,160,.34)';
+        c.beginPath(); c.ellipse(18.4, 1.8, 4.6, 3.6, 0, 0, TAU); c.fill();
+        c.strokeStyle = 'rgba(80,94,66,.65)'; c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(17.5, -6.4); c.quadraticCurveTo(14.6, 0, 17.5, 6.6); c.stroke();
+        c.strokeStyle = 'rgba(90,80,60,.8)'; c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(28.3, 1.4); c.quadraticCurveTo(24.5, 3.6, 20.5, 3.9); c.stroke();
+        c.fillStyle = '#e8b8ac';
+        c.beginPath(); c.moveTo(23, 4.6); c.quadraticCurveTo(26.4, 5.4, 28.2, 2.8);
+        c.quadraticCurveTo(25.6, 3.2, 23, 4.6); c.closePath(); c.fill();
+        c.fillStyle = '#26301f'; dot(c, 21.6, -2.7, 1.95);
+        c.fillStyle = 'rgba(255,255,255,.9)'; dot(c, 22.2, -3.4, .65);
+        c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(22, -6.2); c.quadraticCurveTo(4, -9.6, -16, -7.6); c.stroke();
+      };
+      const P0 = [30, -15], PC = [-1, -104], P1 = [-32, -61];
+      const bez = q => { const a = (1 - q) * (1 - q), b = 2 * (1 - q) * q, d2 = q * q;
+        return [a * P0[0] + b * PC[0] + d2 * P1[0], a * P0[1] + b * PC[1] + d2 * P1[1]]; };
+      if (leap) {
+        // droplet trail falling behind the fish
+        for (let k = 1; k <= 7; k++) { const q = u - k * .038; if (q <= 0) break;
+          const [tx3, ty3] = bez(q);
+          c.fillStyle = 'rgba(215,242,248,' + (.8 - k * .1).toFixed(3) + ')';
+          dot(c, tx3 + Math.sin(k * 2.7 + seed) * 2.2, ty3 + 3 + k * k * .62, 2.3 - k * .24); }
+        const [fx2, fy2] = bez(u);
+        const dx = 2 * (1 - u) * (PC[0] - P0[0]) + 2 * u * (P1[0] - PC[0]);
+        const dy = 2 * (1 - u) * (PC[1] - P0[1]) + 2 * u * (P1[1] - PC[1]);
+        c.save(); c.translate(fx2, fy2); c.rotate(Math.atan2(dy, dx)); c.scale(1, -1);
+        salmon(Math.sin(t * 21 + seed) * .17);
+        c.restore();
+        // takeoff and landing splashes
+        const splash = (x, y, ph, big) => { if (ph <= 0 || ph >= 1) return;
+          c.strokeStyle = 'rgba(255,255,255,' + (.85 * (1 - ph)).toFixed(3) + ')'; c.lineWidth = 1.8;
+          c.beginPath(); c.ellipse(x, y, (5 + ph * 17) * big, (1.6 + ph * 4.6) * big, 0, 0, TAU); c.stroke();
+          c.fillStyle = 'rgba(230,248,252,' + (.9 * (1 - ph)).toFixed(3) + ')';
+          for (let i = 0; i < 6; i++) { const aa = -.4 - i * .42;
+            dot(c, x + Math.cos(aa) * (4 + ph * 13) * big, y + Math.sin(aa) * (3 + ph * 11) * big + ph * ph * 7, 1.7 - ph * .8); } };
+        splash(P0[0], -13.4, u / .3, 1);
+        splash(P1[0], -62.4, (u - .78) / .22, .68);
+      } else {
+        // resting in the lower pool: back, dorsal fin and tail above the surface,
+        // dipping a little just before the next leap
+        const dip = cyc > 6.45 ? (cyc - 6.45) / .55 * 2.2 : 0;
+        const bx = 17 + Math.sin(t * .55 + seed) * 3.2, by = -11.6 + dip + Math.sin(t * 1.7 + seed) * .7;
+        c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 1.5;
+        for (let i = 0; i < 2; i++) { const ph = (t * .42 + i * .5 + (seed % 5) * .17) % 1;
+          c.globalAlpha = .55 * (1 - ph);
+          c.beginPath(); c.ellipse(bx, -11.8, 12 + ph * 24, 2.6 + ph * 5, 0, 0, TAU); c.stroke(); }
+        c.globalAlpha = 1;
+        c.fillStyle = lg(c, 0, by - 9, 0, by + 3, [[0, '#5f7350'], [.7, '#93a583'], [1, '#c9cfb6']]);
+        c.beginPath(); c.moveTo(bx - 24, by + 1.6);
+        c.quadraticCurveTo(bx - 12, by - 8.6, bx + 2, by - 8.8);
+        c.quadraticCurveTo(bx + 16, by - 8.4, bx + 24, by + 1.6);
+        c.quadraticCurveTo(bx, by + 4.6, bx - 24, by + 1.6); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(230,138,160,.7)'; c.lineWidth = 3.4;
+        c.beginPath(); c.moveTo(bx - 19, by + .6); c.quadraticCurveTo(bx, by - 1.6, bx + 19, by + .6); c.stroke();
+        c.fillStyle = 'rgba(70,84,58,.46)';
+        for (let i = 0; i < 6; i++) { c.beginPath();
+          c.ellipse(bx - 15 + i * 6, by - 3.6, 1.7, 3.1, .1, 0, TAU); c.fill(); }
+        c.fillStyle = '#54663f';
+        c.beginPath(); c.moveTo(bx - 2, by - 7.8); c.quadraticCurveTo(bx + 2.5, by - 13.6, bx + 8.4, by - 12.8);
+        c.quadraticCurveTo(bx + 9.6, by - 10, bx + 8.4, by - 7.4);
+        c.quadraticCurveTo(bx + 3, by - 8.6, bx - 2, by - 7.8); c.closePath(); c.fill();
+        // tail flicking at the right end, head toward the falls
+        c.save(); c.translate(bx + 23, by - .6); c.rotate(Math.sin(t * 3.1 + seed) * .22 - .1);
+        c.fillStyle = 'rgba(96,112,76,.92)';
+        c.beginPath(); c.moveTo(0, -2.4); c.quadraticCurveTo(6, -6.8, 11.4, -8.6);
+        c.quadraticCurveTo(8.2, -3, 7.8, 0); c.quadraticCurveTo(8.2, 3, 11.4, 6.8);
+        c.quadraticCurveTo(6, 4.8, 0, 2.4); c.closePath(); c.fill();
+        c.fillStyle = 'rgba(52,64,44,.6)';
+        for (const [tx5, ty5] of [[6, -4], [8.4, -.6], [6, 3]]) dot(c, tx5, ty5, .9);
+        c.restore();
+        c.fillStyle = '#26301f'; dot(c, bx - 20.5, by - 3.2, 1.7);
+        c.fillStyle = 'rgba(255,255,255,.9)'; dot(c, bx - 19.9, by - 3.9, .55);
+      }
+      // translucent front lip of the pool, so the fish reads as in the water
+      c.fillStyle = night ? 'rgba(70,140,170,.34)' : 'rgba(120,200,215,.36)';
+      c.beginPath(); c.ellipse(1, -8.8, 67, 10, 0, 0, Math.PI); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.3;
+      c.beginPath(); c.ellipse(1, -8.8, 67, 10, 0, Math.PI * .12, Math.PI * .88); c.stroke();
+      // sakura petals drifting past the falls
+      for (let i = 0; i < 5; i++) { const ph = (t * .07 + i * .23 + (seed % 7) * .11) % 1;
+        const px2 = -30 + ph * 78 + Math.sin(t * .9 + i * 2.6) * 5, py2 = -88 + ph * 66;
+        c.save(); c.translate(px2, py2); c.rotate(t * .8 + i * 1.7);
+        c.fillStyle = night ? 'rgba(238,178,196,.55)' : 'rgba(244,190,205,.85)';
+        c.beginPath(); c.ellipse(0, 0, 3.1, 1.9, 0, 0, TAU); c.fill();
+        c.fillStyle = 'rgba(255,240,245,.8)';
+        c.beginPath(); c.ellipse(-.8, -.5, 1.5, .9, 0, 0, TAU); c.fill(); c.restore(); }
+      // pebbles along the front edge of the pool
+      for (const [px3, pr, pc2] of [[-58, 7, '#8b978f'], [-44, 5.4, '#77837c'], [-16, 6.2, '#98a29c'], [16, 5.2, '#77837c'], [44, 6.6, '#8b978f'], [60, 5, '#6b7a70']]) {
+        c.fillStyle = pc2; c.beginPath(); c.ellipse(px3, -2.6, pr, pr * .48, 0, 0, TAU); c.fill();
+        c.fillStyle = 'rgba(255,255,255,.28)';
+        c.beginPath(); c.ellipse(px3 - pr * .3, -3.6, pr * .42, pr * .2, -.2, 0, TAU); c.fill(); }
+      // fern tufts at the rock bases
+      const fern = (x, y, s2) => { c.strokeStyle = '#3f7d4a'; c.lineWidth = 1.7;
+        for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(x, y);
+          c.quadraticCurveTo(x + i * 4.6 * s2, y - 9 * s2, x + i * 7.6 * s2, y - (13 - Math.abs(i) * 2.6) * s2); c.stroke();
+          c.lineWidth = 1.1;
+          for (let k = 1; k <= 3; k++) { const f = k / 4, lx = x + i * 7.6 * s2 * f, ly = y - (13 - Math.abs(i) * 2.6) * s2 * f;
+            c.beginPath(); c.moveTo(lx, ly); c.lineTo(lx - 3.4 * s2, ly - 1.6 * s2);
+            c.moveTo(lx, ly); c.lineTo(lx + 3.4 * s2, ly - 1.6 * s2); c.stroke(); }
+          c.lineWidth = 1.7; } };
+      fern(-66, -3, 1); fern(69, -3, .72);
+      // wooden trail sign with a little lantern, front right
+      c.fillStyle = lg(c, 54, 0, 60, 0, [[0, '#8a5f38'], [1, '#6f4a2c']]);
+      rr(c, 54.4, -50, 5.2, 50, 2); c.fill();
+      c.fillStyle = lg(c, 0, -59, 0, -43, [[0, '#c49a68'], [1, '#a3743f']]);
+      rr(c, 37, -59, 36, 15.4, 3); c.fill();
+      c.strokeStyle = 'rgba(90,64,40,.75)'; c.lineWidth = 1.5; rr(c, 37, -59, 36, 15.4, 3); c.stroke();
+      c.strokeStyle = 'rgba(120,86,50,.55)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(39, -54.6); c.lineTo(71, -54.6); c.stroke();
+      c.save(); if (dc.flip) c.scale(-1, 1);
+      c.fillStyle = '#4a3421'; c.font = '700 10.5px sans-serif'; c.textAlign = 'center';
+      c.fillText('七家灣', dc.flip ? -55 : 55, -47.4); c.restore();
+      const flick = .84 + Math.sin(t * 6.9 + (seed % 5)) * .09 + Math.sin(t * 12.7) * .05;
+      if (night) { c.save(); c.globalCompositeOperation = 'lighter';
+        c.fillStyle = rg(c, 57, -33, 0, 57, -33, 34, [[0, 'rgba(255,205,130,' + (.38 * flick).toFixed(3) + ')'], [1, 'rgba(255,205,130,0)']]);
+        c.fillRect(23, -67, 68, 68); c.restore(); }
+      c.strokeStyle = '#6f4a2c'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(57, -43.6); c.lineTo(57, -39.4); c.stroke();
+      c.fillStyle = '#8a6a2a';
+      c.beginPath(); c.moveTo(50.6, -34.6); c.lineTo(57, -39.6); c.lineTo(63.4, -34.6); c.closePath(); c.fill();
+      c.fillStyle = lg(c, 0, -34.6, 0, -24.4, [[0, '#fff3c8'], [.55, '#ffd98a'], [1, '#f0a85e']]);
+      c.globalAlpha = .74 + .26 * flick; rr(c, 51.8, -34.6, 10.4, 10.2, 2.6); c.fill(); c.globalAlpha = 1;
+      c.fillStyle = 'rgba(255,250,230,.95)'; dot(c, 57, -29.6, 2.2 * flick);
+      c.strokeStyle = '#8a6a2a'; c.lineWidth = 1.5; rr(c, 51.8, -34.6, 10.4, 10.2, 2.6); c.stroke();
+      c.fillStyle = '#a87c34'; rr(c, 50.8, -24.6, 12.4, 2.8, 1.4); c.fill();
+      break; }
     case 'riverpostcards': {
       const night = rt.lightK < .5;
       c.fillStyle = 'rgba(8,24,20,.2)'; c.beginPath(); c.ellipse(0, -1, 72, 5, 0, 0, TAU); c.fill();
@@ -7956,6 +8226,7 @@ function pickTarget(r, sleep){
   else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .09) { const lt = state.deco.find(dc => dc.k === 'lavendertea'); if (lt) { x = clamp(lt.x * W + rand(-42, 42) * U, 24 * U, W - 24 * U); y = clamp(sandY(lt.x * W) - rand(62, 90) * U, top, bot - 8 * U); r.wait = rand(5, 9); } }
   else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .09) { const ws = state.deco.find(dc => dc.k === 'wintersled'); if (ws) { x = clamp(ws.x * W + rand(-46, 58) * U, 24 * U, W - 24 * U); y = clamp(sandY(ws.x * W) - rand(66, 98) * U, top, bot - 8 * U); r.wait = rand(5, 9); } }
   else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .09) { const sg = state.deco.find(dc => dc.k === 'snowglobe'); if (sg) { x = clamp(sg.x * W + rand(-46, 58) * U, 24 * U, W - 24 * U); y = clamp(sandY(sg.x * W) - rand(66, 98) * U, top, bot - 8 * U); r.wait = rand(5, 9); } }
+  else if (!sleep && sp.kind === 'fish' && !sp.ambush && !sp.cruise && Math.random() < .09) { const sl = state.deco.find(dc => dc.k === 'salmonleap'); if (sl) { x = clamp(sl.x * W + rand(-48, 48) * U, 24 * U, W - 24 * U); y = clamp(sandY(sl.x * W) - rand(72, 104) * U, top, bot - 8 * U); r.wait = rand(5, 9); } }
   { const lp = plantLure(r); if (lp) { x = lp.x + rand(-8, 8) * U; y = lp.y + rand(-6, 6) * U; r.wait = rand(1.5, 3); } }
   r.tx = x; r.ty = y;
 }
@@ -12972,7 +13243,7 @@ function showWelcome(a){
 }
 
 /* ---------- Portable saves: inspect first, back up locally, then replace atomically ---------- */
-const APP_BUILD = '2026.12.24.10', SAVE_MAX_BYTES = 4 * 1024 * 1024;
+const APP_BUILD = '2026.12.24.11', SAVE_MAX_BYTES = 4 * 1024 * 1024;
 let pendingImport = null, readingSave = false, saveDraft = '', saveMessage = '';
 function saveSummary(s){
   const rooms = Array.isArray(s.tankRooms) && s.tankRooms.length ? s.tankRooms : [{id:s.activeTank, name:'第一缸'}];
