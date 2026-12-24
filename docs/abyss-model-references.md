@@ -1,6 +1,6 @@
 # 深淵生物與巨獸 Canvas 建模參考
 
-查閱日期：2026-11-26。以下記錄 `index.html` 的 `DDRAW`、巨獸 Canvas 繪圖及圖鑑縮圖參考。這些是遊戲用向量插畫：以研究機構、水族館、自然史博物館的文字與活體照片辨識構造，重新撰寫 Canvas 路徑，沒有複製或內嵌來源圖片。顏色、發光強度、動作幅度和顯示比例經過遊戲化處理，不是科學測量模型。
+查閱日期：2026-11-26；造型重製：2026-12-24。以下記錄 `index.html` 的 `DDRAW`、巨獸 Canvas 繪圖及圖鑑縮圖參考。這些是遊戲用向量插畫：以研究機構、水族館、自然史博物館的文字與活體照片辨識構造，重新撰寫 Canvas 路徑，沒有複製或內嵌來源圖片。顏色、發光強度、動作幅度和顯示比例經過遊戲化處理，不是科學測量模型。
 
 ## 16 種深淵生物
 
@@ -47,7 +47,9 @@
 
 ## 程式接點與驗證
 
-- `abyssPoly`、`abyssEye`、`abyssFan`、`abyssFangs` 提供共用向量構件；`DDRAW` 保持原本 16 個 ID。
-- `megTooth`、`drawMeg`、`drawMegFront`、`drawMosa`、`drawDunk`、`drawGHead` 更新巨獸構造；`GSCENE` 保留原本 8 個 ID 與演出時長。
-- `giantThumb` 的 5 個幻想種縮圖直接使用同一組場景函式，避免縮圖仍顯示舊模型。物種 ID、捕獲費用、研究收益、所有權、互動入口與保存格式不在本次造型修改範圍。
+- 2026-12-24 起，深淵生物與巨獸改用主缸魚類的同一套繪圖引擎（`index.html` 內的 *Fish atelier* 與 *Abyss atelier* 兩段）。身體、鱗片、鰭條先畫成高解析度的快取圖，再沿游動波形彎曲；顎、釣竿、觸手、腕膜、發光器與眼睛則逐格即時繪製。
+- 共用構件：`relief`（帶明暗的立體構件）、`softLimb`（漸細的腕與觸手，可帶吸盤）、`fang`／`peg`／`sawTooth`（牙齒）、`bonePlate`（骨甲）、`serpent`＋`hide`（沿曲線鋪設的鱗甲長身）、`lantern`（發光器）、`partOf`（零件快取）。
+- `DM.*` 是輪廓與花紋資料；`DDRAW` 保持原本 16 個 ID；`drawDunk`、`drawMosa`、`drawMeg`、`drawMegFront`、`drawGHead` 與 `GSCENE` 保留原本 8 個巨獸 ID 與演出時長，`giantBackdrop` 為每隻巨獸各畫一片水域。
+- 滄龍尾段上緣的低矮皮脊屬於尾鰭軟組織的推測，並非魚類背鰭；斯庫拉的頭部在犬形吻部之外加入鰭狀耳與頸棘，屬於幻想造型。
+- 縮圖直接使用同一組模型；尚未發現的巨獸只顯示剪影。物種 ID、捕獲費用、研究收益、所有權、互動入口與保存格式不在造型修改範圍。
 - 執行 `node scripts/validate-game.cjs` 可檢查 16 種深淵生物、8 種巨獸與主缸各種花色的繪圖參數，以及遊戲存檔相容性。可在[巨獸觀測實驗室](https://xieyaozhong.github.io/new-word-/giant-lab.html)直接觀看八種巨獸的動畫。
